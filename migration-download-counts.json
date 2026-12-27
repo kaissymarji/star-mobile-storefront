@@ -1,0 +1,89 @@
+{
+  "capturedAtUtc": "2026-12-27T20:13:36.7381510Z",
+  "assets": {
+    "oem-directory-v1.4": {
+      "OEM-Directory-1.4.apk": 382
+    },
+    "winkfp2026": {
+      "winkfp2026-0.4.1-Ready.exe": 519,
+      "winkfp2026-0.4.1-SHA256.txt": 5
+    },
+    "V200free": {
+      "V200_Diagnostic_v2.2.26.1.apk": 944
+    },
+    "fiat-alarm-v5.4": {
+      "V200_Fiat500_BCM_FI3_v5_4.apk": 260
+    },
+    "V200official": {
+      "v200-update.json": 2568,
+      "v200_diag_2.2.23.apk": 409
+    },
+    "V200pc": {
+      "V200PCSOFTV1.zip": 20
+    },
+    "V2002.6": {
+      "v200-update.json": 2854,
+      "v200_diag_2.2.16.apk": 44
+    },
+    "Maxiv200": {
+      "MAXIV200.apk": 202,
+      "v200-update.json": 384
+    },
+    "V2002.1.7": {
+      "v200-update.json": 2966,
+      "v200_diag_2.1.7_debug.apk": 59
+    },
+    "V200clusterv1.8.2": {
+      "v200_diag_1.8.2.apk": 15
+    },
+    "V200analog": {
+      "v200-update.json": 3101,
+      "v200_diag_1.8.3.apk": 14
+    },
+    "V200anal": {
+      "v200-update.json": 3066,
+      "v200_diag_1.8.5.apk": 11
+    },
+    "V200active": {
+      "v200-update.json": 3019,
+      "v200_diag_1.8.7.apk": 56
+    },
+    "V200v1.3": {
+      "v200_diag_1.3.0_debug.apk": 13
+    },
+    "V200v1.2.8": {
+      "v200_diag_1.2.2.apk": 22
+    },
+    "V200v1.2.3": {
+      "v200_diag_1.2.3.1.apk": 5
+    },
+    "V200demolitionv1": {
+      "v200_diag_1.6.1.apk": 7
+    },
+    "V200demolition2": {
+      "v200_diag_1.8.0.apk": 9
+    },
+    "V200demolition": {
+      "v200_diag_1.3.1.apk": 14
+    },
+    "V200livev1.2.2": {
+      "v200_diag_1.2.2_debug.1.apk": 21
+    },
+    "V200bluetooth": {
+      "v200_diag_1.2.7.apk": 20
+    },
+    "V200topology": {
+      "v200_diag_1.1.12_debug.apk": 30
+    },
+    "v200-diag-1.1.11": {
+      "v200_diag_1.1.11_debug.apk": 9
+    },
+    "V1.2": {
+      "EEPROM-Studio-1.1.2-dev.apk": 1011,
+      "exec-bc694c93-78d1-444f-9a1c-cd6e721288b5.png": 78
+    },
+    "Bmv1.0": {
+      "BMW-Standard-Tools-1.1.0-dev.apk": 2167
+    }
+  }
+}

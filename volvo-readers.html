@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#091525">
+  <meta name="description" content="Volvo P1, P2, P3 and KVM reader offers. One-time platform purchases with no subscription.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https: wss:; img-src 'self' data:; font-src 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <title>Volvo Platform Readers | Star Mobile Service</title>
+  <link rel="stylesheet" href="volvo-readers.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html#volvo-readers">STAR MOBILE SERVICE</a>
+    <nav><a href="index.html#volvo-readers">Reader listings</a><a href="volvo-suite.html">Volvo Suite</a></nav>
+  </header>
+  <main id="volvo-readers">
+    <section class="hero">
+      <span class="eyebrow">Volvo platform readers</span>
+      <h1>Choose your P1, P2, P3 or KVM reader</h1>
+      <p class="lead">Choose P1, P2 or P3 for <strong>$500 USD per reader</strong>, or all three for <strong>$1,500 USD</strong>. The separate KVM reader is <strong>$100 USD</strong>. Each purchase is one-time, with no subscription or renewal. For $5 single-VIN access, <a href="index.html#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
+      <p class="notice"><strong>What the $500 covers:</strong> lifetime licensed use of the selected platform reader instead of a per-VIN token. P1 and P3 use compatible J2534 hardware you provide; P2 includes an ESP32-S3 kit shipped to a US address. The all-three purchase includes one P2 kit. Coverage still depends on the exact CEM and interface.</p>
+      <p class="notice">Every Volvo installer download requires a confirmed V200 account with a verified $5 VIN token or an active $50 pass. The reader purchase and license are separate. After downloading, P1, P2 and P3 activate inside the installed reader with your PayPal order ID and payer email; the reader then saves an offline license on that PC. KVM still uses a V200 account.</p>
+    </section>
+
+    <section class="grid offers" aria-label="Reader offers">
+      <article class="card offer" data-product="p1">
+        <img src="assets/catalog/volvo-wagon.webp" alt="Volvo wagon" width="618" height="302">
+        <div class="offer-body"><span class="platform p1">P1</span><h2>P1 CEM Reader</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Supported P1 CEM PIN search and EEPROM/flash backup tools through a compatible J2534 adapter. Hardware is not included.</p></div>
+      </article>
+      <article class="card offer" data-product="p2">
+        <img src="assets/catalog/volvo-rear.webp" alt="Volvo car" width="618" height="302">
+        <div class="offer-body"><span class="platform p2">P2</span><h2>P2 CEM Reader + ESP32-S3</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Supported P2 PIN search with the included ESP32-S3 kit. Hardware fulfillment is currently available for US shipping addresses only.</p></div>
+      </article>
+      <article class="card offer" data-product="p3">
+        <img src="assets/catalog/p3-reader-car.svg" alt="Original illustration of a car" width="618" height="302">
+        <div class="offer-body"><span class="platform p3">P3</span><h2>P3 CEM Reader</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Suite-based P3 identification, PIN search, and supported memory-read paths. Coverage varies by CEM family and interface. ESP hardware is not included.</p></div>
+      </article>
+      <article class="card offer" data-product="kvm">
+        <img src="assets/catalog/kvm-reader-car.svg" alt="Original illustration of a car and key" width="618" height="302">
+        <div class="offer-body"><span class="platform kvm">KVM</span><h2>KVM Reader</h2><p class="price">$100 USD <small>once · no subscription</small></p><p>Separate keyless vehicle module PIN reader. Live KVM hardware coverage has not yet been verified for this build; hardware is not included.</p></div>
+      </article>
+    </section>
+
+    <section class="card" id="account" hidden>
+      <h2>KVM only: sign in to your V200 account</h2>
+      <p>The separate KVM purchase uses the same account as Volvo Suite and V200 Tech Community. Your PayPal email may be different.</p>
+      <form id="signInForm" class="fields" autocomplete="on">
+        <label>Email<input id="signInEmail" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<input id="signInPassword" type="password" autocomplete="current-password" required></label>
+        <button id="signInButton" type="submit">Sign in</button>
+      </form>
+      <div id="signedInPanel" hidden>
+        <p>Signed in as <strong id="accountEmail"></strong></p>
+        <button id="signOutButton" class="secondary" type="button">Sign out</button>
+      </div>
+      <p id="accountStatus" class="status" role="status" aria-live="polite">Checking your saved V200 session…</p>
+    </section>
+
+    <section class="card" id="purchase">
+      <h2>Choose your reader</h2>
+      <form id="checkoutForm">
+        <fieldset class="choices">
+          <legend>One-time purchase</legend>
+          <label><input type="radio" name="product" value="p1" checked><span><b>P1 Reader</b><small id="p1OfferStatus">Checking availability…</small></span></label>
+          <label><input type="radio" name="product" value="p2"><span><b>P2 Reader + ESP32-S3</b><small id="p2OfferStatus">Checking availability…</small></span></label>
+          <label><input type="radio" name="product" value="p3"><span><b>P3 Reader</b><small id="p3OfferStatus">Checking availability…</small></span></label>
+          <label><input type="radio" name="product" value="bundle"><span><b>P1 + P2 + P3 Readers</b><small id="bundleOfferStatus">Checking availability…</small></span></label>
+          <label><input type="radio" name="product" value="kvm"><span><b>KVM Reader</b><small id="kvmOfferStatus">Checking availability…</small></span></label>
+        </fieldset>
+        <div id="shippingPanel" class="shipping" hidden>
+          <h3>P2 ESP kit shipping details</h3>
+          <p>US addresses only. Enter delivery details before PayPal checkout opens. After a verified payment, the seller will receive the shipping details by email. Your address is sent privately to the order service, never placed in the checkout URL.</p>
+          <div class="fields shipping-fields">
+            <label>Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Email for order updates<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Phone for shipping label<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+            <label>Street address<input name="street" autocomplete="address-line1" maxlength="120" required></label>
+            <label>Apartment or suite<input name="street2" autocomplete="address-line2" maxlength="120"></label>
+            <label>City<input name="city" autocomplete="address-level2" maxlength="80" required></label>
+            <label>US state abbreviation<input name="state" autocomplete="address-level1" minlength="2" maxlength="2" pattern="[A-Za-z]{2}" placeholder="CA" required></label>
+            <label>US ZIP code<input name="zip" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" placeholder="12345" required></label>
+          </div>
+          <label class="terms"><input name="terms" type="checkbox" required><span>I understand the P2 reader or all-three purchase includes one ESP kit, and the current fulfillment form accepts US addresses only.</span></label>
+        </div>
+        <p class="price">Total product price: <strong id="selectedPrice">$500 USD</strong> <small>one time · no automatic renewal</small></p>
+        <button id="checkoutButton" type="submit" disabled>Pay $500 with PayPal · checkout pending</button>
+        <p id="checkoutStatus" class="status" role="status" aria-live="polite">Reader checkout is opening after final verification.</p>
+      </form>
+    </section>
+
+    <section class="card" id="recover">
+      <h2 id="recoverTitle">Already paid? Activate in the installed reader</h2>
+      <p id="guestRecoveryCopy">Open your P1, P2 or P3 reader and enter the PayPal order ID from your receipt and the email used to pay. Activation verifies the completed payment once, then saves the license on that Windows PC. Keep your receipt; contact support if you replace the PC.</p>
+      <p id="returnOrderPanel" hidden>PayPal order ID for activation: <strong id="returnOrderId"></strong> <button id="copyOrderButton" class="secondary" type="button">Copy order ID</button></p>
+      <div id="kvmRecovery" hidden>
+        <p>Sign in with the V200 account used for the KVM purchase. If payment completed but access is missing, keep your PayPal receipt and contact support; do not pay again.</p>
+        <button id="checkAccessButton" type="button" class="secondary">Check KVM reader access</button>
+      </div>
+      <p id="entitlementStatus" class="status" role="status" aria-live="polite">Your reader will guide you through one-time receipt activation.</p>
+      <p class="fine">Need help? <a href="mailto:Starmobileauto@gmail.com">Contact Star Mobile Auto</a>.</p>
+    </section>
+
+    <section class="card" id="installers">
+      <h2>Windows installers</h2>
+      <p>Sign in to your <a href="community.html#account">confirmed V200 account</a> and buy or verify a <a href="volvo-suite.html#single-vin">$5 VIN token or $50 pass</a> before downloading. Your reader license purchase is also needed to activate the app. For the all-three reader purchase, download P1, P2 and P3 and activate each with the same paid reader receipt on the same PC.</p>
+      <button type="button" class="secondary" id="refreshPaidDownloads">Check paid download access</button>
+      <p id="paidDownloadStatus" class="status" role="status" aria-live="polite">Checking your V200 account and paid access…</p>
+      <ul id="paidDownloadActions" hidden>
+        <li id="p1Installer">P1: <button type="button" data-paid-file="reader_p1" disabled>Download launcher and app</button></li>
+        <li id="p2Installer">P2 + ESP: <button type="button" data-paid-file="reader_p2" disabled>Download launcher and app</button></li>
+        <li id="p3Installer">P3: <button type="button" data-paid-file="reader_p3" disabled>Download launcher and app</button></li>
+        <li>KVM: <button type="button" data-paid-file="reader_kvm" disabled>Download launcher and app</button></li>
+      </ul>
+      <p class="fine">Matching GPLv3 source and license notices are available to verified purchasers through support.</p>
+      <p class="fine">The older <a href="index.html#volvo-p3-v200-pin-finder">$100 P3 V200 prototype</a> is separate from this $100 KVM reader and the $500 P3 reader. Existing prototype buyers can use its original receipt-recovery link.</p>
+    </section>
+  </main>
+  <footer>© Star Mobile Service · Compatibility depends on the exact CEM and interface. Use only with vehicles and modules you are authorized to service.</footer>
+</div>
+<script src="community-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
+<script src="volvo-readers.js"></script>
+<script src="volvo-paid-download.js?v=20261226-3" defer></script>
+<script src="installation-guide.js?v=1" defer></script>
+</body>
+</html>

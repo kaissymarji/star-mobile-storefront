@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 618 302" role="img" aria-labelledby="title desc">
+  <title id="title">Car on a twilight road</title>
+  <desc id="desc">Original stylized car illustration for the P3 reader preview.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142b53"/><stop offset="1" stop-color="#513d75"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#2d3d5f"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#dfecf7"/><stop offset=".55" stop-color="#7e9bb5"/><stop offset="1" stop-color="#314b6c"/></linearGradient>
+  </defs>
+  <rect width="618" height="302" fill="url(#sky)"/>
+  <path d="M0 169Q95 134 199 166T426 158Q525 145 618 167V216H0Z" fill="#192d48"/>
+  <path d="M0 210H618V302H0Z" fill="url(#road)"/>
+  <path d="M0 263H618" stroke="#aab8cc" stroke-width="4" stroke-dasharray="72 50" opacity=".65"/>
+  <ellipse cx="327" cy="247" rx="227" ry="21" fill="#0a1120" opacity=".62"/>
+  <path d="M110 191Q147 177 189 174L238 131Q251 121 277 121H411Q431 122 445 143L474 176Q501 179 521 191L531 213Q533 230 520 237H110Q96 233 96 218L99 202Q100 196 110 191Z" fill="url(#body)" stroke="#eaf6ff" stroke-width="3"/>
+  <path d="M244 133H410Q422 133 431 146L453 177H199L240 136Z" fill="#183458" stroke="#dceaf4" stroke-width="3"/>
+  <path d="M316 133V176" stroke="#bcd3e4" stroke-width="4"/>
+  <path d="M107 202H137L128 213H101M493 199H521L527 212H498" fill="#f9d78a"/>
+  <path d="M199 182H457M205 219H440" stroke="#ecf6ff" stroke-width="3" opacity=".55"/>
+  <circle cx="189" cy="233" r="30" fill="#111c2f" stroke="#6f86a1" stroke-width="6"/>
+  <circle cx="189" cy="233" r="13" fill="#c5d6e3"/>
+  <circle cx="447" cy="233" r="30" fill="#111c2f" stroke="#6f86a1" stroke-width="6"/>
+  <circle cx="447" cy="233" r="13" fill="#c5d6e3"/>
+</svg>

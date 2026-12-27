@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<meta name="description" content="Star Mobile Service — ECU Command Center. Official V200 Diagnostic, EEPROM Studio and BMW Standard Tools APK downloads, upload dates and live GitHub counts.">
+<meta property="og:title" content="Star Mobile Service | ECU Command Center 2.0">
+<meta property="og:description" content="Official automotive software downloads — J2534, ECU flashing, coding and immobilizer tools.">
+<title>Star Mobile Service | ECU Command Center</title>
+<link rel="stylesheet" href="wormhole.css?v=20261118" media="all">
+<script>
+/* Local theme preference only; no account or payment data is touched. */
+(function(){
+  const key="star-mobile-download-theme-v1";
+  const root=document.documentElement;
+  let current="light";
+  try{if(localStorage.getItem(key)==="dark")current="dark";}catch(_){}
+  function apply(theme){
+    current=theme==="dark"?"dark":"light";
+    root.dataset.theme=current;
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=current==="dark"?"#0c1725":"#f3f6fa";
+  }
+  apply(current);
+  document.addEventListener("DOMContentLoaded",function(){
+    const select=document.getElementById("themeSelector");
+    if(!select)return;
+    select.value=current;
+    select.addEventListener("change",function(){
+      apply(select.value);
+      try{localStorage.setItem(key,current);}catch(_){}
+    });
+  },{once:true});
+})();
+</script>
+<script>
+try {
+  if (localStorage.getItem('star-mobile-storefront-view') === 'classic')
+    location.replace(new URL('classic.html' + location.search + location.hash, location.href));
+} catch (_) {}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#020c17;--pane:#081f30;--pane2:#0c2439;--line:#246078;--line-soft:#183d56;--cyan:#25e6eb;--mint:#49ffd0;--white:#f5fbff;--muted:#a0b8c9;--green:#58f5a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:radial-gradient(ellipse at 88% 8%,#0d4560 0%,transparent 45%),linear-gradient(#020c16,#04101d 63%,#020914);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.42;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(90deg,#20e5f00a 1px,transparent 1px),linear-gradient(#20e5f00a 1px,transparent 1px);background-size:42px 42px}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.wrap{width:min(100%,1250px);margin:auto;padding:0 20px}
+.topline{border-bottom:1px solid #194256;background:#030d19f2;position:sticky;top:0;z-index:30;box-shadow:0 6px 23px #0008;backdrop-filter:blur(15px)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:73px}
+.identity{display:flex;align-items:center;gap:12px;min-width:0}
+.brandicon{width:49px;height:49px;display:grid;place-items:center;border:1px solid #4dfbfe;border-radius:12px;background:linear-gradient(140deg,#051522,#092a40);box-shadow:inset 0 0 18px #21dceb30,0 0 18px #27d5ff23;flex:none}
+.brandicon svg{width:40px;height:40px}
+.brandname{font-weight:950;font-size:clamp(15px,2.4vw,24px);letter-spacing:.03em;line-height:1.05}
+.brandsub{font-size:10px;letter-spacing:.25em;font-weight:800;color:#c0d1df;margin-top:6px}
+.brandsub em{font-style:normal;color:var(--cyan)}
+.head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.navbtn{padding:8px 12px;border-radius:10px;border:1px solid #2897a1;color:#e8faff;background:#062332;font-size:12px;font-weight:800;white-space:nowrap}
+.navbtn:hover,.navbtn:focus-visible{border-color:var(--cyan);box-shadow:0 0 13px #1edade36}
+.navbtn.donate{border-color:#3ec981;color:#afffe1}
+main{padding-bottom:24px}
+.hero{position:relative;height:280px;overflow:hidden;border:1px solid #18516b;border-top:0;background:linear-gradient(110deg,#020b15 3%,#09243a 57%,#071321 100%);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#020c17 4%,#031524df 34%,#06152217 76%),repeating-linear-gradient(0deg,#27ffff0b 0,#27ffff0b 1px,transparent 1px,transparent 28px)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,transparent,#13f8ff,#247cdb,transparent);box-shadow:0 0 22px #18ddff87}
+.hero-art{position:absolute;right:-5px;top:0;height:100%;width:70%;opacity:.94;z-index:-1}
+.hero-copy{position:absolute;top:36px;left:30px;z-index:4;max-width:68%}
+.hero-kicker{color:#96ffff;font-weight:900;font-size:10px;letter-spacing:.26em;margin:0 0 12px}
+.hero h1{margin:0;max-width:600px;font-style:italic;font-size:clamp(32px,5vw,62px);line-height:.92;letter-spacing:-.048em;font-weight:1000;text-shadow:0 4px 18px #000e}
+.hero h1 span{display:block;color:#3ef0fa;filter:drop-shadow(0 0 13px #1eecff41)}
+.hero-caption{margin:17px 0 0;color:#deefff;font-size:12px;letter-spacing:.12em;font-weight:750}
+.hero-link{margin-top:17px;display:inline-flex;align-items:center;gap:7px;border:1px solid #2de4e9;color:#d7ffff;border-radius:9px;background:#042c3fb3;padding:8px 13px;font-weight:800;font-size:11px}
+.hero-link:hover{background:#085369}
+.hero-signal{position:absolute;bottom:16px;right:21px;font-size:10px;letter-spacing:.16em;color:#74f9fc;z-index:4}
+.techstrip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#04251d,#06182a 48%,#07212a);border:1px solid #1c777c;border-radius:13px;padding:10px 16px;min-height:48px;box-shadow:inset 0 0 20px #13e7ff0a;margin:10px 0}
+.ready{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#70ffaa;font-size:16px;font-weight:900}
+.protocols{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;font-size:11px}
+.protocols label{color:#b2cbd9;margin-right:4px}
+.protocols b{border:1px solid #278ba0;background:#0b3544;color:#3befff;padding:4px 11px;border-radius:6px;line-height:1;font-size:12px}
+.techstamp{font-size:11px;font-weight:750;color:#d6f9fa;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.levels{display:inline-flex;gap:3px;align-items:end;height:20px}
+.levels i{display:block;width:4px;background:#42f7ba;box-shadow:0 0 8px #4cffa85f;border-radius:2px}
+.levels i:nth-child(1){height:7px}.levels i:nth-child(2){height:11px}.levels i:nth-child(3){height:15px}.levels i:nth-child(4){height:20px}
+.mini-note{font-size:10px;color:#83aec4}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kpi,.panel{border:1px solid #286178;background:linear-gradient(130deg,#06232c,#071b2d 62%,#0c2232);border-radius:13px;box-shadow:inset 0 0 20px #03b8de0a,0 5px 23px #0004}
+.kpi{min-height:95px;padding:14px;position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;inset:auto -20px -42px 30%;height:100px;background:radial-gradient(ellipse,#10e9ff13,transparent 70%)}
+.kpi .k-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}
+.kpi .k-icon{font-size:20px;color:#31dfe9}
+.kpi strong{display:block;color:#28eff9;font-size:clamp(23px,3.8vw,37px);line-height:1.25;letter-spacing:-.04em;font-weight:950;font-variant-numeric:tabular-nums}
+.kpi small{font-size:10px;color:#99b7c8}
+.kpi svg.spark{position:absolute;right:14px;bottom:18px;width:25%;height:34px;opacity:.85}
+.monitors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel-heading{border-bottom:1px solid #21516b;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12px;font-weight:900}
+.panel-heading span:first-child{color:#e1faff}
+.demo-chip{font-size:9px;color:#aaf0ec;border:1px solid #2b8088;border-radius:6px;padding:3px 6px;white-space:nowrap}
+.monitor-body{padding:12px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:11px}
+.wavefield{background:repeating-linear-gradient(0deg,transparent 0,transparent 22px,#17c3ea22 23px),repeating-linear-gradient(90deg,transparent 0,transparent 22px,#17c3ea22 23px),#031522;border:1px solid #15516b;border-radius:7px;overflow:hidden;height:120px}
+.wavefield svg{width:100%;height:100%}
+#trace{stroke:#1ffaff;stroke-width:2.5;fill:none;stroke-linejoin:round;filter:drop-shadow(0 0 4px #1affef)}
+.monitor-spec{font:10px/2 ui-monospace,SFMono-Regular,Consolas,monospace;color:#afd4df}
+.monitor-spec div{display:flex;justify-content:space-between;gap:8px}
+.monitor-spec strong{color:#e5fbff;white-space:nowrap}
+.topology-body{height:144px;display:flex;align-items:center;justify-content:center;padding:10px}
+.topology-svg{width:100%;max-width:500px;height:100%;overflow:visible}
+.topology-svg path{stroke:#25d9e8;stroke-width:1.5;fill:none;filter:drop-shadow(0 0 3px #2bf2f5)}
+.topology-svg .module{fill:#092635;stroke:#38aec3;stroke-width:1.6}
+.topology-svg .hub{fill:#06566b;stroke:#29eafa;stroke-width:2.4;filter:drop-shadow(0 0 7px #25eaff)}
+.topology-svg text{fill:#d7ffff;font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:middle}
+.topology-svg .dot{fill:#4df5a6}
+.terminal{margin-top:10px;position:relative;overflow:hidden;background:linear-gradient(100deg,#061d2d 0,#092038 60%,#031b24);min-height:186px}
+.terminal:before{content:"";position:absolute;inset:0 0 0 65%;background:repeating-radial-gradient(circle at 65% 65%,#1fffff16 0,#1fffff10 2px,transparent 3px,transparent 22px);pointer-events:none}
+.terminal-inner{display:grid;grid-template-columns:1fr 170px;gap:18px;padding:13px}
+.terminal pre{background:#020e19c9;border:1px solid #17495c;margin:0;padding:14px;border-radius:8px;min-height:132px;color:#8affb8;white-space:pre-wrap;font:11px/1.48 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.terminal-buttons{display:flex;flex-direction:column;gap:6px;position:relative;z-index:2}
+.terminal-buttons button{background:#0c2938;border:1px solid #316a7d;border-radius:7px;color:#e9ffff;min-height:31px;font-size:11px;font-weight:800}
+.terminal-buttons button:first-child{border-color:#35ebec;color:#63faff;box-shadow:0 0 10px #26ddff3f}
+.terminal-buttons button:hover{background:#11506a}
+.searchrow{display:flex;align-items:center;gap:10px;background:#0c2032;border:1px solid #517589;border-radius:13px;padding:0 13px;margin-top:12px;height:43px}
+.searchrow svg{width:18px;height:18px;stroke:#b4cfe2}
+.searchrow input{outline:none;border:0;background:transparent;width:100%;color:#fff;font-size:13px}
+.searchrow input::placeholder{color:#9cb5c8}
+.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0 13px}
+.filter{background:#0b2031;border:1px solid #587589;border-radius:11px;color:#deecf5;padding:9px 7px;font-size:13px;font-weight:850;min-height:40px}
+.filter[aria-pressed="true"]{background:linear-gradient(120deg,#2affed,#30d7e7);color:#001922;border-color:#59faff}
+.filter:hover{border-color:#20f8f9}
+.catalog{display:grid;gap:8px}
+.appcard{background:linear-gradient(110deg,#092233,#0c2031);border:1px solid #2b5770;border-radius:12px;display:grid;grid-template-columns:58px minmax(0,1fr) 158px;gap:13px;align-items:center;padding:12px 13px 12px 20px;min-height:85px;position:relative;overflow:hidden}
+.appcard:before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:5px;background:var(--accent,#1af6f6);border-radius:0 5px 5px 0;box-shadow:0 0 12px var(--accent,#1af6f6)}
+.app-icon{width:54px;height:54px;border:1px solid var(--accent,#18edf1);border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#041724;color:#dcffff}
+.app-icon svg{width:30px;height:30px;stroke:var(--accent,#18edf1);fill:none;stroke-width:1.8}
+.app-icon b{font-size:10px;line-height:1}
+.app-name{font-size:16px;line-height:1.15;font-weight:950}
+.app-desc{font-size:11px;color:#bed5e2;margin-top:3px;line-height:1.3}
+.app-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;color:#a7c7d7;font-size:10px}
+.app-meta strong{color:#e8fff9;font-weight:800}
+.app-actions{display:flex;align-items:stretch;flex-direction:column;gap:5px}
+.download-btn{display:flex;justify-content:center;align-items:center;gap:6px;background:linear-gradient(120deg,#23eff1,#32dce0);color:#001c25;border-radius:9px;padding:8px 9px;min-height:36px;font-size:13px;font-weight:900}
+.download-btn:hover{background:#b2ffff}
+.checkout-paused,.checkout-paused:hover{opacity:.6;pointer-events:none;cursor:default}
+.dl-count{display:flex;align-items:center;justify-content:center;gap:6px;color:#b1cadb;font-size:11px;font-variant-numeric:tabular-nums}
+.empty{padding:24px;border:1px dashed #396276;border-radius:11px;text-align:center;color:#adc6d6}
+.catalog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#a4c1d2}
+.catalog-foot button{border:1px solid #4d778d;color:#e0fbff;background:#0c293d;border-radius:9px;padding:7px 12px;font-size:11px;font-weight:850}
+.catalog-foot button[hidden]{display:none}
+.bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;background:linear-gradient(170deg,#061929,#071321);border:1px solid #24485c;border-radius:14px;overflow:hidden}
+.bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-height:63px;border:0;background:transparent;color:#b5c9da;font-size:11px;font-weight:750}
+.bottom-nav svg{stroke:currentColor;width:22px;height:22px;fill:none;stroke-width:1.8}
+.bottom-nav a.active,.bottom-nav a:hover,.bottom-nav button:hover{color:#2ffff0}
+.bottom-nav a.active:after{content:"";width:38px;height:2px;background:#3cfaff;box-shadow:0 0 8px #3cfaff}
+.footertext{font-size:10px;text-align:center;color:#7d9aac;margin:12px 0 4px}
+dialog{background:#061e30;color:#eaffff;border:1px solid #42bacc;border-radius:14px;max-width:460px;width:calc(100% - 30px);padding:21px;box-shadow:0 30px 100px #000e}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:20px;margin:0 0 12px}dialog p{color:#a9c7d9;font-size:12px;line-height:1.7}
+.close-guide{background:#26e7e9;border:0;padding:9px 14px;border-radius:8px;color:#001b25;font-weight:850}
+@media(max-width:780px){
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wrap{padding:0 11px}.header{min-height:65px}.brandicon{width:42px;height:42px}.brandicon svg{width:34px;height:34px}.brandsub{font-size:9px;letter-spacing:.16em}
+.hero{height:215px}.hero-art{width:78%}.hero-copy{left:18px;top:30px;max-width:78%}.hero h1{font-size:clamp(29px,6vw,46px)}.hero-caption{font-size:10px}
+.hero-kicker{font-size:9px}.hero-link{padding:7px 10px;font-size:10px}
+.techstrip{padding:9px 12px}.ready{font-size:12px}.protocols b{padding:4px 8px;font-size:11px}
+.kpi{min-height:80px;padding:10px}.kpi .k-label{font-size:10px}.kpi strong{font-size:24px}
+.monitor-body{grid-template-columns:1.4fr .8fr;padding:8px;gap:7px}
+.wavefield{height:95px}.topology-body{height:119px}
+.terminal-inner{grid-template-columns:1fr 135px;gap:8px}.terminal-buttons button{font-size:10px}
+}
+@media(max-width:510px){
+.wrap{padding:0 8px}.header{gap:4px;min-height:61px}.identity{gap:6px}.brandicon{width:37px;height:37px;border-radius:9px}.brandicon svg{width:29px;height:29px}
+.brandname{font-size:12px}.brandsub{font-size:6.5px;letter-spacing:.11em;margin-top:4px}
+.head-actions{gap:4px}.navbtn{font-size:10px;padding:7px 6px}
+.hero{height:182px}.hero-art{width:91%;right:-55px;opacity:.9}.hero-copy{top:24px;left:13px;max-width:86%}.hero-kicker{font-size:7px;margin-bottom:9px}.hero h1{font-size:clamp(25px,6.8vw,34px)}.hero-caption{font-size:8px;letter-spacing:.07em;margin-top:10px}.hero-link{margin-top:10px;font-size:9px}
+.hero-signal{font-size:8px;bottom:10px}
+.techstrip{padding:8px 7px;gap:4px}.ready{font-size:10px;gap:4px}.protocols{gap:4px}.protocols label{display:none}.protocols b{padding:3px 4px;font-size:9px}
+.techstamp{font-size:8px}.levels{height:13px;gap:2px}.levels i{width:3px}.levels i:nth-child(4){height:13px}.levels i:nth-child(3){height:10px}.levels i:nth-child(2){height:7px}.levels i:nth-child(1){height:5px}
+.kpis{gap:6px}.kpi{min-height:66px;padding:8px}.kpi .k-label{gap:4px;font-size:8px}.kpi .k-icon{font-size:12px}.kpi strong{font-size:18px}.kpi small{font-size:8px}.kpi svg.spark{display:none}
+.monitors{gap:6px}.panel-heading{padding:8px 7px;font-size:8px}.demo-chip{font-size:7px;padding:2px 4px}
+.monitor-body{padding:6px;grid-template-columns:1fr;gap:4px}.monitor-spec{display:none}
+.wavefield{height:88px}.topology-body{height:109px;padding:5px}.topology-svg text{font-size:15px}
+.terminal-inner{padding:8px;grid-template-columns:minmax(0,1fr) 94px;gap:6px}.terminal pre{font-size:9px;min-height:124px;padding:9px}
+.terminal-buttons button{min-height:29px;font-size:8px;padding:3px}
+.searchrow{margin-top:9px;height:37px}.searchrow input{font-size:11px}
+.filters{gap:6px;margin:8px 0}.filter{min-height:33px;padding:6px 2px;font-size:10px}
+.appcard{grid-template-columns:39px minmax(0,1fr) 96px;gap:7px;min-height:79px;padding:9px 7px 9px 12px}.app-icon{width:38px;height:40px;border-radius:8px}.app-icon svg{height:24px;width:24px}.app-icon b{font-size:7px}
+.app-name{font-size:12px}.app-desc{font-size:9px}.app-meta{font-size:8px;gap:3px;margin-top:5px}.app-meta span{display:block}
+.app-actions{gap:4px}.download-btn{font-size:10px;min-height:31px;padding:7px 4px}.dl-count{font-size:8px;gap:3px}
+.catalog-foot{font-size:9px}.catalog-foot button{font-size:9px;padding:6px 8px}
+.bottom-nav{margin-top:12px}.bottom-nav a,.bottom-nav button{min-height:55px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ECU Command Center — photographic-layout inspired dashboard, fully functional. */
+.software-intro{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:15px 0 8px}
+.software-intro h2{margin:0;font-size:21px;letter-spacing:.01em;font-weight:950}
+.software-intro span{font-size:11px;color:#a4c5d3}
+.hero{height:270px}
+.hero-copy{top:34px}
+.monitors{grid-template-columns:1.12fr .88fr;align-items:stretch}
+.vin-panel{min-width:0}
+.vin-body{padding:13px 14px}
+.vin-intro{color:#a9c8d7;font-size:11px;margin:0 0 11px}
+.vin-form{display:flex;gap:8px}
+.vin-form input{width:100%;min-width:0;flex:1;min-height:40px;background:#062438;border:1px solid #397991;border-radius:8px;color:#fff;letter-spacing:.04em;font-size:13px;padding:9px 11px;font-family:ui-monospace,monospace;outline:0}
+.vin-form input:focus{border-color:#29f9f4;box-shadow:0 0 0 2px #29f9f433}
+.vin-form button{border:0;background:linear-gradient(115deg,#24f4ed,#2ad6ec);color:#05212a;border-radius:8px;font-size:12px;font-weight:900;padding:9px 15px;white-space:nowrap}
+.vin-form button:disabled{opacity:.6;cursor:wait}
+.vin-status{font-size:11px;color:#bfd6df;margin:9px 0 0;line-height:1.4}
+.vin-source{color:#43efea;font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.vin-privacy{color:#809fb1;font-size:9px;margin:7px 0 0}
+.vin-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}
+.vin-results[hidden]{display:none}
+.vin-pair{display:flex;gap:3px;flex-direction:column;border:1px solid #1b465e;background:#062236;border-radius:6px;padding:6px 8px;min-width:0}
+.vin-pair span{color:#9cc6d6;font-size:9px}
+.vin-pair strong{font-size:11px;font-weight:800;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:stretch}
+.appcard{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:270px;padding:16px;border-radius:14px}
+.appcard:before{top:12px;bottom:12px}
+.app-top{display:flex;align-items:center;gap:10px}
+.app-top .app-icon{flex:none}
+.app-heading{min-width:0}
+.app-name{font-size:16px;margin:0}
+.app-desc{font-size:11px;margin:4px 0 0}
+.hardware{border-top:1px solid #246079;border-bottom:1px solid #246079;padding:10px 0}
+.hardware>strong{display:block;font-size:10px;letter-spacing:.065em;color:#38f5eb}
+.hardware>div{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.hardware span{display:block;font-size:11px;line-height:1.35;color:#dfecf1}
+.app-info{display:flex;flex-direction:column;gap:5px;color:#bdd3df;font-size:10px;margin-top:auto;min-width:0}
+.app-info .version-tag{color:#ecfaff;font-size:12px;font-weight:900}
+.app-actions{width:100%;margin-top:2px}
+.download-btn{min-height:40px}
+.features-strip{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #244f6c;border-radius:12px;margin:20px 0 10px;background:#071d2b}
+.features-strip span{padding:13px 6px;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:850;color:#aaf2ee}
+.features-strip span+span{border-left:1px solid #29566d}
+.bottom-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.bottom-links a,.bottom-links button{font-size:11px;color:#a8c6d8;text-decoration:underline;text-underline-offset:3px;border:0;background:transparent;cursor:pointer}
+.bottom-links a:hover,.bottom-links button:hover{color:#38f5ea}
+@media(max-width:780px){
+.hero{height:230px}
+.monitors{grid-template-columns:1.08fr .92fr}
+.vin-form{flex-wrap:wrap}
+.vin-form button{min-height:34px}
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+.appcard{min-height:263px}
+}
+@media(max-width:510px){
+.hero{height:182px}
+.monitors{grid-template-columns:1fr}
+.vin-form{flex-wrap:nowrap}
+.vin-form input{font-size:12px}
+.vin-form button{font-size:11px;padding:6px 9px}
+.topology-body{height:95px}
+.software-intro{margin:10px 0 6px}
+.software-intro h2{font-size:16px}
+.software-intro span{font-size:9px}
+.catalog{grid-template-columns:1fr;gap:7px}
+.appcard{min-height:0;padding:11px 12px;gap:7px}
+.app-top{gap:9px}
+.app-name{font-size:13px}
+.app-desc{font-size:10px}
+.hardware{padding:7px 0}
+.hardware>div{flex-direction:row;flex-wrap:wrap;column-gap:15px}
+.hardware span{font-size:10px}
+.app-info{gap:3px}
+.app-actions .download-btn{min-height:34px;font-size:11px}
+.features-strip{gap:0}
+.features-strip span{font-size:8px;padding:9px 3px}
+.bottom-links{gap:10px}
+}
+
+
+/* Camera VIN scanner: real barcode scanning with optional on-device OCR. */
+.vin-form{flex-wrap:wrap}
+.vin-form input{flex:1 1 180px}
+.vin-scan-launch{background:#0b4053!important;color:#cbfffb!important;border:1px solid #34d9da!important}
+.vin-scan-launch:hover{background:#13647a!important}
+.vin-scan-notice{font-size:10px;color:#81e5d8;margin:6px 0 0}
+.vin-scan-notice[hidden]{display:none}
+.vin-scan-dialog{max-width:640px;width:calc(100% - 22px);padding:18px;border:1px solid #36cbd2;background:#061825;color:#eaffff;border-radius:15px;box-shadow:0 22px 80px #000d;max-height:94dvh;overflow-y:auto}
+.vin-scan-dialog::backdrop{background:#01050bdd}
+.vin-scan-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vin-scan-head h2{margin:0;font-size:21px}
+.vin-scan-close{background:#143145;color:#fff;border:1px solid #51798c;border-radius:8px;padding:7px 11px;font-size:18px;min-height:38px}
+.vin-scan-instructions{font-size:12px;color:#bbd5e5;margin:10px 0}
+.vin-scanner-view{position:relative;width:100%;min-height:175px;aspect-ratio:16/9;border:1px solid #2e7289;border-radius:11px;overflow:hidden;background:linear-gradient(120deg,#06192a,#0a3446);display:grid;place-items:center}
+.vin-scanner-view video{display:block;width:100%;height:100%;object-fit:cover}
+.vin-scanner-view video[hidden]{display:none}
+.vin-scan-fallback{width:100%;height:100%;min-height:180px}
+.vin-scan-fallback[hidden]{display:none}
+.vin-scan-reticle{pointer-events:none;position:absolute;inset:27% 7%;border:2px dashed #38ffe5;opacity:.8;border-radius:10px;box-shadow:0 0 16px #09ffff47}
+.vin-scan-feedback{margin:10px 0;min-height:20px;color:#8bece3;font-size:12px;overflow-wrap:anywhere}
+.vin-scan-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vin-scan-alt{padding:9px 11px;border:1px solid #3599ab;border-radius:8px;color:#deffff;background:#103648;font-size:11px;font-weight:800;min-height:38px}
+.vin-scan-alt:hover{background:#165369}
+.vin-scan-alt:disabled{opacity:.5;cursor:wait}
+.vin-scan-privacy{font-size:10px;color:#9ab9c9;margin:10px 0 0}
+@media(max-width:510px){
+.vin-form input{flex:1 1 100%;width:100%;font-size:12px}
+.vin-form button{flex:1 1 auto;min-height:36px}
+.vin-scan-dialog{padding:12px}
+.vin-scan-head h2{font-size:17px}
+.vin-scan-actions{gap:6px}
+.vin-scan-alt{flex:1 1 31%;font-size:10px;padding:6px}
+}
+
+
+/* Compact owner-only publishing shortcut in the footer. GitHub authorizes all changes. */
+.bottom-links .owner-dropdown{position:relative;font-size:11px}
+.bottom-links .owner-dropdown summary{list-style:none;cursor:pointer;color:#a8c6d8;text-decoration:underline;text-underline-offset:3px}
+.bottom-links .owner-dropdown summary::-webkit-details-marker{display:none}
+.bottom-links .owner-dropdown summary:hover,.bottom-links .owner-dropdown[open] summary{color:#38f5ea}
+.bottom-links .owner-dropdown summary:focus-visible{outline:2px solid #38f5ea;outline-offset:4px}
+.bottom-links .owner-actions{display:flex;position:absolute;bottom:calc(100% + 10px);right:0;z-index:50;min-width:210px;flex-direction:column;gap:8px;padding:12px;background:#071f31;border:1px solid #39cbd4;border-radius:10px;box-shadow:0 13px 37px #000b;text-align:left}
+.bottom-links .owner-actions a{display:block;font-size:12px;padding:7px 8px;color:#dcfaff;background:#0d3645;border-radius:6px;text-decoration:none;white-space:nowrap}
+.bottom-links .owner-actions a:hover{background:#146071;color:#fff}
+.bottom-links .owner-actions small{color:#8eabba;font-size:10px;line-height:1.4}
+
+
+
+
+/* The Command Center now shows only the functional VIN tool in this area. */
+.monitors{display:block}
+.monitors .vin-panel{width:100%}
+
+/* Highlight the newest Windows WinKFP executable above the Android catalog. */
+.appcard.windows-feature{grid-column:1/-1;min-height:0;display:flex;flex-flow:row wrap;align-items:center;gap:16px;border-color:#67acff;background:linear-gradient(115deg,#102842,#071725 72%,#14274a);box-shadow:inset 0 0 24px #2b82ef15,0 5px 24px #0005}
+.appcard.windows-feature .app-top{flex:1 1 240px}
+.appcard.windows-feature .hardware{flex:1 1 175px;border:0}
+.appcard.windows-feature .app-info{flex:1 1 155px}
+.appcard.windows-feature .app-actions{flex:0 1 180px;min-width:160px}
+.appcard.windows-feature .download-btn{min-height:43px}
+@media(max-width:510px){.appcard.windows-feature{gap:8px;flex-direction:column;align-items:stretch}.appcard.windows-feature .app-top,.appcard.windows-feature .hardware,.appcard.windows-feature .app-info,.appcard.windows-feature .app-actions{flex:initial;min-width:0}.filters{gap:4px}.filter{font-size:9px}}
+
+/* Compact, responsive software catalog. Functional panels and counters are preserved. */
+:root{--bg:#08111e;--pane:#111f2e;--white:#edf5ff;--muted:#a7b9ce;--line:#304359;--cyan:#5ce1dc}
+body{background:#08111e;color:var(--white);font-size:14px;line-height:1.4}
+body:before{display:none}
+.wrap{width:min(100%,1440px);padding:0 20px}
+.topline{background:#0c1725;box-shadow:none;border-color:#24364b}
+.header{min-height:56px;gap:12px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.brandicon{height:34px;width:34px;border:1px solid #3b6877;box-shadow:none;background:#112635;border-radius:8px}
+.brandicon svg{height:27px;width:27px}
+.identity{gap:8px}
+.brandname{display:block;font-size:14px;letter-spacing:.02em}
+.brandsub{display:block;font-size:8px;letter-spacing:.08em;margin-top:3px}
+.head-actions{gap:5px;flex-wrap:wrap}
+.navbtn{background:#17283a;border:1px solid #38506a;font-size:12px;padding:8px 10px;border-radius:7px;color:#edf5ff}
+main.wrap{padding-bottom:16px}
+.dashboard-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 10px}
+.dashboard-title h1{font-size:clamp(21px,2.3vw,28px);line-height:1.15;margin:0;font-weight:800;letter-spacing:-.025em}
+.dashboard-title p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.utility-link{font-size:12px;font-weight:700;color:var(--cyan);white-space:nowrap;padding:8px 0}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.kpi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:6px;min-height:0;padding:8px 10px;background:#111e2d;border:1px solid #2c4054;border-radius:8px;box-shadow:none}
+.kpi:after{display:none}
+.kpi .k-label{font-size:11px;font-weight:600;color:#b9cbdd}
+.kpi strong{font-size:18px;color:#edfaff;letter-spacing:0;font-weight:800;overflow-wrap:anywhere}
+.kpi small{display:block;flex:0 0 100%;font-size:9px;color:#8fa5ba}
+.catalog-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.searchrow{flex:1 1 250px;height:40px;background:#111f2e;border:1px solid #3b5069;border-radius:8px;margin:0;padding:0 10px}
+.searchrow input{font-size:14px}
+.filters{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:5px;margin:0}
+.filter{min-height:36px;font-size:12px;font-weight:650;padding:7px 12px;background:#142335;border:1px solid #324960;border-radius:7px}
+.filter[aria-pressed="true"]{background:#5ce1dc;color:#06252a;border-color:#5ce1dc}
+.software-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:stretch}
+#catalog{display:contents}
+#software [hidden]{display:none!important}
+#software .appcard{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:12px;border:1px solid #30455a;border-radius:10px;background:#111e2d;box-shadow:none;overflow:visible}
+#software .appcard:before{display:none}
+#software .product-card{order:0}
+#software .paid-card{order:2}
+#software #catalog .appcard{order:1}
+#software #windowsFeatured{border-color:#5488b5}
+.card-label{font-size:10px;color:#9fc8e7;font-weight:750;letter-spacing:.045em;line-height:1.25}
+.paid-card .card-label{color:#d6b98e}
+#software .app-name{font-size:15px;line-height:1.22;font-weight:800;margin:0;overflow-wrap:anywhere}
+#software .app-desc{font-size:12px;line-height:1.35;color:#b9cadc;margin:0}
+.card-meta{font-size:11px;color:#b1c4d7;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.card-meta strong{font-weight:750;color:#eff9ff}
+#software .download-btn{margin-top:auto;min-height:36px;padding:8px 7px;border-radius:7px;background:#5ce1dc;color:#062229;font-size:12px;font-weight:800;text-align:center;line-height:1.2}
+#software .download-btn:hover{background:#9ff7ef}
+#software .paid-card .download-btn{background:#1b3851;color:#f1f9ff;border:1px solid #4f7897}
+#software .paid-card .download-btn:hover{background:#274d6a}
+.product-details{font-size:11px;color:#aabed0;line-height:1.4;margin:1px 0 3px}
+.product-details summary{cursor:pointer;color:#a8d8f3;min-height:22px}
+.product-details p{margin:4px 0}
+.product-details a{color:#86dfed;text-decoration:underline}
+#software .empty{grid-column:1/-1;order:3;padding:10px;font-size:12px}
+.catalog-foot{font-size:11px;margin-top:9px;gap:6px}
+.catalog-controls{display:flex;gap:6px;flex-wrap:wrap}
+.catalog-foot button{padding:6px 9px;background:#17283a;border-color:#38506a}
+.vin-drawer{margin:12px 0 0;border:1px solid #30455a;background:#111e2d;border-radius:9px}
+.vin-drawer>summary{padding:10px 12px;font-weight:700;cursor:pointer;font-size:13px;color:#d8e9f9}
+.vin-drawer>summary span{float:right;color:#92acc1;font-size:11px;font-weight:500}
+.vin-drawer .vin-panel{border:0;border-top:1px solid #30455a;box-shadow:none;border-radius:0 0 9px 9px;background:#0e1b29}
+.vin-drawer .monitors{margin:0}
+.bottom-links{margin:10px 0 5px;gap:15px}
+.footertext{margin:5px 0 0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #6ce6ed;outline-offset:2px}
+@media(max-width:1100px){.software-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.wrap{padding-left:12px;padding-right:12px}.software-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-toolbar{gap:6px}.searchrow{flex-basis:100%}.filters{flex:1 1 100%;gap:4px}.filter{padding:7px 9px;flex:1 0 auto}.kpi{display:block;padding:7px 8px}.kpi strong{display:block;font-size:17px}.kpi small{font-size:9px}}
+@media(max-width:510px){.header{gap:6px;justify-content:space-between;min-height:0}.identity{flex:1 0 auto}.brandname{font-size:12px}.brandsub{font-size:7px}.head-actions{gap:4px}.navbtn{font-size:11px;padding:7px 8px}.dashboard-title{margin:12px 0 8px}.dashboard-title p{font-size:11px}.kpis{gap:4px;margin-bottom:8px}.kpi{padding:6px}.kpi .k-label{font-size:10px;line-height:1.2}.kpi strong{font-size:16px}.kpi small{display:none}.filter{min-height:34px;font-size:11px;padding:5px 8px}.software-grid{gap:6px}#software .appcard{padding:10px;gap:5px}#software .app-name{font-size:14px}#software .app-desc{font-size:11px}.card-label{font-size:9px}.card-meta,.product-details{font-size:10px}#software .download-btn{min-height:40px;font-size:11px}.catalog-foot{font-size:10px}.bottom-links{gap:10px}}
+@media(max-width:340px){.software-grid{grid-template-columns:1fr}.head-actions{flex:1 1 100%}.navbtn{flex:1;text-align:center}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Workshop Light — restrained OEM-inspired diagnostic workspace. */
+.theme-control{display:inline-flex;align-items:center;gap:4px;flex:none}
+.theme-control label{font-size:10px;color:#b0c5d7;font-weight:650}
+#themeSelector{font:inherit;font-size:12px;font-weight:650;min-height:33px;padding:6px 4px 6px 7px;border-radius:7px;border:1px solid #38506a;background:#17283a;color:#edf5ff;cursor:pointer;max-width:80px}
+#themeSelector:focus-visible{outline:2px solid #5ce1dc;outline-offset:2px}
+html[data-theme="light"]{color-scheme:light;--bg:#f3f6fa;--pane:#fff;--white:#172b42;--muted:#50667c;--line:#cbd6e3;--cyan:#125bb2;--mint:#125bb2;--green:#166448}
+html[data-theme="light"] body{background:#f3f6fa;color:#172b42}
+html[data-theme="light"] .topline{background:#fff;border-color:#d5dfea}
+html[data-theme="light"] .brandicon{background:#edf4ff;border-color:#b8cce7}
+html[data-theme="light"] .brandicon svg path:first-child{stroke:#165ba4}
+html[data-theme="light"] .brandicon svg path:nth-child(2){stroke:#457bb7}
+html[data-theme="light"] .brandname{color:#193651}
+html[data-theme="light"] .brandsub{color:#526b84}
+html[data-theme="light"] .brandsub em{color:#185caa}
+html[data-theme="light"] .navbtn,html[data-theme="light"] #themeSelector{background:#fff;color:#284761;border-color:#c8d6e6}
+html[data-theme="light"] .navbtn.donate{background:#f1f9f5;color:#176245;border-color:#b5d7c5}
+html[data-theme="light"] .navbtn:hover{background:#eaf2ff;box-shadow:none;border-color:#6695c7}
+html[data-theme="light"] .theme-control label{color:#536b82}
+html[data-theme="light"] .dashboard-title h1{color:#172b42}
+html[data-theme="light"] .utility-link{color:#165aa8}
+html[data-theme="light"] .kpi{background:#fff;border-color:#d2deeb;box-shadow:0 1px 2px #243b5510}
+html[data-theme="light"] .kpi .k-label{color:#496279}
+html[data-theme="light"] .kpi strong{color:#165aa8}
+html[data-theme="light"] .kpi small{color:#536b82}
+html[data-theme="light"] .searchrow{background:#fff;border-color:#b9c9dc}
+html[data-theme="light"] .searchrow svg{stroke:#5c7894}
+html[data-theme="light"] .searchrow input{color:#172b42}
+html[data-theme="light"] .searchrow input::placeholder{color:#60758b}
+html[data-theme="light"] .filter{background:#fff;color:#38546f;border-color:#c6d3e3}
+html[data-theme="light"] .filter:hover{border-color:#457fc1;background:#edf4ff}
+html[data-theme="light"] .filter[aria-pressed="true"]{background:#1859a7;color:#fff;border-color:#1859a7}
+html[data-theme="light"] #software .appcard{background:#fff;border-color:#d2dce7;box-shadow:0 2px 5px #2847660b}
+html[data-theme="light"] #software #windowsFeatured{border-color:#77a1d2}
+html[data-theme="light"] .card-label{color:#245f9e}
+html[data-theme="light"] .paid-card .card-label{color:#83591c}
+html[data-theme="light"] #software .app-name{color:#19314b}
+html[data-theme="light"] #software .app-desc,html[data-theme="light"] .card-meta{color:#50677f}
+html[data-theme="light"] .card-meta strong{color:#203a54}
+html[data-theme="light"] #software .download-btn{background:#1859a7;color:#fff}
+html[data-theme="light"] #software .download-btn:hover{background:#134986}
+html[data-theme="light"] #software .paid-card .download-btn{background:#edf4ff;color:#174f94;border-color:#abc4e4}
+html[data-theme="light"] #software .paid-card .download-btn:hover{background:#dceaff}
+html[data-theme="light"] .product-details{color:#526a80}
+html[data-theme="light"] .product-details summary,html[data-theme="light"] .product-details a{color:#175da9}
+html[data-theme="light"] #software .empty{color:#526a80;background:#f8fafc;border-color:#b9cada}
+html[data-theme="light"] .catalog-foot,html[data-theme="light"] .footertext{color:#526a80}
+html[data-theme="light"] .catalog-foot button{background:#fff;color:#244c75;border-color:#b9cde3}
+html[data-theme="light"] .vin-drawer{background:#fff;border-color:#cedbe9}
+html[data-theme="light"] .vin-drawer>summary{color:#244360}
+html[data-theme="light"] .vin-drawer>summary span{color:#526c85}
+html[data-theme="light"] .vin-drawer .vin-panel{background:#f8fafc;border-color:#d1dfeb}
+html[data-theme="light"] .panel-heading{border-color:#d2dce7}
+html[data-theme="light"] .panel-heading span:first-child{color:#203a54}
+html[data-theme="light"] .vin-intro,html[data-theme="light"] .vin-status,html[data-theme="light"] .vin-privacy{color:#50677f}
+html[data-theme="light"] .vin-source{color:#155aa8}
+html[data-theme="light"] .vin-form input{background:#fff;color:#172b42;border-color:#a9bed5}
+html[data-theme="light"] .vin-form button,html[data-theme="light"] .close-guide{background:#1859a7;color:#fff}
+html[data-theme="light"] .vin-form .vin-scan-launch{background:#edf4ff!important;color:#174f94!important;border-color:#abc4e4!important}
+html[data-theme="light"] .vin-scan-notice{color:#176245}
+html[data-theme="light"] .vin-pair{background:#fff;border-color:#d2dce7}
+html[data-theme="light"] .vin-pair span{color:#526a80}
+html[data-theme="light"] .vin-pair strong{color:#19314b}
+html[data-theme="light"] .bottom-links a,html[data-theme="light"] .bottom-links button,html[data-theme="light"] .bottom-links .owner-dropdown summary{color:#3e648b}
+html[data-theme="light"] .bottom-links a:hover,html[data-theme="light"] .bottom-links button:hover,html[data-theme="light"] .bottom-links .owner-dropdown summary:hover{color:#124a88}
+html[data-theme="light"] .bottom-links .owner-actions{background:#fff;border-color:#c2d2e5;box-shadow:0 8px 25px #18395b22}
+html[data-theme="light"] .bottom-links .owner-actions a{background:#edf4ff;color:#174f94}
+html[data-theme="light"] .bottom-links .owner-actions small{color:#526a80}
+html[data-theme="light"] dialog{background:#fff;color:#172b42;border-color:#b9cce1;box-shadow:0 20px 60px #182e4a44}
+html[data-theme="light"] dialog::backdrop{background:#132c4880}
+html[data-theme="light"] dialog p,html[data-theme="light"] .vin-scan-feedback{color:#405c77}
+html[data-theme="light"] .vin-scan-alt,html[data-theme="light"] .vin-scan-close{background:#edf4ff;color:#174f94;border-color:#abc4e4}
+html[data-theme="light"] .vin-scanner-view{border-color:#b9cce1}
+html[data-theme="light"] a:focus-visible,html[data-theme="light"] button:focus-visible,html[data-theme="light"] summary:focus-visible,html[data-theme="light"] input:focus-visible,html[data-theme="light"] #themeSelector:focus-visible{outline-color:#1859a7}
+@media(max-width:760px){.theme-control label{display:none}#themeSelector{min-height:32px;font-size:11px}}
+@media(max-width:510px){#themeSelector{min-height:30px;padding:4px;font-size:11px;max-width:62px}}
+
+
+/* Short compatibility summaries, visible on every card without expansion. */
+#software .card-spec{display:flex;flex-direction:column;gap:3px;min-width:0;margin:1px 0 3px}
+#software .card-spec .app-desc{line-height:1.3;overflow-wrap:anywhere}
+#software .card-spec b{color:var(--white);font-weight:750}
+html[data-theme="light"] #software .card-spec b{color:#203a54}
+#software .card-spec .interface-spec{font-weight:600;color:#d6eaff}
+#software .card-spec .interface-spec b{color:#8dd4ff}
+html[data-theme="light"] #software .card-spec .interface-spec{color:#264c6f}
+html[data-theme="light"] #software .card-spec .interface-spec b{color:#125b92}
+
+.head-actions .main-site{font-weight:750}
+.head-actions{max-width:100%}
+.market-links{display:inline-flex;align-items:stretch}
+.market-links .navbtn:first-child{border-radius:7px 0 0 7px}
+.market-links .navbtn:last-child{border-radius:0 7px 7px 0;margin-inline-start:-1px}
+.market-links .navbtn:focus-visible{position:relative;z-index:1}
+@media(max-width:510px){.head-actions .main-site{white-space:nowrap}}
+
+/* Brand-coded paid catalog cards. Variables preserve the compact grid in both themes. */
+#software .paid-card{
+  --card-accent:#e6bd73;--card-button:#554222;--card-wash:#292217;
+  --card-light:#fff7e8;--card-light-text:#6a4718;
+  border-color:var(--card-accent);
+  background:linear-gradient(145deg,var(--card-wash),#111e2d 58%);
+  box-shadow:inset 4px 0 0 var(--card-accent),0 5px 14px #0003
+}
+#software .paid-card .card-label,
+#software .paid-card .product-details summary,
+#software .paid-card .card-meta strong,
+#software .paid-card .delivery-help a{color:var(--card-accent)}
+#software .paid-card .download-btn{background:var(--card-button);border-color:var(--card-accent);color:#fff}
+#software .paid-card .download-btn:hover{background:var(--card-button);filter:brightness(1.16)}
+#porsche-m5-synchronizer{--card-accent:#f1c35d;--card-button:#60491d;--card-wash:#2b2213;--card-light:#fff6dd;--card-light-text:#6b4a00}
+#j2534-july-2024{--card-accent:#49d6ee;--card-button:#14566a;--card-wash:#0d2931;--card-light:#e3f7fb;--card-light-text:#096178}
+#frm3-jlr-bcm{--card-accent:#49d3a7;--card-button:#175d47;--card-wash:#0d2721;--card-light:#e2f7ef;--card-light-text:#12634a}
+#bosch-vin-change{--card-accent:#ff6570;--card-button:#712a33;--card-wash:#2c171b;--card-light:#fde9eb;--card-light-text:#8b1e2d}
+#fiat-bcm-v200-suite{--card-accent:#ff655c;--card-button:#782925;--card-wash:#321719;--card-light:#ffe9e7;--card-light-text:#9d211b}
+#km100SpecialTools{--card-accent:#ffbd52;--card-button:#68491d;--card-wash:#2b2214;--card-light:#fff2d8;--card-light-text:#805300}
+#me7-flasher{--card-accent:#b69aff;--card-button:#4a3a73;--card-wash:#221c31;--card-light:#f0ebff;--card-light-text:#5d4299}
+.brand-card-logo{display:block;flex:none;width:42px;height:42px;object-fit:contain;border-radius:50%;background:#f7f9fa;padding:2px;box-shadow:0 0 0 1px #ffffff66,0 3px 9px #0005}
+html[data-theme="light"] #software .paid-card{
+  border-color:var(--card-accent);
+  background:linear-gradient(145deg,var(--card-light),#fff 56%);
+  box-shadow:inset 4px 0 0 var(--card-accent),0 2px 5px #28476610
+}
+html[data-theme="light"] #software .paid-card .card-label,
+html[data-theme="light"] #software .paid-card .product-details summary,
+html[data-theme="light"] #software .paid-card .card-meta strong,
+html[data-theme="light"] #software .paid-card .delivery-help a{color:var(--card-light-text)}
+html[data-theme="light"] #software .paid-card .download-btn{
+  background:var(--card-light);color:var(--card-light-text);border-color:var(--card-accent)
+}
+html[data-theme="light"] #software .paid-card .download-btn:hover{background:var(--card-light);filter:brightness(.96)}
+
+#software .delivery-help{font-size:11px;line-height:1.35;padding-top:4px}
+#software .delivery-help a{color:var(--cyan);font-weight:750;text-decoration:underline;text-underline-offset:2px}
+#software .delivery-help small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+
+/* Command Center visual refresh — presentation only; all catalog markup and behavior retained. */
+html[data-theme="light"]{
+  --cc-bg:#f3f6fa;--cc-surface:#ffffff;--cc-surface-alt:#f8fafc;
+  --cc-text:#172b42;--cc-muted:#475d73;--cc-border:#d7e1eb;
+  --cc-primary:#1559a7;--cc-primary-hover:#104480;
+  --cc-shadow:0 2px 4px #263c5610,0 9px 22px #263c5608;
+  --cc-paid:#805716;--cc-paid-wash:#fffbf2;--cc-paid-border:#dac395;
+  --cc-focus:#1769c2;
+}
+html[data-theme="dark"]{
+  --cc-bg:#0c1523;--cc-surface:#142236;--cc-surface-alt:#17283c;
+  --cc-text:#f1f6fd;--cc-muted:#b9c9da;--cc-border:#344a61;
+  --cc-primary:#79d8e9;--cc-primary-hover:#a0e6f0;
+  --cc-shadow:0 2px 5px #0003,0 9px 22px #0002;
+  --cc-paid:#f3cf8b;--cc-paid-wash:#24251f;--cc-paid-border:#80663c;
+  --cc-focus:#8ce6f7;
+}
+html[data-theme] body{background:var(--cc-bg);color:var(--cc-text);font-size:15px;line-height:1.5}
+.wrap{width:min(100%,1560px);padding-inline:clamp(16px,2.3vw,32px)}
+html[data-theme] .topline{background:var(--cc-surface);border-color:var(--cc-border);box-shadow:0 1px 8px #1027420a}
+.header{min-height:70px;gap:14px;padding-block:11px}
+.identity{gap:10px}
+.brandicon{width:42px;height:42px;border-radius:11px}
+.brandicon svg{width:32px;height:32px}
+.brandname{font-size:16px;letter-spacing:.015em;line-height:1.15}
+.brandsub{font-size:9px;letter-spacing:.07em;margin-top:4px}
+.head-actions{gap:6px}
+html[data-theme] .navbtn,html[data-theme] #themeSelector{min-height:38px;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.35}
+html[data-theme] .theme-control{gap:6px}
+html[data-theme] #themeSelector{max-width:none}
+.dashboard-title{
+  position:relative;margin:22px 0 12px;display:flex;align-items:center;gap:18px;
+  min-height:128px;padding:clamp(20px,2.5vw,32px);border-radius:16px;overflow:hidden;
+  background:radial-gradient(ellipse at 100% 0%,#225da3 0%,transparent 55%),linear-gradient(112deg,#10243d,#143c68);
+  border:1px solid #294f7a;box-shadow:0 5px 18px #102a4d15;color:#fff;
+}
+.dashboard-title>div{min-width:0}
+html[data-theme] .dashboard-title h1{font-size:clamp(26px,3vw,39px);letter-spacing:-.04em;line-height:1.12;font-weight:800;color:#fff}
+html[data-theme] .dashboard-title p{font-size:14px;color:#d2e3f5;margin:6px 0 0;line-height:1.45}
+html[data-theme] .dashboard-title .utility-link{color:#fff;background:#ffffff13;border:1px solid #ffffff50;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;line-height:1.3;text-decoration:none;min-height:36px}
+html[data-theme] .dashboard-title .utility-link:hover{background:#ffffff25}
+#homepagePanel{margin-bottom:12px;overflow-wrap:anywhere}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+html[data-theme] .kpi{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px;align-content:start;
+  min-width:0;min-height:100px;padding:14px 16px;background:var(--cc-surface);
+  border:1px solid var(--cc-border);border-radius:12px;box-shadow:var(--cc-shadow);
+}
+html[data-theme] .kpi .k-label{display:block;font-size:12px;font-weight:650;color:var(--cc-muted);line-height:1.3}
+html[data-theme] .kpi strong{display:block;font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.035em;color:var(--cc-primary);line-height:1.12;overflow-wrap:normal}
+html[data-theme] .kpi small{display:block;font-size:11px;line-height:1.3;color:var(--cc-muted)}
+.catalog-toolbar{gap:10px;margin:0 0 14px;align-items:center}
+html[data-theme] .searchrow{
+  min-height:48px;height:auto;flex:1 1 260px;min-width:0;padding:0 13px;
+  background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:10px;
+}
+.searchrow input{min-width:0;height:46px;font-size:15px}
+html[data-theme] .searchrow:focus-within{outline:2px solid var(--cc-focus);outline-offset:2px}
+.searchrow input:focus-visible{outline:none}
+.filters{gap:6px}
+html[data-theme] .filter{min-height:43px;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700}
+.software-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+html[data-theme] #software .appcard{
+  gap:9px;min-width:0;padding:17px 16px;border:1px solid var(--cc-border);border-radius:14px;
+  background:var(--cc-surface);box-shadow:var(--cc-shadow);overflow-wrap:anywhere;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+html[data-theme] #software .paid-card{
+  border-color:var(--cc-paid-border);background:linear-gradient(155deg,var(--cc-paid-wash),var(--cc-surface) 48%);
+  box-shadow:inset 3px 0 0 var(--cc-paid-border),var(--cc-shadow);
+}
+html[data-theme] #software #windowsFeatured{border-color:var(--cc-primary)}
+html[data-theme] #software .card-label{font-size:11px;line-height:1.35;letter-spacing:.045em;font-weight:800;color:var(--cc-primary)}
+html[data-theme] #software .paid-card .card-label{color:var(--cc-paid)}
+#software .appcard img{max-width:42%;object-fit:contain;flex-shrink:0}
+#software .brand-card-logo{width:42px;height:42px;box-shadow:0 0 0 1px #8798a633}
+html[data-theme] #software .app-name{font-size:18px;line-height:1.25;letter-spacing:-.015em;font-weight:800;color:var(--cc-text)}
+html[data-theme] #software .app-desc{font-size:13px;line-height:1.5;color:var(--cc-muted)}
+#software .card-spec{gap:5px;margin:0}
+html[data-theme] #software .card-spec .app-desc{line-height:1.48}
+html[data-theme] #software .card-spec b{color:var(--cc-text)}
+html[data-theme] #software .card-spec .interface-spec{color:var(--cc-muted);font-weight:500}
+html[data-theme] #software .card-spec .interface-spec b{color:var(--cc-primary)}
+html[data-theme] #software .card-meta{font-size:12px;line-height:1.48;color:var(--cc-muted)}
+html[data-theme] #software .card-meta strong{color:var(--cc-text);font-weight:750}
+html[data-theme] #software .paid-card .card-meta strong{color:var(--cc-paid)}
+html[data-theme] #software .product-details{font-size:12px;line-height:1.5;color:var(--cc-muted);margin:0}
+html[data-theme] #software .product-details summary{
+  min-height:32px;padding:6px 0;font-weight:650;color:var(--cc-primary);overflow-wrap:anywhere;
+}
+html[data-theme] #software .paid-card .product-details summary{color:var(--cc-paid)}
+#software .product-details[open]{border-top:1px solid var(--cc-border);border-bottom:1px solid var(--cc-border);padding:4px 0 8px}
+#software .appcard > .app-actions{margin-top:auto;gap:6px}
+#software .appcard > .app-actions + .app-actions{margin-top:0!important}
+html[data-theme] #software .download-btn{
+  min-height:44px;padding:11px 12px;border-radius:9px;border:1px solid transparent;
+  background:var(--cc-primary);color:#fff;font-size:13px;font-weight:800;line-height:1.35;
+  text-align:center;transition:background .15s ease,border-color .15s ease;
+}
+html[data-theme="dark"] #software .download-btn{color:#09232d}
+html[data-theme] #software .download-btn:hover{background:var(--cc-primary-hover)}
+html[data-theme] #software .paid-card .download-btn{
+  background:var(--cc-paid-wash);color:var(--cc-paid);border-color:var(--cc-paid-border);
+}
+html[data-theme] #software .paid-card .download-btn:hover{background:var(--cc-surface-alt);border-color:var(--cc-paid);filter:none}
+html[data-theme] #software .delivery-help{font-size:12px;line-height:1.45;border-top:1px solid var(--cc-border);padding-top:9px}
+html[data-theme] #software .delivery-help small{font-size:11px;line-height:1.4;color:var(--cc-muted)}
+html[data-theme] #software .delivery-help a{color:var(--cc-paid)}
+#software .appcard>a.app-desc{min-height:28px;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#software .appcard>a.app-desc:hover{color:var(--cc-primary)}
+.catalog-foot{font-size:12px;margin:14px 0 0;gap:10px}
+.catalog-controls{gap:8px}
+.catalog-foot button{min-height:40px;font-size:12px;border-radius:8px;padding:8px 12px}
+html[data-theme] .vin-drawer{margin:16px 0 0;border:1px solid var(--cc-border);border-radius:12px;box-shadow:var(--cc-shadow);background:var(--cc-surface)}
+.vin-drawer>summary{padding:14px 16px;min-height:48px;font-size:14px}
+.vin-drawer>summary span{font-size:12px}
+.vin-drawer .vin-body{padding:14px 16px}
+.vin-form input,.vin-form button{min-height:44px;font-size:14px}
+.bottom-links{margin:18px 0 8px;gap:16px}
+.bottom-links a,.bottom-links button,.bottom-links .owner-dropdown summary{min-height:34px;font-size:12px}
+.footertext{font-size:11px;line-height:1.5;padding:8px 0 12px}
+html[data-theme] :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--cc-focus);outline-offset:3px}
+html[data-theme] .searchrow input:focus-visible{outline:none}
+@media(hover:hover){
+  html[data-theme] #software .appcard:hover{border-color:var(--cc-primary);box-shadow:0 5px 22px #162b541c}
+  html[data-theme] #software .paid-card:hover{border-color:var(--cc-paid)}
+}
+@media(max-width:1280px){.software-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:890px){
+  .software-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header{gap:10px}
+  .head-actions{flex:1 1 100%}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-toolbar{gap:9px}
+  .filters,.searchrow{flex:1 1 100%}
+  .filters{flex-wrap:wrap}
+  .filter{flex:1 0 auto}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:16px}
+  .wrap{padding-inline:14px}
+  .topline{position:relative}
+  .header{padding-block:12px;gap:10px;min-height:0}
+  .brandname{font-size:15px}
+  .brandsub{font-size:9px}
+  .head-actions{gap:5px}
+  html[data-theme] .navbtn,html[data-theme] #themeSelector{min-height:38px;font-size:12px;padding:8px 9px}
+  .dashboard-title{margin:14px 0 10px;padding:19px 15px;gap:10px;min-height:0;flex-wrap:wrap;border-radius:12px}
+  html[data-theme] .dashboard-title h1{font-size:28px}
+  html[data-theme] .dashboard-title p{font-size:13px}
+  html[data-theme] .dashboard-title .utility-link{min-height:38px;padding:9px 11px}
+  .kpis{gap:8px;margin-bottom:14px}
+  html[data-theme] .kpi{min-height:84px;padding:10px 12px}
+  html[data-theme] .kpi strong{font-size:25px}
+  html[data-theme] .kpi .k-label{font-size:12px}
+  html[data-theme] .kpi small{font-size:10px}
+  .searchrow input{font-size:16px}
+  html[data-theme] .filter{font-size:12px;min-height:44px;padding:7px 12px}
+  .software-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  html[data-theme] #software .appcard{padding:16px;gap:9px}
+  html[data-theme] #software .app-name{font-size:19px}
+  html[data-theme] #software .app-desc{font-size:14px}
+  html[data-theme] #software .card-meta,html[data-theme] #software .product-details,html[data-theme] #software .delivery-help{font-size:13px}
+  html[data-theme] #software .product-details summary{min-height:40px;padding:9px 0}
+  html[data-theme] #software .download-btn{min-height:48px;font-size:14px}
+  .catalog-foot{font-size:12px}
+  .catalog-foot button{min-height:44px}
+  .vin-drawer>summary span{float:none;display:block;margin-top:2px;font-size:11px}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:10px}
+  html[data-theme] .navbtn,html[data-theme] #themeSelector{padding:7px 8px}
+  html[data-theme] .dashboard-title h1{font-size:25px}
+  html[data-theme] .kpi strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #software .appcard,#software .download-btn{transition:none}
+}
+
+
+/* Product photography and optional, version-labelled app screenshots. */
+#software .catalog-photo{
+  display:block;position:relative;flex:none;width:calc(100% + 32px);aspect-ratio:2.12;
+  margin:-17px -16px 0;padding:0;border:0;border-radius:13px 13px 0 0;
+  overflow:hidden;background:var(--cc-surface-alt);color:white;
+}
+#software .appcard .catalog-photo img{display:block;width:100%;max-width:none;height:auto}
+#software .appcard .catalog-photo .catalog-scene{position:absolute;inset:0;height:100%;object-fit:cover}
+#software .catalog-photo + div{min-height:36px}
+#software .catalog-photo + .card-label{display:flex;align-items:center}
+#software button.catalog-photo{cursor:zoom-in}
+#software button.catalog-photo:focus-visible{outline-offset:2px}
+#software .catalog-phone{
+  position:absolute;top:9%;right:7%;width:37%;border-radius:13px;overflow:hidden;
+  border:4px solid #111722;box-shadow:0 0 0 1px #ffffff85,0 5px 18px #0009;
+}
+#software .screen-badge{
+  position:absolute;left:12px;bottom:11px;display:flex;gap:6px;align-items:center;
+  padding:6px 9px;border-radius:7px;background:#081425e6;color:white;border:1px solid #ffffff66;
+  font-size:12px;font-weight:650;line-height:1.3;
+}
+#software .screen-badge::after{content:"Screenshot"}
+#software button.catalog-photo:is(:hover,:focus-visible) .screen-badge{background:#14579e}
+@media(max-width:600px){
+  #software .catalog-photo{margin-top:-16px}
+}
+/* Show only the app viewport inside the phone frame. */
+.app-screen{display:block;overflow:hidden}
+.app-screen img{display:block;width:100%;height:auto}
+.app-screen[data-screen="oem"] img{margin:-23.5% 0 -27%}
+.app-screen[data-screen="eeprom"] img{margin:-11% 0 -38%}
+.app-screen[data-screen="v200"] img{margin:0 0 -14%}
+#appPreview{
+  width:min(410px,calc(100% - 24px));padding:0;max-height:94vh;max-height:94dvh;
+  overscroll-behavior:contain;background:var(--cc-surface);color:var(--cc-text);
+}
+@supports (height:1dvh){
+  #appPreview{width:min(calc(100% - 24px),clamp(306px,calc(55dvh - 42px),410px))}
+  #appPreview:has([data-screen="v200"]){width:min(calc(100% - 24px),clamp(306px,calc(42dvh - 32px),410px))}
+}
+#appPreview::backdrop{background:#04101fe0}
+#appPreview form{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;
+  position:sticky;top:0;z-index:1;background:var(--cc-surface);border-bottom:1px solid var(--cc-border);
+}
+#appPreview h2{margin:0;font-size:17px;line-height:1.25}
+#appPreview small{display:block;color:var(--cc-muted);font-size:12px;margin-top:3px}
+#appPreview button{
+  padding:0 12px;min-height:44px;font-weight:700;font-size:14px;color:var(--cc-primary);
+  background:var(--cc-surface-alt);border:1px solid var(--cc-border);border-radius:8px;
+}
+html:has(#appPreview[open]){overflow:hidden}
+/* Separate Volvo reader offers. */
+#software .reader-product{order:0;border-top:3px solid var(--reader-accent)}
+#software #volvoDiagProCard{order:-2;border:2px solid #ff8c2e;box-shadow:0 0 0 1px #ffd06c55,0 10px 30px #ff6d0033}
+#software #volvoSuiteUniversalCard{order:-1}
+#software #volvoDiagProCard .vip-hot{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:999px;background:linear-gradient(100deg,#ff6a20,#ffb52c);color:#241000;font-size:12px;font-weight:950;letter-spacing:.07em}
+#software #volvoDiagProCard .diag-access-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0;padding:9px 11px;border:1px solid #ffb638;border-radius:9px;background:#fff4d9;color:#512b00}
+#software #volvoDiagProCard .diag-access-price strong{font-size:16px;font-weight:950}
+#software #volvoDiagProCard .diag-access-price span{font-size:12px;font-weight:700}
+#software #volvoDiagProCard .diag-access-price a{text-decoration:underline;text-underline-offset:2px}
+#software #volvoSuiteUniversalCard .suite-access-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:4px 0;padding:9px 11px;border:1px solid #46aa80;border-radius:9px;background:#e8fff3;color:#17452f}
+#software #volvoSuiteUniversalCard .suite-access-price strong{font-size:16px;font-weight:950}
+#software #volvoSuiteUniversalCard .suite-access-price span{font-size:12px;font-weight:700}
+#software #volvoSuiteUniversalCard .suite-description{width:100%;margin:2px 0}
+#software #volvoSuiteUniversalCard .suite-description>summary{display:inline-flex;align-items:center;gap:9px;min-height:42px;max-width:100%;padding:8px 14px;border:1px solid #70b7dd;border-radius:999px;background:#173c55;color:#e9f8ff;font-size:12px;font-weight:800;line-height:1.25;list-style:none;cursor:pointer}
+#software #volvoSuiteUniversalCard .suite-description>summary::-webkit-details-marker{display:none}
+#software #volvoSuiteUniversalCard .suite-description>summary:hover{background:#225476}
+#software #volvoSuiteUniversalCard .suite-description>summary::after{content:"⌄";font-size:18px;line-height:1}
+#software #volvoSuiteUniversalCard .suite-description[open]>summary::after{content:"⌃"}
+#software #volvoSuiteUniversalCard .suite-description .suite-when-open{display:none}
+#software #volvoSuiteUniversalCard .suite-description[open] .suite-when-open{display:inline}
+#software #volvoSuiteUniversalCard .suite-description[open] .suite-when-closed{display:none}
+#software #volvoSuiteUniversalCard .suite-description-body{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-description>summary{background:#e9f4fb;border-color:#8ebdd8;color:#184a6e}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-description>summary:hover{background:#d8ebf7}
+#software #volvoSuiteUniversalCard .suite-bench{display:grid;gap:8px;margin:5px 0 2px;padding:12px;border:1px solid #426c85;border-radius:10px;background:#102b3e;color:#eff9ff}
+#software #volvoSuiteUniversalCard .suite-bench-heading{margin:0;font-size:14px;font-weight:850}
+#software #volvoSuiteUniversalCard .suite-bench-heading small{display:block;margin-top:2px;color:#c5d8e7;font-size:11px;font-weight:500}
+#software #volvoSuiteUniversalCard .suite-tested-count{margin:0;font-size:12px;line-height:1.4}
+#software #volvoSuiteUniversalCard .suite-bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#software #volvoSuiteUniversalCard .suite-bench-stat{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px;border:1px solid #4a85a0;border-radius:8px;background:#173b52}
+#software #volvoSuiteUniversalCard .suite-bench-stat span{font-size:11px;line-height:1.25;font-weight:800;text-transform:uppercase;letter-spacing:.035em;color:#acdff3}
+#software #volvoSuiteUniversalCard .suite-bench-stat strong{font-size:20px;line-height:1.12;font-weight:900;letter-spacing:-.025em;color:#fff;font-variant-numeric:tabular-nums}
+#software #volvoSuiteUniversalCard .suite-bench-stat small{font-size:11px;line-height:1.3;color:#d1e4ee}
+#software #volvoSuiteUniversalCard .suite-bench-note{margin:0;font-size:11px;line-height:1.4;color:#d1e4ee}
+#software #volvoSuiteUniversalCard .suite-esp-steps{margin:5px 0;padding:10px 12px;border:1px solid #426c85;border-radius:8px;background:#102b3e;color:#eff9ff}
+#software #volvoSuiteUniversalCard .suite-esp-steps strong{display:block;font-size:12px}
+#software #volvoSuiteUniversalCard .suite-esp-steps ol{margin:5px 0 0;padding-left:20px;font-size:11px;line-height:1.45}
+#software #volvoSuiteUniversalCard .suite-esp-steps li+li{margin-top:3px}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench,html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-esp-steps{background:#f1f7fc;border-color:#b8d2e4;color:#203a54}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-heading small,html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-note{color:#50677f}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-stat{background:#fff;border-color:#c4d9e7}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-stat span{color:#28628a}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-stat strong{color:#123d60}
+html[data-theme="light"] #software #volvoSuiteUniversalCard .suite-bench-stat small{color:#50677f}
+@media(max-width:350px){#software #volvoSuiteUniversalCard .suite-bench-grid{grid-template-columns:1fr}}
+#software .reader-product .reader-photo{position:relative}
+#software .reader-product .reader-photo .reader-photo-badge{
+  position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;justify-content:center;
+  min-width:54px;min-height:42px;padding:4px 10px;border-radius:10px;
+  background:var(--reader-accent);color:#061421;border:2px solid #fff9;
+  box-shadow:0 4px 16px #0008;font-size:21px;font-weight:900;letter-spacing:.03em;
+}
+#software .reader-product .reader-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#software .reader-product .reader-title-row img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
+#software .reader-product .reader-price{font-size:18px;font-weight:850;color:var(--cc-text);margin:2px 0}
+#software .reader-product .reader-price small{font-size:14px;font-weight:650;color:var(--cc-muted)}
+#software .reader-product .reader-suite-route{font-size:13px;line-height:1.35;margin:0 0 7px;color:var(--cc-muted)}
+#software .reader-product .reader-suite-route a{font-weight:750;color:var(--cc-link)}
+#software .reader-product .reader-preview-status{font-size:14px;line-height:1.4;color:var(--cc-muted)}
+html[data-theme] #software .reader-product button.download-btn:disabled{
+  margin-top:0;cursor:not-allowed;opacity:.64;background:var(--cc-surface-alt);
+  border:1px solid var(--cc-border);color:var(--cc-muted);
+}
+.more-nav{position:relative}
+.more-nav>summary{list-style:none;display:flex;align-items:center;cursor:pointer}
+.more-nav>summary::-webkit-details-marker{display:none}
+.more-nav-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:220px;display:grid;gap:5px;padding:9px;background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:10px;box-shadow:0 12px 28px #0005}
+.more-nav-menu .navbtn{display:block;white-space:normal}
+.more-nav-menu .theme-control{padding:6px}
+.bottom-links .owner-dropdown summary{font-size:0!important;text-decoration:none!important}
+.bottom-links .owner-dropdown summary::before{content:'⚙';font-size:17px}
+.volvo-compare{margin:10px 0 16px;padding:16px;background:var(--cc-surface);border:1px solid var(--cc-border);border-radius:12px;box-shadow:var(--cc-shadow)}
+.volvo-compare[hidden]{display:none}
+.volvo-compare h2{margin:0 0 4px;font-size:19px}
+.volvo-compare p{margin:0 0 12px;color:var(--cc-muted);font-size:13px}
+.volvo-table-wrap{overflow-x:auto}
+.volvo-compare table{border-collapse:collapse;width:100%;min-width:680px;text-align:left;font-size:13px}
+.volvo-compare th,.volvo-compare td{padding:10px 12px;border-bottom:1px solid var(--cc-border);vertical-align:top}
+.volvo-compare th{background:var(--cc-surface-alt)}
+.volvo-compare tr:last-child td{border-bottom:0}
+.volvo-compare a{color:var(--cc-link);font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.volvo-compare .status-note{font-size:12px}
+.status-badge{margin:5px 0;font-size:12px;color:var(--cc-muted)}
+.status-badge summary{width:max-content;max-width:100%;padding:5px 9px;border:1px solid var(--cc-border);border-radius:999px;cursor:pointer;font-weight:750}
+.status-badge p{margin:7px 0 0}
+.delivery-chooser{margin:12px 0 16px;padding:10px 14px;border:1px solid var(--cc-border);border-radius:12px;background:var(--cc-surface);color:var(--cc-text)}
+.delivery-chooser summary{cursor:pointer;font-weight:800;color:var(--cc-link)}
+.delivery-chooser p{margin:10px 0;font-size:13px;color:var(--cc-muted)}
+.delivery-chooser ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 22px;margin:10px 0 0;padding-left:18px;font-size:13px}
+.delivery-chooser a{color:var(--cc-link);font-weight:700}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#siteVisitorKpi[hidden]{display:none!important}
+@media(max-width:600px){.more-nav-menu{right:auto;left:0}.volvo-compare{padding:12px}.volvo-compare h2{font-size:17px}}
+</style>
+<link rel="stylesheet" href="software-reviews.css?v=1">
+<script src="recovery-redirect.js?v=20261121"></script>
+</head>
+<body>
+<header class="topline" id="home"><div class="wrap header">
+<a class="identity" href="#home" aria-label="Star Mobile Service home"><span class="brandicon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L29 19L44 21L32 30L35 46L24 37L10 43L15 28L4 19L20 18Z" fill="none" stroke="#4efff1" stroke-width="2.7"/><path d="M13 31L34 13" stroke="#b9faff" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><span class="brandname">STAR MOBILE SERVICE</span><span class="brandsub">SOFTWARE <em>LAB</em> / COMMAND CENTER</span></span></a>
+<nav class="head-actions"><a class="navbtn main-site" href="https://carkeyecu.com/">Main Website ↗</a><a class="navbtn" href="https://cars.carkeyecu.com/">Bay Motor Market</a><a class="navbtn" href="community.html#account">🔑 Activation</a><details class="more-nav"><summary class="navbtn">More ▾</summary><div class="more-nav-menu"><a class="navbtn" href="https://cars.carkeyecu.com/download/BayMotorMarket.apk">Market Android APK ↓</a><a class="navbtn" href="oem-directory/index.html">OEM Directory</a><a class="navbtn" href="km100-special-tools.html#freeDownloads">Special Tools</a><a class="navbtn donate" href="donate.html">♥ Donate</a><span class="theme-control"><label for="themeSelector">Theme</label><select id="themeSelector" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option></select></span></div></details><a class="navbtn" id="classicViewButton" href="classic.html">Classic view</a></nav>
+</div></header>
+<main class="wrap">
+<div class="dashboard-title"><div><h1>ECU Command Center</h1><p>Official automotive software downloads</p><button id="homepageButton" type="button" class="utility-link" style="margin-top:.35rem;cursor:pointer" aria-expanded="false" aria-controls="homepagePanel">⌂ Set as homepage</button></div><a class="utility-link" href="#vinLookup">VIN decoder ↗</a></div>
+<div id="homepagePanel" hidden style="padding:.6rem .8rem;border:1px solid currentColor;border-radius:.5rem;font-size:.85rem"><strong id="homepageStatus" role="status"></strong> <span id="homepageSteps"></span><input id="homepageAddress" aria-label="Download page address" readonly hidden style="width:100%;box-sizing:border-box"></div>
+<section class="kpis" aria-label="Downloads, V200 accounts and site visitors">
+<div class="kpi"><div class="k-label">App Downloads</div><strong id="totalDownloads" title="Verified Dec 27, 2026 at 07:31 UTC; refreshing now">5,924</strong><small>GitHub APK + WinKFP assets</small></div>
+<div class="kpi"><div class="k-label">V200 Users</div><strong id="v200Users" aria-live="polite" title="Verified Dec 27, 2026 at 07:31 UTC; refreshing now">155</strong><small>Email-confirmed accounts</small></div>
+<div class="kpi"><div class="k-label">V200 Downloads</div><strong id="v200Downloads" title="Verified Dec 27, 2026 at 07:31 UTC; refreshing now">1,899</strong><small>Recorded on GitHub</small></div>
+<div class="kpi" id="siteVisitorKpi" hidden title="Approximate count of visits, limited to one count per browser per UTC day. Counting starts when this feature is enabled."><div class="k-label">Site Visitors</div><strong id="siteVisitorCount" aria-live="polite">Loading</strong><small>One visit per browser/day</small></div>
+</section>
+<details class="delivery-chooser" id="paidHelp"><summary>Already paid? Find your download</summary><p>Choose the product you bought. Keep your PayPal receipt; the original purchase and access checks still apply.</p><ul><li><a href="volvo-suite.html#downloads">Volvo Suite</a> or <a href="volvo-diag.html#downloads">Volvo Diag Pro</a></li><li><a href="volvo-readers.html#recover">P1/P2/P3 or KVM reader</a></li><li><a href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/recover">J2534 ISO Worker</a></li><li><a href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/recover">Bosch VIN Change</a></li><li><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/recover">P3 V200 PIN Finder</a> or <a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/fiat/recover">Fiat BCM tool</a></li><li>FRM3 or direct PayPal purchase: <a href="mailto:Starmobileauto@gmail.com">contact support with your receipt</a>.</li></ul></details>
+
+<section id="software" aria-label="Official software releases">
+<div class="catalog-toolbar">
+<div class="searchrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search software, cables, versions…" aria-label="Search all software"/></div>
+<div class="filters" role="group" aria-label="Software filters">
+<button class="filter" data-filter="all" aria-pressed="true" type="button">All</button>
+<button class="filter" data-filter="windows" aria-pressed="false" type="button">Windows</button>
+<button class="filter" data-filter="android" aria-pressed="false" type="button">Android</button>
+<button class="filter" data-filter="paid" aria-pressed="false" type="button">Paid</button>
+<button class="filter" data-filter="volvo" aria-pressed="false" type="button">Volvo</button>
+<button class="filter" data-filter="v200" aria-pressed="false" type="button">V200</button>
+<button class="filter" data-filter="eeprom" aria-pressed="false" type="button">EEPROM</button>
+<button class="filter" data-filter="bmw" aria-pressed="false" type="button">BMW</button>
+</div></div>
+<section class="volvo-compare" id="volvoCompare" aria-labelledby="volvoCompareTitle" hidden>
+<h2 id="volvoCompareTitle">Which Volvo tool fits your work?</h2>
+<p>One vehicle: choose a VIN pass. Frequent work: compare the one-time reader licenses.</p>
+<div class="volvo-table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Price</th><th scope="col">Test status</th></tr></thead><tbody>
+<tr><td><a href="#volvoSuiteUniversalCard">Volvo Suite</a></td><td>One-off P1/P2/P3 CEM job</td><td>$5 per VIN or $50 for 72 hours</td><td class="status-note">P1/P2/P3 PINs recovered in owner bench tests</td></tr>
+<tr><td><a href="#volvoDiagProCard">Volvo Diag Pro</a></td><td>Suite with Diag, KVM and built-in key/sync workflows</td><td>Same $5/$50 VIN pass</td><td class="status-note">Owner reports key/sync command verification; coverage varies by module</td></tr>
+<tr><td><a href="#volvoReadersCard">P1/P2/P3 Readers</a></td><td>Frequent shop use of a chosen platform</td><td>$500 per platform, one-time; download also needs a V200 pass</td><td class="status-note">Coverage varies by module and adapter</td></tr>
+<tr><td><a href="#volvoKvmReaderCard">KVM Reader</a></td><td>Separate keyless module reader</td><td>$100 one-time; download also needs a V200 pass</td><td class="status-note">Live KVM coverage unverified</td></tr>
+<tr><td><a href="#volvo-p3-v200-pin-finder">P3 V200 PIN Finder</a></td><td>Legacy Windows + Android prototype</td><td>$100 bundle</td><td class="status-note">Windows tested on one Delphi CEM; Android unverified</td></tr>
+</tbody></table></div></section>
+<div class="software-grid" id="volvo-readers">
+<article class="appcard product-card" id="volvoDiagProCard" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo diag pro windows j2534 kvm cem vin dtc diagnostics p1 p2 p3 $5 single vin $50 unlimited" aria-labelledby="volvoDiagProTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/volvo-wagon.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div class="card-label vip-hot">🔥 VIP HOT · UI FIX 3 · BUILT-IN KEY &amp; SYNC WORKFLOWS</div>
+<h2 class="app-name" id="volvoDiagProTitle"><img src="data:image/png;base64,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" width="28" height="28" alt="" style="vertical-align:middle;margin-right:8px">Volvo Diag Pro</h2>
+<p class="diag-access-price"><strong>Single-VIN access · $5</strong><span>Uses the same VIN pass as <a href="#volvoSuiteUniversalCard">Volvo Suite</a></span></p>
+<p class="app-desc">Volvo Suite v60.9.21 with Diag and KVM tools. This update adds owner-supplied key and module-sync command templates; the owner reports verifying those commands. Key/sync write slots require a live Part+VIN lock. Suite P1/P2/P3 PIN recovery has separate owner bench results.</p>
+<div class="card-meta">Or $50 unlimited for 72 hours · confirmed V200 account required.</div>
+<div class="app-actions"><a class="download-btn" href="volvo-diag.html#downloads">See tested features and download</a></div>
+<a class="app-desc" href="volvo-diag.html">Installer details and SHA-256 ↗</a>
+</article>
+<article class="appcard product-card reader-product paid-card" id="volvoReadersCard" style="--reader-accent:#65d5e0" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo p1 p2 p3 cem readers j2534 v200 esp32-s3 pin search eeprom flash buy to own one-time perpetual 500 1500" aria-labelledby="volvoReadersTitle" data-p1-release-tag="volvo-reader-p1-v60.9.21-offline-license-v1" data-p1-installer-asset="Volvo_P1_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe" data-p2-release-tag="volvo-reader-p2-v60.9.21-offline-license-v1" data-p2-installer-asset="Volvo_P2_ESP_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe" data-p3-release-tag="volvo-reader-p3-v60.9.21-offline-license-v1" data-p3-installer-asset="Volvo_P3_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe">
+<div class="catalog-photo reader-photo"><img class="catalog-scene" src="assets/catalog/volvo-wagon.webp" width="618" height="302" alt="Volvo wagon" decoding="async" loading="lazy"><span class="reader-photo-badge" aria-hidden="true">P1 · P2 · P3</span></div>
+<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · PLATFORM READERS · BUY TO OWN</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
+<h2 class="app-name" id="volvoReadersTitle">Volvo P1, P2 &amp; P3 CEM Readers</h2>
+<p class="reader-price">$500 USD <small>per platform · one-time · no subscription</small></p>
+<p class="app-desc"><b>Choose one or all three:</b> Each $500 purchase gives lifetime licensed use of that platform reader. All three cost $1,500 total. A verified V200 $5/$50 pass is required before downloading. Activate the reader once with your PayPal receipt; reader activation itself does not need V200 sign-in. P2 includes one ESP32-S3 kit for US delivery; P1 and P3 require compatible J2534 hardware.</p>
+<p class="reader-suite-route">For $5 single-VIN access, <a href="#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
+<div class="card-meta">V200 $5/$50 pass required before download.<span hidden><strong id="volvoP1ReaderDownloads">—</strong><strong id="volvoP2ReaderDownloads">—</strong><strong id="volvoP3ReaderDownloads">—</strong><span id="volvoP1ReaderDownloadsNote"></span><span id="volvoP2ReaderDownloadsNote"></span><span id="volvoP3ReaderDownloadsNote"></span></span></div>
+<div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html">Compare and buy P1, P2 or P3</a></div>
+<a class="app-desc" href="volvo-readers.html#installers">Reader details and installers ↗</a>
+<p class="reader-preview-status">A verified V200 $5 VIN token or active $50 pass is required to download. The separate reader purchase activates the reader.</p>
+</article>
+<article class="appcard product-card reader-product paid-card" id="volvoKvmReaderCard" style="--reader-accent:#79d8b8" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo kvm keyless vehicle module reader j2534 security pin one-time perpetual 100" aria-labelledby="volvoKvmReaderTitle" data-release-tag="volvo-reader-kvm-v60.9.21-lifetime" data-installer-asset="Volvo_KVM_Reader_v60_9_21_Lifetime_Setup.exe">
+<div class="catalog-photo reader-photo"><img class="catalog-scene" src="assets/catalog/kvm-reader-car.svg" width="618" height="302" alt="Illustration of a car and key" decoding="async" loading="lazy"><span class="reader-photo-badge" aria-hidden="true">KVM</span></div>
+<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · KVM READER · BUY TO OWN</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
+<h2 class="app-name" id="volvoKvmReaderTitle">Volvo KVM Reader</h2>
+<p class="reader-price">$100 USD <small>one-time · no subscription</small></p>
+<p class="reader-suite-route">For $5 single-VIN access, <a href="#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
+<p class="app-desc">One-time account access to the KVM PIN reader with no recurring fee. Live KVM hardware coverage has not yet been verified for this build; a compatible J2534 adapter is required.</p>
+<p class="app-desc interface-spec"><b>Interface:</b> Compatible J2534 adapter with its Windows driver; hardware is not included.</p>
+<div class="card-meta">V200 $5/$50 pass required before download.<span hidden><strong id="volvoKvmReaderDownloads">—</strong><span id="volvoKvmReaderDownloadsNote"></span></span></div>
+<div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html?product=kvm">Compare, buy and download KVM</a></div>
+<a class="app-desc" href="volvo-readers.html?product=kvm">KVM details and V200 sign-in ↗</a>
+<p class="reader-preview-status">KVM uses a V200 account. Live KVM hardware coverage has not yet been verified for this build. Matching GPLv3 source is available to verified purchasers through support.</p>
+</article>
+<article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo suite v60.9.21 p1 j2534 pause resume checkpoint p3 esp vin recovery setup exe windows locksmith cem security pin search eeprom flash backup p1 p2 p3 esp32-s3 j2534 v200 $5 vin tokens lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/volvo-wagon.webp" width="618" height="302" alt="" decoding="async"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">BENCH TESTED · P1/P2/P3 PINS RECOVERED</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
+<h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.21 · P1/P2/P3 VIN Access</h2>
+<p class="suite-access-price"><strong>Single-VIN access · $5</strong><span>One VIN for life · no subscription</span></p>
+<details class="suite-description"><summary><span class="suite-when-closed">View full description</span><span class="suite-when-open">Hide full description</span></summary>
+<div class="suite-description-body">
+<div class="suite-bench" aria-label="Owner bench results">
+<p class="suite-bench-heading">Owner bench results <small>Recorded PIN recoveries; times and rates vary by module.</small></p>
+<p class="suite-tested-count"><b>PINs recovered:</b> 4–5 P1 · 3 P2 · 1 early P3 · 1 late P3</p>
+<div class="suite-bench-grid">
+<div class="suite-bench-stat"><span>Fastest P1 PIN</span><strong>2 minutes<br>51 seconds</strong><small>Autel V200 from KM100 kit</small></div>
+<div class="suite-bench-stat"><span>V200 full-sweep peak</span><strong>1,400</strong><small>candidates per second on P1 and P3</small></div>
+</div>
+<p class="suite-bench-note">R-Link RX7 was second fastest in the owner's J2534 tests.</p>
+</div>
+<div class="suite-esp-steps"><strong>ESP search can continue without the PC</strong><ol><li>Start the search from the PC.</li><li>Keep the ESP on independent 5 V power if USB disconnects.</li><li>Reconnect USB and press Connect in the monitor to see progress.</li></ol></div>
+<p class="app-desc"><b>For locksmith work:</b> Recover or verify supported Volvo CEM security PINs, then save read-only microcontroller EEPROM/flash dumps for authorized module service.</p>
+<div class="card-spec">
+<p class="app-desc"><b>Capabilities:</b> P1 memory capture; P2/P3 ESP PIN search; Delphi R32C P3 J2534 E², DataFlash, and confirmed R5F64524 ProgramFlash read with a local Save dialog; CEM identification and ESP firmware tools.</p>
+<p class="app-desc interface-spec"><b>Interfaces:</b> ESP32-S3 USB/HS-CAN; P2 bench J2534 with an installed 32-bit vendor CAN driver.</p>
+<p class="app-desc"><b>Access:</b> Each $5 USD purchase adds one lifetime VIN token, or choose a $50 USD one-time unlimited 72-hour pass. Both require a confirmed V200 account.</p>
+<p class="app-desc">The single installer includes v60.9.21 Volvo Suite with P1 reader and Windows host updates. The bundled ESP firmware images are unchanged, so this host update does not require an ESP reflash. Early Delphi P3 J2534 PIN search remains an experimental preview.</p>
+</div>
+<p class="app-desc"><b>P1:</b> ESP PIN search and known-PIN unlock; J2534 PIN search with pause/resume checkpoints and ranking progress; supported right-MCU EEPROM and full-flash reads with dual-read SHA-256. P1 search is experimental, and some backups are not clone-ready.</p>
+<p class="app-desc"><b>P2:</b> Full PIN search through ESP32-S3 with progress and checkpoints. The bench J2534 helper identifies the CEM and verifies a known PIN; it does not perform full PIN search.</p>
+<p class="app-desc"><b>P3:</b> ESP VIN-bound PIN search, live monitoring and retest. In the installed J2534 reader, read the live VIN, manually enter or reuse a found PIN with Verify PIN, then open read-only E², DataFlash, or R5F64524 768 KiB ProgramFlash backup with a user-selected save path.</p>
+<p class="app-desc"><b>Dump and device tools:</b> CEM Service Center checks local dumps, shows hex data and exports hash-checked copies. ESP tools include firmware updating and board/CAN controls.</p>
+<p class="app-desc"><b>Limits:</b> Other modules still need validation. In one separate P1 memory-read test, four ESP VIN reads and a two-pass J2534/V200 read succeeded. The P3 VIN retry was bench tested on one Delphi CEM. P2 live VIN reading needs validation. Each new ESP firmware version clears saved VIN, PIN and search data on that ESP while paid access remains with the V200 account. Key programming, cloning, module writes and a complete early P2 28F400 OBD dump are not claimed.</p>
+</div>
+</details>
+<div class="card-meta">Also available: $50 for unlimited VINs for 72 hours. A V200 account is required.</div>
+<div class="card-meta"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.21</div>
+<div class="app-actions"><a class="download-btn" href="volvo-suite.html#downloads">Choose a pass and download</a></div>
+<a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
+</article>
+<article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/bmw-coupe.webp" width="618" height="302" alt="" decoding="async"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · $5</div><img src="data:image/webp;base64,UklGRlYZAABXRUJQVlA4WAoAAAAQAAAAYwAAYwAAQUxQSMQLAAAB8H9t+3qn8f9v8Xw87sczoe5DG0pZtMsdqeAwnuoY8HLLpKt5UZcw7go1fL2QTuourFVb7XjdByZN6n0NWgEiQLP3fsr1A8nzubN3REwAw+4sAIRjLmxf8/uuzT2lOC71bO7645r2C49tBAjmqHNnQHRK213r+zV4lmWZBt/ZdfelpwQg+HryBn7K9d2ZhjF7c8G0AObrxRscNf9vkgbp7Vy7dH7rnOZp05rnts5furZzxyCS1l87GszXgzMYt6JXSiX948FrZh7hKehGzrzq7k2SUql3xTgwV3MG4++MlWVS98JZ+zG0N7MwyKAHzlrYLWWZ4jvHg9WWdzQtLSuR+m77YgRYCO7opXf86c9H4Dw/eO7BVf/pzIIB0Rdv65MSlZc24XwNBWjdqkTa/POxQDAHxrmSdCWRO7hH0p8wwFkAxv58o5RoayuEWnHGcU9IiT75zqFg5tjTOC8ux8nfI+N/VKnET+EZ1JnBQd//RIn05MmYqwkPLTtUUmXRKAieIQPfUFpO9Xnshaw0oL/iBgN8gFGLKiqprwV8DRgjVkqJXjgHgiNn4D+khzdm9zM51f2b9LLLA87gnBeUSKtGYMMWGP2MSop/EhEcuQNXSN9ZpF0HLVHPF7ep0+HygAs0/Liskp4ZTRimwIQPNaB3JoFRcJArj8606D3dslef3m0sMug572hAH04gDEtgWo9KevQwIkexH0jtPJ2Vk/S0fXq0cd8ijgMDHPaoSuqZRhiGQPNOlbXIA+aK/Vq61F2oip7mgM3atH8R4/d/OCTAIpW1s5lQNWPqblV0HXDAwRQO3CC1EV6Tmt0BG/TpYQWM/5I69zPjOlW0eypWJWNcjyqaB6Pu2LB1zQHOFbk5TubiRk08w9jrrfjjAs4f8lGi5d5cYJ4q6hmHVcXTtEFlzYPx/y9Jt1qjFbhP+jqBQd+VjsXnMW5T1r2XRY5Am8ra0ISvgvMjnldJ18LET6XlDybbAJfHMe8n/90UoqihIYTw1StvHoPLYVygOJvpAEfEtRrQMyPMFQvcogHdDCd/Is1j34HtV/3yfFwOHygc/FDO7/thqsVwym9G4Qks0oBuIRQy/kclPQpjNkiXwH/EmaQF+EGceWCfky667saVHR0rF1z5jVP2Bry5QYwbpTc4fc1n+tvRzrnIPaaS/hsr4BnbH2fvHsq+b0jtMH2Xdi9en2ocHpwBYy+57/2Kcsbv3d86BjAHxuQ07b1k5YBU0o9oAH/Ie1ncNxafz9wfVUnOgbXSDTBxu3qm0qzs2wQMGuc+tluSkjiOK3FcjlNJ2vnYtyIw5/b5m7LeHmnDtmzH6AAHwqSkot87y2W0qKwf03iDsgfg5I+1cxbck+oszIhaOiUlSZpJUppJUpbGiaT1rY00uotViaUdv5yzUwth1EPvHwI/VlktWA7nRm5L9GpkR36m5I2jjvxAu74Mv5IeJoLz10lJkmnIwfbMkkR6/XxoukPaefMxPKWdn+Pftkgv7OejV5VsG+ncUMYKVcoTCZyzTfrH20ovgHbpvcMCB/xOSlLlzSMpTaRbDoIFdxwDF0jzRz4mSR0HeSbGFa3AhjB3WlzRMgKe0zdL6j8f5kkbj4ezupSmyl9AShJ1nQkQRa9r4/yPlOqNmeACy1WJT3M2BPco2T7Sewgc/4HKfdP5H+nT02BOSbGKFlJW0cBsGiJmK9kpafeP9sbA+5HbE93DYJ5T41jfxQCM0euVlReWtP1MuEpZomGTkkz/SxR1p0kmPXUaGIDxHcXxqfg9jFuUbt3fuT0wDntRqdQ/Da5QmqkWlKZqJSxQrK3fhuDY07mDPk61CgMcTf2pfo4xuHHgMypVvgKzFWeqDWWJZsM9un0U3jOk8XOl/U04CLQr7R/t/BB49n5c34IJpSRTrShNSuM59EsQyOndkf2p2gk4F3Vmuh0jp2f/8wj7v61EtaNEb+0H3pHbuF3Zusg5Y7JSzXK5cBDRoVi1pFgdNFDQ3CylmowFrpfejnC5cA18RbFqK4v1VayAI3pbWkggeltaQKCAj7qU1JiSbF3kXT4CC6TuCE5KMk3HCgT+S4lqTbFaCAWM6cqSk6BN2rgProBrfCtLay/NuiNXwLHPBqkN7pLuw8gf+KYS1Z4SfQPLh/GgdBcNndJVhAKeJ7L6yJ7AFwhcLXU2HLNLmoHl84wpaRiHI9Ou0fh8xgxp97EXSL2H4/MF2hTXhRJdTMjnObxPuqBdWudx+YwHsjqJ9SCWzxE6pfkd0lqM3I7GD5XWR6oPGnG5MNZKq/8oLSHk85xcyVQfmSrH4vMFlkm/75baixhfU1onSnUhVqRd6toitRYJXKG4XmJdRihysbSlR5qLFbmhfspaWMSYK/WUMjUXMVbWT6yVWJFmZaVKpqnFOlROhzMbzoo6ik1VVqlWJRvOdDjL1ZimrFLK1FxspWINY5ZqGGP9X7HzlZV6pLlFAgtVrp8bCEXmSD1bpFZCkcsU18+1RQIXS1u6pfYixgVK6yXVRViRdqnrj9KSIp4TEmX1kalyPL7IEun3HdJaLJ+j8QOl9ZHqw0ZcPmOttHq+1BlwuTAeVFwfse7HyO0IndL8C6S+w/H5AhcrqZc2Qj7P4X3SBcd+Js3A8nlG71JWFyqNweczZki7j214U7qakA/PE1lSD0n2BJ78gaulzgbukh7EChjfUH3om4QCxoPSXdAmbdgHlw8XdWdp7aXZW42O/I79N0ttcFKSaTpWINCipPYS/RehgDFDWXISRG9LCwgFnI/WKam1RF2RdwUCC6TuiMD10tsRLh/GV1XJaizWVzDyO6K3pYUEY7JSzXJWAKNDcW3F6sAoaG6WUk3GnIs6M91OIef3e0tJLSV6e3/vCnG7sr9HzhFoV9o/2vkCeMaV4rR2sqQ0AaOgd0f2p7qGAI6m/lQ/x4pgzFaS1UoWazZGUeNXSvtH4QBjldKt+ztXhECb0rQ2slRXESjq3EEfp1qFAXhOjWN9FytEoFVZUgtJpqsJFDZ+oCQ+Fb8Hxj1Kto/0vhDG7AFVsmGLVZpDoLD3I7cnugdjMHdaXNEyQjECE7uUpMOTpuo6i0DxwDJVyqe6ITBWqFKeiBXDOOgWKU6rlybS7w7AKG5MLFe0HGNI50ZuS/RqZK4YBue9KiVJVo0sSaR154FR3Fn0qpJtI70bCqNFZf2YUAWcEVrXS0riNMuTpUkiaV1LA+aoYuDHKqsFI6+536uSTMKqAAbRtx7bKUlpXInjShzHiSTtfmxuBEY1jUlJRb93Rm7P2L44e+8Q56uBM2BM6/3vlpUzff/eS8YC5qimd4e+l8V9Y/H5MP5bJT3mzFUDnHmg4dgLL1u4sqNj5Y3XXXhyA+DNUVVn7nEN6L8xigZWa0CLCK4qgA9GQQueagcWaUC3ECjsrOEZDehaomoBzlsIZmYhmHdUP2K+BvTMCHPF8DRtUFnzCNWr1cAlKmtDE55qGuN6VNE8gqsnF2hTRT3jMKprTN2tiq7D+/rxnutU0e6pGNUONO9UWYvA6sVgkcra2Uyg+oFpPSrp0cMIrh5c4LBHVVLPNALDGZjwoQb0ziSw2jOY9I4G9OEEAsMbGP2MSop/HGGutpwR/ThWSc+MJjDcxoiVUqIXJkFwteMCTHpBibRyBMbwe2jZoZKSxaMg+NrwAUYtTlTSjhbw1KIzjntCSvTJDw4FMzdczgwO/f4niqUnT8QcNRqgdasSafOvxwLBXPWcBWDszzdLiba2QqB2vaNp6YASqe+2L0aABXOuiHMWDIi+eFuflKi8tAnnqWmD0+6MtWf3wlkHsqcPIdigIQTPngfOWtgtZZniO8eDUevOYNyKXimVtOnhq2ce4SjoRs686u5NklKpd8U4MEcdeoNRV70mKZOk3s61S9tb5zRPm9Y8p7V96drOHZKUSfrbtUeBeerUG7gpC94cpNrZmwumeDBPHTsDwiltd63vHyrLhtrVdfelpwQgOOrcWQAIx1zYvubpNzf3fBbHn/Vs7vrjmvkXHjcCIJhj2AFWUDggbA0AANA8AJ0BKmQAZAA+JQ6FQiGGhufVBgCRKAMnCRLWz8dPwr5L/uB+PXThHF6yPrH5b/1X53/oB+M3yT8wD9K/7N9p/cT8wH8e/pf+j/yXux/6D+q/wD3AegB+p3WAfz7/XewB/Gv5h/9PXE/a74G/23/bH4C/5N/af/T1gHCJ/0/tQ/tv49ftr7C+Ony37TfuB0G+iOzb+o9i/7n3u8Aj8W/mP+E/Lrgjqv/5j1CPVP5R/mf7H+3vnX/ynoj9efYA/k38y/1f5resx4U/lvsBfxD+a/5/+pflF8bn+J/gf8b/xP+R7WfoT/g/cN9gP8Z/lf+T/sH+M/73+b////x+9b1y/tx7C36Ysat/kBZIEEPDlSMKTfdSG4r4Sp7mnrMI1ROKgXxiXgZKmP2hVIExULWNbUL+RiuBWhDqYMNhI+wLQmT8MdlqHI4Zue8NVo7HFkSbh2Hh9L+InBfSlrQSDeVhhwDcsNiPdsU0vXdMK0QokNsO/1Uklotu5rIMxGOvZYjXFj/hXaUlDX6baW/aRgUx97r8bWbtRw24478v1qFieLi7oj0gqXtZMSkIlb306jHmrDzhtIhs856ZuFiuSiIn6t1OxbK7+RWUyL8t/uF2fhBPbDkMHWJu3nsu/Rmh8wbPrncKAb1jmLGRqHIuwAD+/7kO//+rPnLH8RX5FLu7p+4hv6QgrIuM7hcvLMgwEANcSRq5eXsD/+a0ntu3PIPfquqOoq4+LW/D8aSsU3rZhSBBGKTND5SJNsc4th7jESLlRaUUGIkzOwJo879Jm4loZtkjoZm8fads2uJJn10nKOxSeh8O4i/8FhIHUi0MSGe/Ws/grSAWvw7pdrLbPBofP+h6i1CP5DgFTMzfSOq5O9DU9ygyd3UbtSKhLUax4hyJ7BNeuYMOft7BY0R8EKP2fyXfcxg2OWfRynslohGxD8S0p3oL+Tn2qz0Ydj/j27fJcKXXel60Buwjptiyu8YBk/M8biplcpODR2GxtWtN2rF5RXfUYM8DT3ui2NsqHdksn03QDHInqovqPRyDSo+wu0NbJRmsQH0/qmdHehq38hGC0PelWbrzcJX6bT1LP62zCLrpiMstMFLNeWwRa3vcl7X0TF3hKCsezqqv653ydM14tjrwhlCV1i6pN2r0AMIUYsbxBcQjGSSa/QGZh2Ol38lAR1xeHL0Xzs4XeX7WS/66I0kKlkzGd4d1qjWfFU7Cj/7kOZs7bSGXOdwYDqcI3CzXE0Nq6zXrmRnTI8mn2+BiBAQEB8hj/eHvBGRcfc2uJ3RBcxgL+Dow7ev8LdDGmxEAyT9OVvcJdNwOcL2dx+/oDc/tjJ8bhh2MMi44vD3pX1po0ptB64Oog8qUZiEClkBQH5GUzHvT/BvArpMEHDYeLqcFonx6xs/Hdl47AbgLXusjXpZEe5a4hQGLtCj0pXlTWXU3NmrvGTIoBFX30fVbQRpUCXKxDEobF2rRfXpvuSSt9xBu9Bp9CWJIFu+p/HjKRVqsMmagsCpnl6WEmUzEkVAzO0eVgofKtqqC6Z2QxIpsmY/R/Oah4+oUkVAnsYEV3xlrmxb5QXFDuuZFZA8KTX893KmvvWQHUOOM+WmJNaZaCk8SGlwhwvh+KSzBKK264eVQTpqjlqWb0/iv1csajNMZjPAf9QX8ZZk2HAFCVjz/v3faL4TkDvMVoI4Ref9OqbfMSCSy6VmrinGbL+H8pFMit7sMt/pBWnbyv6vZMWIxQ8A72uwrRCTbzrMC+I8BEi1GX/Ga1imWSh7Q3AJWUSVpvz3fDyYAWi3ll78CcyHvsCtOy2OxoY3rhELPBn/bG0ZZ6wz+f4D4zgf7rtY+nBt1O2MF6w+HwbRZSa+fymjcjOUPeJlZKEsaarjPw+9b5ul398TJ/W8zGVAWi5/8nNXEIh7h6+yj9Vj8UrGVKXtM08HMbyrDgiR0TBm672mvGNUWXvqWLVwb1d45kMePEpKBV4SxlYX+XV0mHHNKLq40dDeuLAZLd3qUpnwN2DV9Hcb4+4olxVXO7ZiE3/n8DXZJmpJ903hUjzHdISv6PUS75gbK76wKhoDbv9dvWTtQ37Gq1v7P1FoaoiO56ZTgOFy3l/iv2poDOGjY2x/W2TcEVv4OJQnHYYcp34flsKHmmtj9TIEeKebsuIWrNc7BsXdMBAsvP5nVgGOB2ccy/N6RlZFfrl8YoLDk+7Be25yjSdPjABgPI+AR0znxm2epUi3y0/24p1ED6yQ/atpPUbLn/LKWLNQacb/3RqeGgjT/MLAaYGMyjXPVcObjwrGkMwNHDSIZeQXpZwfwFP5VkrmhHBIyYD7fKMfSd7hL8Ciom5Q/otdOqgzyDaTPDWhDcgP8z3/6tFD5kbnUMIWT6CBBxw+FytBICCZKr7NXYejxU9UVONlCP1kH+PtOs5UrnYDn+veKzaFBfec+aD9QsrQe5GC8gWfFgFP7vDgwyFO9f8g7pPZQGkJBC7Amml0/+Fu4XU60c93SBo0HcSEG85BIrISYofXOPSfltZd2292Drv3GDZ/1gz4Yq5ZXFKlWbsBV41euUF185wQ4PdTvIhmZPJhoWVnGDwQDjBRczhBf2DRzbfoiJe684tVHQK0jaBYH1AEe0Y7WWNEqhi5iBAe7wu7DoWJnGE44zuXsZ4BImt0XF8Ap793dqqoSqDBw/TWDwM8zy/zFEhX+AiGJuroLbJSZJY1HZqwb97xMYh4AzlJsq3pRTG1D6x5amfAZ5LiitgAnuLoXc76dXGDFgCCXdUpv39y7SXnR2qEYCwtwQPrmvlePdsj5V2vAsj+wAZPnJQIjEvKB5KKs3+ibUvHPlaDmjElckkGcCzqw3Wa1ajesLyF5oUNhyUfJtK1Yn/iGf/rPSBo96mPz9oRtrm2qp2i1/2/gtU2f5D6kNlXa43O2Nge25L0ICGdx8J1sonnQetOSVPIUAe4TMUbobaPqBVdlyqKG0K496IxFAioPuNIXCtw52ecXB++BjQ/v5d9KdNNdplycPbMuLyV6P0dZhTB9FRoA0J4J2THxIdGgfC6vZwrI+waowv6+HDmuG/VDgxx0q1a8AsXP5pDt0kPV5waSe+WkI8caoC5FFKuWL7OQ0fhjvsJpnTwHY4xr2LnPJEyPQhkbUWPRBnWuUkCkgPHzuCkYTFBIqNVqSDcQSNKzCCzFtWcCTLdP1B4gfgzQcONtmJTAHoxNfO8voP2u/ePDjMDwqDPN073cF2YcvlCsEYJzTKrBgyP5Tf8mx/rur3x25AY601eGxyqbq62UU8RoSQoc/VJGD4KUHXUfxaKjzAmCsanzfEalevYHRYr82XC8XE6Hdf2mjZ/N7lHhBNKV7A5naEhp2VfQ2jBojbb7M+IcwmThYN3UXrcEmt5/o2T0ORM83L5AjEYIbMXBDwI7Qc6Ym5n6OrgFTwX1YASFnYTrSwN1JrILPZvhhnf9StZAQ4K81o0OdgaUykrG/KZfmVMgj+oikOOL4mD8uuZPQpl0HnyVBfuhwXsZX42TsIxNYbxqe1zeYJPbi3Ns9JbV9RcrUglqqLPv55JhV15qRSktgte8LLAZ1sjozoZL7ta4HDc5oHO8LDrr8UbgX/ebJr59Ww9c1Rgb/g8YmWlnaK8YE6xlPpZpfc38iyiOeTPnCgTb3F+el9cg1A3vU8XsOfwKZlNEWCObFnJoDI3TwqBIC1e9Am5bdmkgryMP2/MwapDphhWimXVg4pysYtuYI0Senu9BiZPZ4+XiAS3Xo+RxiJv/6MDxJGPnmkl7pplpWqxp6IWoGHHgjhC7NCeTkpii8QUG+bbX/7VrEu/8aC9OzT8EhX+jTnSz9/RfPEb03j/uIHVbwKN1FwVrsW6OGs+x8Lqr4W6fc6mP6UAqZnjgXg+hFEd+QISD2Q6m0uItFNGmIvWk2eY4b53UkffEfM8AD6olRC5YeaPA3HAvDiuRqhQ3H7C7OzovrmG5CWwEtGjsTmsHcbZ6qJxlJJdyGil2UGxThV+0+zbUCqbm2fnlsOs2XxAe/WP1PHlRWK6h83MMmM75SN9Pfv78SO5NgnpWN6XRkj8I6i42GuXGGlDQA/N0tMW63nBB8waYo6fc0eCWcgBmhewf5PB7tJt/9g7E6ieVU2JbhWQk8wwXJjdm7qO+z+5/l59TILdYddAVl9dUuQRXhuH+vUP/qkv+ugOTPCff0azWJ9Xn24kekgalCckuhxX22lLlKcQoK93lrbFNHByhtS0mG3LCULDDB6FbkopFXira+sze00g4JD8jMUN7J8aasbLoRAZyHin9kviK4ic/rtJmG4uKEDY4NAtCUfn7pBzorEV8rSXC5r4mq9Tq0oHp3B7yPZXE3kEemvXc9RwcbFfhZD8/sqXM2PRLiL70YOcBDiu0twXPp2JtlZd7LZ70nnvrg74+anXvwGJItK2QxuaM3W5EQimH/994v+/opSKEffdmhuPIiQP/V5mMo2wRRZIi0cL+GUMe6a+rPcrhaICV3VOc6UaWgBCPTwDxZSU/hCQkWMBg2jEVPkw/iGEHSbrFZI6VTGTWBvYl1Ru+h+EUrdI4sgFfsBKfYq3NlHGEIEaZXQ9/6veAAAA=" alt="BMW" width="36" height="36"></div>
+<h2 class="app-name" id="winkfpTitle">WinKFP 2026</h2>
+<div class="card-spec"><p class="app-desc"><b>Does:</b> BMW ECU flashing &amp; programming</p><p class="app-desc interface-spec"><b>Interface:</b> BMW K+D-CAN USB cable</p></div>
+<p class="app-desc">Sign in and pay $5 inside the software.</p>
+<div class="card-meta"><strong id="winkfpVersion">v0.4.1</strong> <span id="winkfpSize">· 327 MiB</span></div>
+<div class="card-meta"><strong id="winkfpDownloads" aria-live="polite">…</strong> GitHub downloads</div>
+<a id="winkfpDownloadLink" class="download-btn" href="https://github.com/kaissymarji/star-mobile-storefront/releases/download/winkfp2026/winkfp2026-0.4.1-Ready.exe">Download EXE</a>
+</article>
+<article class="appcard product-card paid-card" id="porsche-m5-synchronizer" data-platform="windows" data-family="eeprom" data-paid="true" data-search="porsche m5.2.2 ecu synchronizer boxster 986 996 carrera 24c04 93lc66 alarm donor ecu" aria-labelledby="porscheM5SynchronizerTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/boxster.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · BY INVITATION ONLY</div><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Porsche_Wordmark_Logo_Black.svg" alt="Porsche logo" width="92" height="22" loading="lazy" style="box-sizing:content-box;object-fit:contain;background:#fff;border-radius:4px;padding:3px 6px"></div>
+<h2 class="app-name" id="porscheM5SynchronizerTitle">Porsche M5.2.2 ECU Synchronizer</h2>
+<div class="card-spec">
+<p class="app-desc"><b>Does:</b> Opens donor ECU and alarm dumps, displays the important fields, and creates a separate ECU output.</p>
+<p class="app-desc"><b>Coverage:</b> 1997–1999 M5.2.2 family · 1998 tested · exact EEPROM layout required.</p>
+<p class="app-desc interface-spec"><b>Input:</b> Bosch M5.2.2 24C04 ECU + matching 93LC66 alarm dump.</p>
+</div>
+<div class="card-meta"><strong>$500 USD</strong> · By invitation only</div>
+<details class="product-details"><summary>Access &amp; payment</summary><p>Send $500 USD via PayPal to <a href="mailto:Starmobileauto@gmail.com">Starmobileauto@gmail.com</a>. After payment, email the transaction ID to request your invitation and access.</p><p>Original dumps remain unchanged. Checksum correction is handled separately.</p></details>
+<a class="download-btn" href="mailto:Starmobileauto@gmail.com?subject=Porsche%20M5.2.2%20ECU%20Synchronizer%20Invitation">Request invitation ↗</a>
+</article>
+<article class="appcard product-card" id="oem-directory-android" data-platform="android" data-family="directory" data-paid="false" data-search="oem directory android apk locksmith manufacturer key codes service portals" aria-labelledby="oemDirectoryTitle">
+<button class="catalog-photo" type="button" aria-haspopup="dialog" aria-label="View OEM Directory screenshot" data-build="Web version · Service portals" data-description="OEM Directory manufacturer search and service portals">
+  <img class="catalog-scene" src="assets/catalog/key-fobs.webp" width="618" height="302" alt="" decoding="async">
+  <span class="catalog-phone app-screen" data-screen="oem"><img src="assets/catalog/oem-screen.webp" width="709" height="1536" alt="" loading="lazy" decoding="async"></span>
+  <span class="screen-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></span>
+</button>
+<div class="card-label">ANDROID</div>
+<h2 class="app-name" id="oemDirectoryTitle">OEM Directory</h2>
+<p class="app-desc">69 OEM service entries and 33 manufacturer key-code routes. No cable required.</p>
+<div class="card-meta"><strong>v1.4</strong> · Android 6.0+ · 505 KiB</div>
+<div class="card-meta" aria-live="polite"><strong id="oemDirectoryCount">0</strong> APK downloads<span id="oemDirectoryCountStatus"> · last checked Nov 26, 2026</span></div>
+<div class="card-meta"><span id="oemDirectoryEarlierClicks">56</span> earlier download-button clicks</div>
+<a id="oemDirectoryDownload" class="download-btn" href="https://github.com/kaissymarji/star-mobile-storefront/releases/download/oem-directory-v1.4/OEM-Directory-1.4.apk">Download APK</a>
+</article>
+<div class="catalog" id="catalog" aria-live="polite"><div class="empty">Loading GitHub releases…</div></div>
+<article class="appcard product-card paid-card" id="j2534-july-2024" data-platform="windows" data-family="flasher" data-paid="true" data-search="j2534 july 2024 windows iso passthru subaru calibration" aria-labelledby="j2534July2024Title">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/subaru.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · PAID</div><img src="data:image/webp;base64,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" alt="Subaru" width="60" height="29"></div>
+<h2 class="app-name" id="j2534July2024Title">J2534 July 2024</h2>
+<p class="app-desc">Subaru J2534 flasher and calibration files.</p>
+<div class="card-meta"><strong>$100 USD</strong> · 2.73 GB ISO</div>
+<details class="product-details"><summary>Download &amp; delivery</summary><p>After PayPal verifies your payment, your ISO download link appears. Keep your PayPal receipt to recover the download later.</p></details>
+<a id="j2534IsoCheckoutLink" class="download-btn" href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/checkout" aria-label="Buy J2534 July 2024 ISO for $100 with PayPal">PayPal · $100</a>
+<div class="delivery-help"><a href="https://j2534-iso-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your ISO</a><small>Use your PayPal transaction ID and purchase email.</small></div>
+</article>
+<article class="appcard product-card paid-card" id="frm3-jlr-bcm" data-platform="windows" data-family="bmw eeprom" data-paid="true" data-search="frm3 jlr jaguar land rover bcm recovery sdd d-flash eeprom repair windows zip" aria-labelledby="frm3JlrBcmTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/jaguar.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · PAID</div><img src="data:image/png;base64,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" alt="Jaguar" width="74" height="34" style="box-sizing:content-box;object-fit:contain;background:#fff;border-radius:4px;padding:3px 5px"></div>
+<h2 class="app-name" id="frm3JlrBcmTitle">FRM3 &amp; JLR BCM Repair</h2>
+<div class="card-spec"><p class="app-desc"><b>Does:</b> FRM3 &amp; Jaguar BCM EEPROM repair</p><p class="app-desc interface-spec"><b>Interface:</b> None · offline file repair</p><p class="app-desc"><b>Input:</b> 32 KB D-Flash dump</p></div>
+<div class="card-meta"><strong>$100.00</strong> · <span id="frm3JlrBcmDownloadCount" aria-live="polite">—</span> verified downloads</div>
+<details class="product-details"><summary>Details &amp; delivery</summary><p>Windows 64-bit ZIP: reconstructs supported EEPROM images from 32 KB D-Flash; Jaguar BCM Recovery adds SDD preparation for supported Jaguar BCMs.</p><p id="frm3JlrBcmPurchaseNote">After PayPal confirms payment, the ZIP downloads in the same browser. Executables are unsigned; Chrome may flag the ZIP.</p></details>
+<a class="download-btn" href="https://frm3-bcm-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $100</a>
+</article>
+<article class="appcard product-card paid-card" id="bosch-vin-change" data-platform="windows android" data-family="eeprom" data-paid="true" data-search="bosch vin change bmw edc17cp09 med17.5 med17.8.31 med17.9.7 me17.5.6 mev17.2.2 mevd17.2.g windows android exe apk checksum" aria-labelledby="boschVinChangeTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/ecu.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div class="card-label">WINDOWS + ANDROID · PAID</div>
+<h2 class="app-name" id="boschVinChangeTitle">Bosch VIN Change</h2>
+<div class="card-spec"><p class="app-desc"><b>Does:</b> Edit VIN in supported Bosch ECU files</p><p class="app-desc interface-spec"><b>Interface:</b> None · offline file editor</p><p class="app-desc"><b>Input:</b> ECU dump file</p></div>
+<div class="card-meta"><strong>$25.00</strong> · Windows v1.6 / Android v1.0</div>
+<details class="product-details"><summary>Compatibility &amp; delivery</summary><p>Windows 64-bit and Android 8+. Hex/ASCII previews and CS1/CS2 updates on supported records: BMW EDC17CP09, MED17.5, MED17.8.31, MED17.9.7, ME17.5.6, MEV17.2.2, MEVD17.2.G.</p><p id="boschVinChangePurchaseNote">One $25 payment includes both platforms. Both download links appear after payment. Google Drive may also send sharing invitations. Sign in to Drive with the Google account for your PayPal email.</p></details>
+<details class="status-badge"><summary>Beta / Status</summary><p><strong id="boschCheckoutClicks" aria-live="polite">—</strong> checkout clicks recorded since November 22, 2026. This counts clicks, not purchases or downloads.</p></details>
+<a id="boschCheckoutLink" class="download-btn" href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/checkout">PayPal · $25</a>
+<div id="boschDeliveryHelp" class="delivery-help"><a href="https://bosch-vin-change-fulfillment.kaissymarji.workers.dev/recover">Already paid? Get your downloads</a><small>Use your PayPal transaction ID and purchase email. Do not pay again. Need help? <a href="sms:+19252789301">Text 925-278-9301</a>.</small></div>
+</article>
+<article class="appcard product-card paid-card" id="volvo-p3-v200-pin-finder" data-platform="windows android" data-family="volvo eeprom" data-paid="true" data-search="volvo p3 delphi cem pin finder autel v200 windows android can paypal" aria-labelledby="volvoP3V200Title">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/volvo-rear.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS + ANDROID · PROTOTYPE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo logo" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
+  <h2 class="app-name" id="volvoP3V200Title">Volvo P3 V200 CEM PIN Finder · Legacy Prototype</h2>
+  <div class="card-spec">
+    <p class="app-desc"><b>Does:</b> Identifies the CEM/VIN, searches for a working decimal security equivalent, and confirms a candidate.</p>
+    <p class="app-desc interface-spec"><b>Interface:</b> Autel V200 over CAN. Windows v9.1 uses the V200 J2534 driver; Android v5.1 connects directly by USB-C OTG or paired Bluetooth.</p>
+  </div>
+  <div class="card-meta"><strong>$100 USD</strong> · one ZIP includes Windows v9.1, Android v5.1, guides, checksums, and GPL source</div>
+  <details class="product-details">
+    <summary>Compatibility, test status &amp; delivery</summary>
+    <p>Windows was bench tested on one Delphi P3 CEM, part 31254838 AC. Other CEM variants are unverified. Android built and passed package/signature checks, but direct phone-to-V200 operation has not been bench tested.</p>
+    <p>The 8 KiB EEPROM reader accepts a valid detected VIN after its PIN is verified on the connected CEM. Each read segment and resume checks that VIN again. Other CEM hardware and firmware variants remain untested. A verified PayPal payment starts the private bundle download; keep the transaction ID and purchase email for receipt recovery. GPL-covered software may be redistributed under its license.</p>
+  </details>
+  <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/checkout">Buy with PayPal · $100</a>
+  <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/recover">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
+</article>
+<article class="appcard product-card paid-card" id="fiat-bcm-v200-suite" data-platform="windows" data-family="eeprom" data-paid="true" data-search="fiat bcm v200 suite r5 fi3 70f3632 70f3633 vin editor m95128 8gmcc1 8gmcc2 ecu sync paypal" aria-labelledby="fiatBcmV200SuiteTitle">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/fiat.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS · PAID</div><img src="assets/fiat-badge.svg" alt="Fiat logo" width="42" height="42" loading="lazy" class="brand-card-logo"></div>
+  <h2 class="app-name" id="fiatBcmV200SuiteTitle">Fiat BCM V200 Suite R5</h2>
+  <div class="card-spec">
+    <p class="app-desc"><b>Does:</b> Supported Fiat FI3/70F3632/70F3633 V200 workflows, plus offline 8GMCC1/8GMCC2 M95128 VIN editing and Prepare ECU for Sync.</p>
+    <p class="app-desc interface-spec"><b>Interface:</b> Autel V200/J2534 for supported live profiles; an EEPROM programmer is required to write generated M95128 BIN files.</p>
+  </div>
+  <div class="card-meta"><strong>$100 USD</strong> · verified PayPal payment and private Cloudflare delivery</div>
+  <details class="product-details">
+    <summary>Compatibility, dump limits &amp; delivery</summary>
+    <p>Live functions depend on the exact BCM firmware/profile; the MCU family alone does not guarantee support. The offline editor requires a complete supported 16 KiB M95128 dump and creates a modified BIN—it does not physically write the external EEPROM through V200.</p>
+    <p>Keep an untouched backup and verify every generated file before programming.</p>
+  </details>
+  <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/fiat/checkout">Buy with PayPal · $100</a>
+  <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/fiat/recover">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
+</article>
+<article class="appcard product-card paid-card" id="km100SpecialTools" data-platform="windows" data-family="flasher" data-paid="true" data-search="med9.1 ecu flasher windows pc vag paypal autel maxivci v200 j2534 passthru" aria-labelledby="km100Title">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/audi.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div class="card-label">WINDOWS · PAID</div>
+<h2 class="app-name" id="km100Title">MED9.1 PC Flasher</h2>
+<div class="card-spec"><p class="app-desc"><b>Does:</b> MED9.1 ECU flashing · preview build</p><p class="app-desc interface-spec"><b>Interface:</b> Autel MaxiVCI V200 / J2534 PassThru (preview)</p></div>
+<div class="card-meta"><strong>$25.00</strong> · PayPal checkout</div>
+<details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Designed for the Autel MaxiVCI V200 and selectable Windows J2534 PassThru drivers. V200 driver open/close was tested; full ECU reads and writes and other adapter models are not verified. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
+<details class="status-badge"><summary>Beta delivery</summary><p>The after-payment download has not been tested with a completed purchase. If it does not open, keep your receipt and <a href="mailto:Starmobileauto@gmail.com">contact support</a>.</p></details>
+<a class="download-btn" href="https://www.paypal.com/ncp/payment/MPWUNM58GEEV8" target="_blank" rel="noopener noreferrer">PayPal · $25 ↗</a>
+</article>
+<article class="appcard product-card paid-card" id="me7-flasher" data-platform="windows" data-family="flasher" data-paid="true" data-search="me7.1 me7.1.1 me7.5 ecu flasher windows pc vag paypal j2534 passthru k-line autel v200" aria-labelledby="me7Title">
+<div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/golf.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
+<div class="card-label">WINDOWS · PAID</div>
+<h2 class="app-name" id="me7Title">ME7.1 / 7.1.1 / 7.5 Flasher</h2>
+<div class="card-spec"><p class="app-desc"><b>Does:</b> Bosch ME7.1 / 7.1.1 / 7.5 flashing</p><p class="app-desc interface-spec"><b>Interface:</b> J2534 PassThru · adapter compatibility unverified</p></div>
+<div class="card-meta"><strong>$25 USD</strong> · PayPal checkout</div>
+<details class="product-details"><summary>Interface requirements &amp; delivery</summary><p>Intended for a Windows J2534 PassThru interface supporting the ECU communication protocol (K-Line where required). Autel V200 is an intended adapter, not a confirmed flashing interface for this build. No specific adapter has verified full flashing support. Confirm compatibility before purchasing.</p><p>Keep your PayPal receipt.</p><a href="km100-special-tools.html">View flasher details ↗</a></details>
+<details class="status-badge"><summary>Beta delivery</summary><p>The after-payment download has not been tested with a completed purchase. If it does not open, keep your receipt and <a href="mailto:Starmobileauto@gmail.com">contact support</a>.</p></details>
+<a class="download-btn" href="https://www.paypal.com/ncp/payment/GZAVP89LSPZB8" target="_blank" rel="noopener noreferrer">PayPal checkout ↗</a>
+</article>
+<div id="noResults" class="empty" hidden>No software matches this filter or search.</div>
+</div>
+<div class="catalog-foot"><span id="statusText" role="status">Checking live GitHub Releases…</span><div class="catalog-controls"><button id="showAll" aria-expanded="false" type="button" hidden>Show previous versions</button><button id="refresh" type="button">Refresh ↻</button></div></div>
+</section>
+<details id="vinLookup" class="vin-drawer"><summary>VIN decoder &amp; camera scanner <span>NHTSA vPIC</span></summary>
+<div class="monitors" id="monitor">
+<section class="panel vin-panel" id="vinPanel" aria-label="Online VIN decoder"><div class="panel-heading"><span>⌗ VIN DECODER</span><a href="https://vpic.nhtsa.dot.gov/decoder/" target="_blank" rel="noopener noreferrer" class="vin-source">NHTSA vPIC ↗</a></div>
+<div class="vin-body"><p class="vin-intro">Decode year, make, model, engine and vehicle information using official NHTSA data.</p>
+<form id="vinForm" class="vin-form"><label for="vinInput" class="sr-only">17-character vehicle identification number</label><input id="vinInput" maxlength="17" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter 17-character VIN" required aria-describedby="vinStatus"/><button id="scanVIN" type="button" class="vin-scan-launch" aria-label="Scan VIN with camera">📷 Scan VIN</button><button id="decodeVIN" type="submit">⌕ Decode VIN</button></form>
+<div id="vinStatus" class="vin-status" role="status">Enter or scan a VIN to retrieve vehicle details.</div><p id="vinScanNotice" class="vin-scan-notice" hidden>VIN scanned from camera or photo. Check it against the vehicle before relying on the results.</p>
+<div id="vinResult" class="vin-results" hidden></div>
+<p class="vin-privacy">VIN is sent to the NHTSA decoding service only when you tap Decode.</p></div></section>
+</div>
+</details>
+<nav class="bottom-links" aria-label="Useful website links"><a href="https://carkeyecu.com/">CarKeyECU.com</a><button id="guideButton" type="button">About / Help</button><details class="owner-dropdown"><summary aria-label="Owner publishing links" title="Owner publishing links">Owner</summary><div class="owner-actions"><a href="https://github.com/kaissymarji/star-mobile-storefront/releases/new" target="_blank" rel="noopener noreferrer">+ Upload new APK ↗</a><a href="https://github.com/kaissymarji/star-mobile-storefront/releases" target="_blank" rel="noopener noreferrer">Manage / Delete APKs ↗</a><small>GitHub sign-in is required to manage releases.</small></div></details></nav>
+<p class="footertext">STAR MOBILE SERVICE · VIN data: NHTSA vPIC · Download statistics reflect available GitHub release counts.</p>
+
+</main>
+<dialog id="vinScanDialog" class="vin-scan-dialog" aria-labelledby="vinScanTitle">
+<div class="vin-scan-head"><h2 id="vinScanTitle">📷 VIN Scanner</h2><button id="vinScanClose" type="button" class="vin-scan-close" aria-label="Close scanner">✕</button></div>
+<p class="vin-scan-instructions">Point the camera at the VIN barcode on the door label, or at the printed 17-character VIN. Hold it steady and avoid glare.</p>
+<div class="vin-scanner-view"><video id="vinScanVideo" autoplay playsinline muted></video><div id="vinScanFallback" class="vin-scan-fallback" hidden></div><div class="vin-scan-reticle" aria-hidden="true"></div></div>
+<div id="vinScanFeedback" class="vin-scan-feedback" role="status" aria-live="polite">Ready to scan…</div>
+<div class="vin-scan-actions"><button id="vinReadText" type="button" class="vin-scan-alt">Read printed VIN</button><button id="vinTakePhoto" type="button" class="vin-scan-alt">📸 Camera photo</button><button id="vinPickPhoto" type="button" class="vin-scan-alt">Upload photo</button></div>
+<p class="vin-scan-privacy">Camera scanning and photo recognition run on your device. Only the recognized VIN is sent to NHTSA when decoding; third-party scanner/OCR code loads only when used.</p>
+<input type="file" accept="image/*" capture="environment" id="vinCameraPhoto" hidden>
+<input type="file" accept="image/*" id="vinUploadPhoto" hidden>
+<div id="vinScanFileReader" hidden></div>
+</dialog>
+<script>
+(() => {
+  const panel = document.getElementById('homepagePanel');
+  const button = document.getElementById('homepageButton');
+  const address = document.getElementById('homepageAddress');
+  const status = document.getElementById('homepageStatus');
+  const ua = navigator.userAgent;
+  function instructions() {
+    if (/iPhone|iPod|iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+      return 'For one-tap access on your Home Screen, open this page in Safari, tap Share, then Add to Home Screen and Add.';
+    if (/SamsungBrowser/.test(ua)) return 'In Samsung Internet, open Menu → Settings → Homepage → Custom page and paste the address below.';
+    if (/Android/.test(ua) && /Chrome/.test(ua) && !/EdgA|Opera|OPR/.test(ua))
+      return 'In Chrome, open ⋮ → Settings → Homepage. Turn Homepage on, choose a custom address and paste the download page address.';
+    if (/Android/.test(ua)) return 'Look for Homepage in your browser settings. If your browser offers a custom address, paste the address below. For quick access you can also bookmark this page.';
+    if (/Edg\//.test(ua)) return 'In Edge, open Settings → Start, home, and new tabs. Under Home button, enable the button, enter the download page address and save.';
+    if (/Firefox\//.test(ua)) return 'In Firefox, open Settings → Home. Under Homepage and new windows, choose Custom URLs and paste the download page address.';
+    if (/Chrome\//.test(ua) && !/OPR/.test(ua)) return 'Open Settings → Appearance. Turn on Show Home button, choose the custom address option and paste the download page address.';
+    if (/Safari\//.test(ua) && !/Chrome/.test(ua)) return 'In Safari, open Settings → General. Click Set to Current Page while this tab is active.';
+    return 'Open your browser settings, look for Homepage or Home button, and enter the download page address if your browser supports a custom homepage.';
+  }
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(address.value);
+      status.textContent = 'Download page address copied.';
+    } catch {
+      address.hidden = false;
+      address.focus();
+      address.select();
+      status.textContent = 'Select Copy to copy the highlighted address.';
+    }
+  }
+  button.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', String(!panel.hidden));
+    if (panel.hidden) return;
+    address.hidden = true;
+    address.value = new URL('./', location.href).href;
+    document.getElementById('homepageSteps').textContent = instructions();
+    status.textContent = '';
+    if (!document.getElementById('homepageSteps').textContent.includes('Home Screen')) copyAddress();
+  });
+})();
+</script>
+<dialog id="appPreview" aria-labelledby="appPreviewName" aria-describedby="appPreviewBuild">
+  <form method="dialog">
+    <div><h2 id="appPreviewName"></h2><small id="appPreviewBuild"></small></div>
+    <button type="submit" autofocus>Close</button>
+  </form>
+  <div class="app-screen"></div>
+</dialog>
+<script>
+(() => {
+  const dialog=document.getElementById("appPreview");
+  const screen=dialog.querySelector(".app-screen");
+  document.getElementById("software").addEventListener("click",event=>{
+    const button=event.target.closest("button.catalog-photo");
+    if(!button)return;
+    const phone=button.querySelector(".app-screen");
+    const picture=phone.querySelector("img").cloneNode();
+    if(typeof dialog.showModal!=="function"){
+      window.open(picture.src,"_blank","noopener");
+      return;
+    }
+    const name=button.closest(".appcard").querySelector(".app-name").textContent;
+    document.getElementById("appPreviewName").textContent=name;
+    document.getElementById("appPreviewBuild").textContent=button.dataset.build;
+    picture.loading="eager";
+    picture.alt=button.dataset.description;
+    screen.dataset.screen=phone.dataset.screen;
+    screen.replaceChildren(picture);
+    dialog.showModal();
+    dialog.scrollTop=0;
+  });
+  dialog.addEventListener("click",event=>{
+    if(event.target===dialog)dialog.close();
+  });
+})();
+</script>
+<dialog id="guide"><h2>About Star Mobile Downloads</h2><p>Download published APKs, view real GitHub release counts and timestamps, and search by app or version. Older builds remain available using Show previous versions.</p><p>VIN decoding uses the official NHTSA vPIC service and requires internet access. Results vary by vehicle. EEPROM Studio hardware support: CH341A and XP400 Pro only.</p><button class="close-guide" id="closeGuide" type="button">Close</button></dialog>
+<script src="migration-download-counts.js"></script>
+<script>
+(function(){
+"use strict";
+const REPO="kaissymarji/star-mobile-storefront";
+const API="https://api.github.com/repos/"+REPO+"/releases?per_page=100&page=";
+const $=id=>document.getElementById(id);
+
+ const KPI_CACHE_PREFIX='star-mobile-storefront-kpi:';
+ const KPI_SNAPSHOT_AT=Date.parse('2026-12-27T07:31:00Z');
+ function rememberKpi(id,count){
+  try{localStorage.setItem(KPI_CACHE_PREFIX+id,JSON.stringify({count:count,at:Date.now()}));}catch(_){}
+ }
+ function restoreKpi(id){
+  const output=$(id);if(!output)return false;
+  try{
+   const data=JSON.parse(localStorage.getItem(KPI_CACHE_PREFIX+id)||'null');
+   if(!data||!Number.isSafeInteger(data.count)||data.count<0||!Number.isSafeInteger(data.at)||data.at<=KPI_SNAPSHOT_AT)return false;
+   output.textContent=data.count.toLocaleString('en-US');
+   output.title='Last verified '+new Date(data.at).toLocaleString()+'; refreshing now.';
+   return true;
+  }catch(_){return false;}
+ }
+ async function loadV200Users(){
+  const output=$("v200Users");
+  if(!output)return;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+   const response=await fetch("https://fmaquvuylatbuqmilofl.supabase.co/functions/v1/v200-user-count",{credentials:"omit",cache:"no-store",signal:controller.signal});
+   if(!response.ok)throw new Error("V200 count unavailable");
+   const data=await response.json();
+   const count=Number(data.count);
+   if(!Number.isSafeInteger(count)||count<0)throw new Error("Invalid V200 count");
+    output.textContent=count.toLocaleString("en-US");
+    output.title='Current email-confirmed account count.';
+    rememberKpi('v200Users',count);
+   }catch(_){if(output.textContent==='Loading')output.textContent="Unavailable";else output.title=output.title.replace('refreshing now','live refresh unavailable');}
+  finally{clearTimeout(timeout);}
+ }
+
+async function loadFrm3JlrBcmDownloadCount(){
+ const output=$("frm3JlrBcmDownloadCount");
+ if(!output)return;
+ try{
+  const response=await fetch("https://frm3-bcm-fulfillment.kaissymarji.workers.dev/stats",{cache:"no-store",credentials:"omit"});
+  if(!response.ok)throw new Error("Download count unavailable");
+  const payload=await response.json();
+  const value=payload?.downloads;
+  if(!Number.isSafeInteger(value)||value<0)throw new Error("Invalid download count");
+  output.textContent=value.toLocaleString("en-US");
+ }catch{
+  output.textContent="Unavailable";
+ }
+}
+loadFrm3JlrBcmDownloadCount();
+
+// Bosch VIN Change is delivered by PayPal/Google Drive, outside GitHub Releases.
+// Track only clicks on its checkout button. Never label these as file downloads
+// or completed payments, and never seed the counter with an invented number.
+const BOSCH_CHECKOUT_COUNTER_BASE="https://countapi.mileshilliard.com/api/v1/";
+const BOSCH_CHECKOUT_COUNTER_KEY="kaissymarji_bosch_vin_change_checkout_clicks_20261122";
+async function loadBoschCheckoutCounter(){
+ const output=$("boschCheckoutClicks");
+ if(!output)return;
+ try{
+  const response=await fetch(BOSCH_CHECKOUT_COUNTER_BASE+"get/"+BOSCH_CHECKOUT_COUNTER_KEY,{cache:"no-store"});
+  if(response.status===404){output.textContent="0";return;} // Uninitialized key: no tracked clicks yet.
+  if(!response.ok)throw new Error("Checkout counter HTTP "+response.status);
+  const payload=await response.json(),value=Number(payload&&payload.value);
+  if(!Number.isSafeInteger(value)||value<0)throw new Error("Invalid checkout count");
+  output.textContent=value.toLocaleString("en-US");
+ }catch(error){
+  output.textContent="Unavailable";
+  console.warn("Bosch checkout-click count unavailable",error);
+ }
+}
+const boschCheckoutLink=$("boschCheckoutLink");
+if(boschCheckoutLink)boschCheckoutLink.addEventListener("click",()=>{
+ // The original PayPal checkout navigation is preserved. keepalive allows
+ // this anonymous GET to finish when the browser navigates away.
+ try{fetch(BOSCH_CHECKOUT_COUNTER_BASE+"hit/"+BOSCH_CHECKOUT_COUNTER_KEY,
+  {method:"GET",mode:"no-cors",cache:"no-store",keepalive:true}).catch(()=>{});}catch(_){}
+});
+loadBoschCheckoutCounter();
+
+
+
+const oemCount = $("oemDirectoryCount");
+const oemStatus = $("oemDirectoryCountStatus");
+const oemDownloadUrl = $("oemDirectoryDownload").href;
+const oemStorageKey = "oem-directory:release-downloads:797974201";
+try {
+ const saved = JSON.parse(localStorage.getItem(oemStorageKey));
+ if (Number.isSafeInteger(saved?.count) && saved.count >= Number(oemCount.textContent) &&
+     Number.isFinite(saved.checked) && saved.checked <= Date.now()) {
+  oemCount.textContent = saved.count.toLocaleString("en-US");
+  const date = new Date(saved.checked).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"});
+  oemStatus.textContent = " · last checked " + date;
+ }
+} catch {}
+
+async function loadEarlierOemClicks() {
+ const output = $("oemDirectoryEarlierClicks");
+ try {
+  const response = await fetch(BOSCH_CHECKOUT_COUNTER_BASE + "get/kaissymarji_oem_directory_apk_clicks");
+  if (!response.ok) return;
+  const {value} = await response.json();
+  const count = Number(value);
+  if (Number.isSafeInteger(count) && count >= 56) output.textContent = count.toLocaleString("en-US");
+ } catch {} // The page includes the last verified click total from the old APK link.
+}
+loadEarlierOemClicks();
+
+ // Visitor counts come from a public service; never display made-up values.
+ // This counts approximate daily browser visits, not verified unique people.
+ async function loadVisitorCounter(){
+  const output=$("siteVisitorCount");
+  if(!output)return;
+  const base="https://countapi.mileshilliard.com/api/v1/";
+  // Keep the original counter key so historical visits are not deliberately reset.
+  const key="star_mobile_downloads_kaissymarji_visitors_2026";
+  const day=new Date().toISOString().slice(0,10);
+  const storageKey="star-mobile-downloads:last-counted-day";
+  const lastValueKey="star-mobile-downloads:last-known-visitor-total";
+  let countedToday=false;
+  let lastKnown=null;
+  try{
+   countedToday=window.localStorage.getItem(storageKey)===day;
+   const saved=Number(window.localStorage.getItem(lastValueKey));
+   if(Number.isSafeInteger(saved)&&saved>0)lastKnown=saved;
+  }catch(_){}
+  function showCount(number,offline){
+   output.textContent=number.toLocaleString();
+    $("siteVisitorKpi").hidden=false;
+   output.title=offline?"Last recorded visitor total on this browser; live count temporarily unavailable.":"Live visitor total (approximate browser visits).";
+   output.style.opacity=offline?".7":"1";
+  }
+  if(lastKnown!==null)showCount(lastKnown,true);
+  async function request(mode){
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),7000);
+   try{
+    const response=await fetch(base+mode+"/"+key,{cache:"no-store",headers:{"Accept":"application/json"},signal:controller.signal});
+    if(!response.ok)throw new Error("Counter HTTP "+response.status);
+    const data=await response.json();
+    const value=Number(data.value);
+    if(!Number.isSafeInteger(value)||value<0)throw new Error("Invalid visitor count");
+    return value;
+   }finally{clearTimeout(timeout);}
+  }
+  try{
+   let visits;
+   try{
+    visits=await request(countedToday?"get":"hit");
+    if(!countedToday)try{window.localStorage.setItem(storageKey,day);}catch(_){}
+   }catch(error){
+    // If incrementing fails, still try to read the existing total.
+    visits=await request("get");
+   }
+   if(lastKnown!==null&&visits<lastKnown){
+    // Do not silently display a lower number if the remote provider loses history.
+    showCount(lastKnown,true);
+    output.title="Previously recorded total; the counter provider returned a lower value.";
+   }else{
+    showCount(visits,false);
+    try{window.localStorage.setItem(lastValueKey,String(visits));}catch(_){}
+   }
+  }catch(error){
+   console.warn("Original visitor counter unavailable",error);
+   // Track new visits with a separate provider; do not invent/migrate historical totals.
+   const fallbackUrl="https://counterapi.com/api/kaissymarji.github.io/view/star-mobile-downloads";
+   const fallbackDayKey="star-mobile-downloads:backup-counter-day";
+   const detail=output.parentElement&&output.parentElement.querySelector("small");
+   const alreadyTracked=(()=>{try{return localStorage.getItem(fallbackDayKey)===day;}catch(_){return false;}})();
+   try{
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    let response;
+    try{
+     response=await fetch(fallbackUrl+(alreadyTracked?"?readOnly=true":""),{cache:"no-store",signal:controller.signal});
+    }finally{clearTimeout(timeout);}
+    if(!response.ok)throw new Error("Backup counter HTTP "+response.status);
+    const data=await response.json();
+    const backup=Number(data.value);
+    if(!Number.isSafeInteger(backup)||backup<0)throw new Error("Invalid backup count");
+    if(!alreadyTracked)try{localStorage.setItem(fallbackDayKey,day);}catch(_){}
+    if(lastKnown===null){
+     showCount(backup,false);
+     output.title="New visits recorded by the backup provider; historical visits from the original provider are not included.";
+     if(detail)detail.textContent="New counter · previous history unavailable";
+    }else{
+     showCount(lastKnown,true);
+     if(detail)detail.textContent="Saved historical total · live count unavailable";
+    }
+   }catch(backupError){
+    if(lastKnown===null){
+     output.textContent="Unavailable";
+     output.title="Both counter providers are unreachable; no total has been invented.";
+     if(detail)detail.textContent="Visitor tracking temporarily unavailable";
+    }
+    console.warn("Backup visitor counter unavailable",backupError);
+   }
+  }
+ }
+const pacificDay=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",month:"short",day:"numeric",year:"numeric"});
+const pacificTime=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+let apps=[],filter="all",allVersions=false,loaded=false;
+const safe=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const format=n=>Number(n||0).toLocaleString("en-US");
+function family(n){const v=n.toLowerCase();return v.includes("winkfp2026")&&v.endsWith(".exe")?"windows":v.includes("v200")||v.includes("stardiagnostic")?"v200":v.includes("eeprom")||v.includes("xp400")?"eeprom":v.includes("bmw")?"bmw":"other";}
+function title(a){return a.family==="windows"?"WinKFP 2026":a.family==="v200"?"V200 Diagnostic":a.family==="eeprom"?"EEPROM Studio":a.family==="bmw"?"BMW Standard Tools":a.asset.name.replace(/\.apk$/i,"").replace(/[_-]/g," ");}
+function version(a){const match=a.asset.name.match(/(\d+(?:\.\d+){1,4})/);return match?"v"+match[1]:(a.release.tag_name||"Version");}
+function uploaded(a){return a.asset.created_at||a.release.published_at||a.release.created_at||"";}
+function latestIds(){const names=new Set(),keys=new Set();for(const a of apps){if(!names.has(a.title)){names.add(a.title);keys.add(a.asset.id||a.url);}}return keys;}
+const icons={
+windows:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="17" rx="2"/><path d="M12 28h8M16 23v5M10 13h12M10 17h8"/></svg><b>WIN</b>',
+v200:'<svg viewBox="0 0 32 32"><path d="M3 23V18L8 12H24L29 18V23H26L24 26H21V23H11V26H8L6 23Z"/><path d="M10 12L13 8H20L23 12M8 19H12M20 19H24"/></svg><b>V200</b>',
+eeprom:'<svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="2"/><path d="M11 3V7M17 3V7M23 3V7M11 25V29M17 25V29M23 25V29M3 11H7M3 17H7M3 23H7M25 11H29M25 17H29M25 23H29"/></svg><b>EEPROM</b>',
+bmw:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="9"/><path d="M16 7V25M7 16H25"/></svg><b>BMW</b>',
+other:'<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M11 17H21M16 12V22"/></svg><b>APP</b>'
+};
+function hardwareInfo(f){
+ if(f==="windows")return ["Windows PC","BMW K+D-CAN USB cable"];
+ if(f==="v200")return ["Autel MaxiVCI V200","USB / Bluetooth connection"];
+ if(f==="eeprom")return ["CH341A","XP400 Pro"];
+ if(f==="bmw")return ["K+DCAN / ENET / ICOM","Interface varies by BMW function"];
+ return ["Check this app's compatibility before use"];
+}
+
+function releasePhoto(family,latest){
+ const scene={windows:"bmw-coupe",v200:"gauges",eeprom:"chip",bmw:"bmw-sedan",other:"workshop"}[family]||"workshop";
+ const photo=`<img class="catalog-scene" src="assets/catalog/${scene}.webp" width="618" height="302" alt="" loading="lazy" decoding="async">`;
+ // Archived builds keep their cover, without implying a screenshot matches every release.
+ if(!latest||(family!=="v200"&&family!=="eeprom"))return '<div class="catalog-photo">'+photo+'</div>';
+ const v200=family==="v200";
+ const name=v200?"V200 Diagnostic":"EEPROM Studio";
+ const build=v200?"Example screen · v1.8.9":"Example screen · v1.1.4 test build";
+ const description=v200?"V200 dashboard with Auto Scan, ECU Topology and Live Data":"EEPROM Studio home screen with programmer and scan tools";
+ return `<button class="catalog-photo" type="button" aria-haspopup="dialog" aria-label="View ${name} screenshot" data-build="${build}" data-description="${description}">
+  ${photo}
+  <span class="catalog-phone app-screen" data-screen="${family}"><img src="assets/catalog/${family}-screen.webp" width="${v200?656:709}" height="1536" alt="" loading="lazy" decoding="async"></span>
+  <span class="screen-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></span>
+ </button>`;
+}
+
+function render(){
+ const query=$("search").value.toLowerCase().trim(),keys=latestIds();
+  $("volvoCompare").hidden=filter!=="volvo";
+ const tokens=query.split(/\s+/).filter(Boolean);
+ const matches=text=>tokens.every(token=>text.toLowerCase().includes(token));
+ let staticCount=0;
+ for(const card of document.querySelectorAll(".product-card")){
+  const platform=card.dataset.platform.split(" "),families=card.dataset.family.split(" ");
+  const eligible=filter==="all"||(filter==="paid"&&card.dataset.paid==="true")||platform.includes(filter)||families.includes(filter);
+  const extra=card.querySelector("a.download-btn")?.getAttribute("href")||"";
+  card.hidden=!(eligible&&matches(card.textContent+" "+card.dataset.search+" "+extra));
+  if(!card.hidden)staticCount++;
+ }
+ const featuredVisible=!$("windowsFeatured").hidden;
+ const selected=apps.filter(a=>(filter==="all"||(filter==="android"&&a.family!=="windows")||(filter==="bmw"&&a.family==="windows")||a.family===filter)&&matches([a.title,a.asset.name,a.release.tag_name,a.release.name,version(a),a.family==="windows"?"Windows EXE":"Android APK",...hardwareInfo(a.family)].join(" ")));
+ const unique=selected.filter(a=>a.url!==oemDownloadUrl&&!(featuredVisible&&a.family==="windows"&&keys.has(a.asset.id||a.url)));
+ const shown=unique.filter(a=>query||allVersions||keys.has(a.asset.id||a.url));
+ const hiddenCount=unique.length-shown.length;
+ const toggle=$("showAll");
+ toggle.hidden=!!query||(!allVersions&&hiddenCount===0)||unique.length===0;
+ toggle.textContent=allVersions?"Show latest only":"Show "+hiddenCount+" previous versions";
+ toggle.setAttribute("aria-expanded",String(allVersions));
+ $("noResults").hidden=staticCount+shown.length>0||!loaded;
+ if(!shown.length){
+   $("catalog").innerHTML=!loaded&&staticCount===0&&filter!=="paid"?'<div class="empty">GitHub releases could not load. Tap Refresh.</div>':"";
+  return;
+ }
+ $("catalog").innerHTML=shown.map(a=>{
+  const latest=keys.has(a.asset.id||a.url),date=uploaded(a),valid=date&&!Number.isNaN(Date.parse(date));
+  const dateLabel=valid?pacificTime.format(new Date(date)):"Date unavailable";
+  const subtitle=a.family==="windows"?"BMW ECU flashing & programming":a.family==="v200"?"Vehicle diagnostics & active tests":a.family==="eeprom"?"EEPROM read, write & backup":a.family==="bmw"?"BMW coding & diagnostics":"Automotive utility";
+  const hardware=a.family==="windows"?"K+D-CAN USB":a.family==="v200"?"Autel MaxiVCI V200 · USB / Bluetooth":a.family==="eeprom"?"CH341A / XP400 Pro":a.family==="bmw"?"K+DCAN / ENET / ICOM (varies)":"Check app compatibility";
+  const hardwareLabel="Interface";
+  const devices=hardwareInfo(a.family);
+  return '<article class="appcard release-card">'+releasePhoto(a.family,latest)+'<div class="card-label">'+(a.family==="windows"?"WINDOWS · $5":"ANDROID · FREE")+(latest?"":" · ARCHIVE")+'</div><h3 class="app-name">'+safe(a.title)+'</h3><div class="card-spec"><p class="app-desc"><b>Does:</b> '+safe(subtitle)+'</p><p class="app-desc interface-spec"><b>'+safe(hardwareLabel)+':</b> '+safe(hardware)+'</p></div>'+(a.family==="windows"?'<p class="app-desc">Sign in and pay $5 inside the software.</p>':'')+'<div class="card-meta"><strong>'+safe(version(a))+'</strong> · '+format(a.count)+' downloads</div><details class="product-details"><summary>Hardware &amp; upload date</summary><p>'+devices.map(safe).join(" · ")+'</p><p><time'+(valid?' datetime="'+safe(date)+'"':'')+'>'+safe(dateLabel)+'</time></p></details><a class="download-btn" href="'+safe(a.url)+'">Download '+(a.family==="windows"?"EXE":"APK")+'</a></article>';
+  }).join("");
+}
+const VOLVO_DOWNLOAD_SNAPSHOT = {count:79, asOf:'Dec 25, 2026, 10:49 UTC'};
+function showVolvoDownloadCount(count, live){
+ const output=$("volvoSuiteDownloads"), note=$("volvoSuiteDownloadsNote");
+ if(output) output.textContent=count.toLocaleString('en-US');
+ if(note) note.textContent=live?'(live)':'(as of '+VOLVO_DOWNLOAD_SNAPSHOT.asOf+'; live count temporarily unavailable)';
+}
+function showVolvoDiagDownloadCount(count){
+ const output=$("volvoDiagDownloads"), note=$("volvoDiagDownloadsNote");
+ const live=Number.isSafeInteger(count)&&count>=0;
+ if(output) output.textContent=live?count.toLocaleString('en-US'):'—';
+ if(note) note.textContent=live?'(live)':'(live count temporarily unavailable)';
+}
+function showReaderDownloadCounts(releases){
+ // Count only the exact standalone installer on its binary release.
+ for(const platform of ['P1','P2','P3','Kvm']){
+  const combined=platform!=='Kvm';
+  const card=combined?$("volvoReadersCard"):$("volvoKvmReaderCard");
+  const output=$("volvo"+platform+"ReaderDownloads");
+  const note=$("volvo"+platform+"ReaderDownloadsNote");
+  if(!card||!output||!note)continue;
+  const prefix=platform.toLowerCase();
+  const tag=combined?card.dataset[prefix+"ReleaseTag"]:card.dataset.releaseTag;
+  const name=combined?card.dataset[prefix+"InstallerAsset"]:card.dataset.installerAsset;
+  if(!tag||!name){output.textContent='—';note.textContent='(installer release pending)';continue;}
+  if(!Array.isArray(releases)){output.textContent='—';note.textContent='(live count temporarily unavailable)';continue;}
+  const release=releases.find(item=>!item.draft&&item.tag_name===tag);
+  const count=release?.assets?.find(asset=>asset.name===name&&asset.state==='uploaded')?.download_count;
+  const live=Number.isSafeInteger(count)&&count>=0;
+  output.textContent=live?count.toLocaleString('en-US'):'—';
+  note.textContent=live?'(live)':'(installer asset not found)';
+ }
+}
+async function reload(){
+ $("refresh").disabled=true;$("statusText").textContent="Checking GitHub Releases…";
+ showVolvoDownloadCount(VOLVO_DOWNLOAD_SNAPSHOT.count,false);
+ showVolvoDiagDownloadCount(null);
+ showReaderDownloadCounts(null);
+ try{
+   let releases=[];
+   for(let p=1;p<=5;p++){
+     const response=await fetch(API+p,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+     if(!response.ok)throw Error("GitHub HTTP "+response.status);
+     const page=await response.json();if(!Array.isArray(page))throw Error("Invalid release feed");
+     releases=releases.concat(page);
+     if(page.length<100)break;
+   }
+   apps=releases.filter(r=>!r.draft).flatMap(r=>(r.assets||[]).filter(a=>(/\.apk$/i.test(a.name)||(a.name.toLowerCase().includes("winkfp2026")&&a.name.toLowerCase().endsWith(".exe")))&&a.state==="uploaded"&&a.name!=="V200_Fiat500_BCM_FI3_v5_4.apk").map(asset=>({asset,release:r,family:family(asset.name),count:window.starMobileDownloadCount(r.tag_name,asset.name,asset.download_count)||0,url:asset.browser_download_url})));
+   const oemAsset = apps.find(app => app.url === oemDownloadUrl)?.asset;
+   if (Number.isSafeInteger(oemAsset?.download_count) && oemAsset.download_count >= 0) {
+     const oemCumulative=window.starMobileDownloadCount('oem-directory-v1.4',oemAsset.name,oemAsset.download_count);
+     oemCount.textContent = format(oemCumulative);
+     oemStatus.textContent = "";
+     try {
+       localStorage.setItem(oemStorageKey, JSON.stringify({count:oemCumulative, checked:Date.now()}));
+     } catch {}
+   }
+   apps.forEach(a=>a.title=title(a));
+   apps.sort((a,b)=>(b.family==="windows")-(a.family==="windows")||(Date.parse(uploaded(b))||0)-(Date.parse(uploaded(a))||0));
+   // This is GitHub's actual release-asset download_count (never the site visitor count).
+   // The featured Windows download follows the newest published GitHub Release EXE.
+   // Retain the working previous version until the replacement is uploaded.
+   const winkfp=apps.find(a=>a.family==="windows");
+   if(winkfp){
+     $("winkfpDownloads").textContent=format(winkfp.count);
+     $("winkfpVersion").textContent=version(winkfp);
+     $("winkfpDownloadLink").href=winkfp.url;
+     $("winkfpSize").textContent="· "+Math.round(Number(winkfp.asset.size||0)/1048576)+" MiB";
+   }else if($("winkfpDownloads"))$("winkfpDownloads").textContent="Unavailable";
+   loaded=true;
+    const appDownloads=apps.reduce((n,a)=>n+a.count,0);
+    const v200Downloads=apps.filter(a=>a.family==="v200").reduce((n,a)=>n+a.count,0);
+    $("totalDownloads").textContent=format(appDownloads);
+    $("v200Downloads").textContent=format(v200Downloads);
+    $("totalDownloads").title=$("v200Downloads").title='Current GitHub release asset counts.';
+    rememberKpi('totalDownloads',appDownloads);
+    rememberKpi('v200Downloads',v200Downloads);
+   $("statusText").textContent="Live GitHub counts · Pacific upload times";
+ }catch(err){
+    for(const id of ['totalDownloads','v200Downloads']){
+      if($(id).textContent==='Loading')$(id).textContent='Unavailable';
+      else $(id).title=$(id).title.replace('refreshing now','live refresh unavailable');
+    }
+   if (!oemStatus.textContent) oemStatus.textContent = " · last known";
+   if(!loaded&&$("winkfpDownloads"))$("winkfpDownloads").textContent="Unavailable";
+   $("statusText").textContent=loaded?"Could not refresh — showing previously loaded releases.":"GitHub is temporarily unavailable. Please refresh.";
+ }finally{$("refresh").disabled=false;render();}
+}
+const guide=$("guide");
+$("guideButton").addEventListener("click",()=>{if(guide.showModal)guide.showModal();else guide.setAttribute("open","");});
+$("closeGuide").addEventListener("click",()=>guide.close?guide.close():guide.removeAttribute("open"));
+guide.addEventListener("click",event=>{if(event.target===guide&&guide.close)guide.close();});
+ $("classicViewButton").addEventListener('click',()=>{try{localStorage.setItem('star-mobile-storefront-view','classic');}catch(_){}});
+const vinForm=$("vinForm"),vinInput=$("vinInput"),vinStatus=$("vinStatus"),vinResult=$("vinResult"),decodeButton=$("decodeVIN");
+let vinRequest=0;
+vinInput.addEventListener("input",()=>{vinInput.value=vinInput.value.toUpperCase().replace(/\s+/g,"").slice(0,17);});
+vinForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const vin=vinInput.value.trim().toUpperCase();
+ vinResult.replaceChildren();vinResult.hidden=true;
+ if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){
+  vinStatus.textContent="Enter exactly 17 VIN characters (letters I, O, and Q are not allowed).";
+  return;
+ }
+ const ticket=++vinRequest;
+ const abort=new AbortController();
+ const timeout=setTimeout(()=>abort.abort(),14000);
+ decodeButton.disabled=true;
+ vinStatus.textContent="Checking NHTSA vehicle records…";
+ try{
+   const uri="https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+encodeURIComponent(vin)+"?format=json";
+   const response=await fetch(uri,{signal:abort.signal,headers:{"Accept":"application/json"}});
+   if(!response.ok)throw Error("NHTSA returned "+response.status);
+   const json=await response.json();
+   if(ticket!==vinRequest)return;
+   if(!json||!Array.isArray(json.Results)||!json.Results.length)throw Error("No decode data was returned.");
+   const data=json.Results[0];
+   const entries=[["Year",data.ModelYear],["Make",data.Make],["Model",data.Model],["Trim",data.Trim],["Engine",data.EngineModel],["Displacement",data.DisplacementL?data.DisplacementL+" L":""],["Cylinders",data.EngineCylinders],["Fuel",data.FuelTypePrimary],["Body",data.BodyClass],["Plant country",data.PlantCountry]];
+   for(const [label,value] of entries){
+     const str=String(value??"").trim();
+     if(!str||str==="0"||str==="Not Applicable")continue;
+     const pair=document.createElement("div");pair.className="vin-pair";
+     const name=document.createElement("span");name.textContent=label;
+     const val=document.createElement("strong");val.textContent=str;
+     pair.append(name,val);vinResult.appendChild(pair);
+   }
+   const warnings=String(data.ErrorText||"").trim();
+   const code=String(data.ErrorCode||"0").trim();
+   if(!vinResult.children.length){
+      vinStatus.textContent="NHTSA could not identify vehicle details for this VIN."+(warnings?" "+warnings:"");
+   }else{
+      vinStatus.textContent="Decoded using NHTSA vPIC."+(code!=="0"&&warnings?" Note: "+warnings:"");
+      vinResult.hidden=false;
+   }
+ }catch(error){
+   if(ticket!==vinRequest)return;
+   vinStatus.textContent="VIN lookup unavailable ("+(error.name==="AbortError"?"request timed out":"network or service error")+"). Use the NHTSA link above to try directly.";
+ }finally{
+   clearTimeout(timeout);
+   if(ticket===vinRequest)decodeButton.disabled=false;
+ }
+});
+
+// VIN scanner: camera barcode capture + optional on-device printed VIN OCR.
+// Barcode scanning is local. Only a recognized VIN is sent to NHTSA by the existing decoder.
+const scanDialog=$("vinScanDialog"),scanButton=$("scanVIN"),scanVideo=$("vinScanVideo");
+const scanFallback=$("vinScanFallback"),scanFeedback=$("vinScanFeedback");
+const scanTextButton=$("vinReadText"),scanCloseButton=$("vinScanClose");
+let scannerStream=null,scannerLib=null,scannerAnimation=0,scannerActive=false,scannerBusy=false,scannerSession=0,scannerNative=null,scannerMode="";
+let scannerLastFrame=0,scannerOCRWorker=null,scannerOcrPromise=null;
+const validVIN=/^[A-HJ-NPR-Z0-9]{17}$/;
+const VIN_MATCH=/[A-HJ-NPR-Z0-9]{17}/g;
+const VIN_TRANSLIT="0123456789.ABCDEFGH..JKLMN.P.R..STUVWXYZ";
+function vinCheckDigit(vin){
+ const values={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+ const weights=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+ let sum=0;
+ for(let i=0;i<17;i++){const c=vin[i],digit=/^\d$/.test(c)?Number(c):values[c];if(digit===undefined)return false;sum+=digit*weights[i];}
+ const check=sum%11;return vin[8]===(check===10?"X":String(check));
+}
+function extractScannedVIN(raw){
+ const upper=String(raw||"").toUpperCase().replace(/[\u200B-\u200D]/g,"");
+ // OCR can insert spaces or dashes inside a VIN. Prefer a VIN-labeled field first.
+ const labeled=upper.match(/\bVIN(?:\s*(?:NUMBER|NO))?\s*[:#=-]?\s*([A-Z0-9][A-Z0-9\s-]{16,50})/);
+ if(labeled){
+   const value=labeled[1].replace(/[^A-Z0-9]/g,"").slice(0,17);
+   if(validVIN.test(value))return value;
+ }
+ const direct=upper.match(/(?:^|[^A-Z0-9])([A-HJ-NPR-Z0-9]{17})(?![A-Z0-9])/);
+ if(direct&&validVIN.test(direct[1]))return direct[1];
+ const candidates=[];
+ const groups=upper.match(/[A-Z0-9\s:_./-]{17,}/g)||[];
+ for(const group of groups){
+   const clean=group.replace(/[^A-Z0-9]/g,"");
+   const matches=clean.match(VIN_MATCH)||[];
+   for(const c of matches)if(validVIN.test(c)&&!candidates.includes(c))candidates.push(c);
+ }
+ return candidates.find(vinCheckDigit)||candidates[0]||null;
+}
+function scanStatus(message){scanFeedback.textContent=message;}
+function fillScannedVIN(vin,origin){
+ if(!validVIN.test(vin)||!scannerActive)return false;
+ scannerActive=false;
+ vinInput.value=vin;
+ $("vinScanNotice").hidden=false;
+ // North American VINs require a check digit. Do not automatically decode a
+ // potentially misread printed VIN when the checksum disagrees.
+ if(origin.includes("text")&&/^[1-5]/.test(vin)&&!vinCheckDigit(vin)){
+   stopScanner(true);
+   vinStatus.textContent="Printed VIN captured, but its check digit does not match. Verify and correct the VIN, then tap Decode VIN.";
+   return true;
+ }
+ scanStatus("VIN recognized ("+origin+"). Decoding vehicle information…");
+ stopScanner(true);
+ if(vinForm.requestSubmit)vinForm.requestSubmit();
+ else vinForm.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+ return true;
+}
+async function stopScanner(shouldClose=true){
+ scannerActive=false;
+ ++scannerSession;
+ if(scannerAnimation){cancelAnimationFrame(scannerAnimation);scannerAnimation=0;}
+ if(scannerLib){
+   const lib=scannerLib;scannerLib=null;
+   try{if(lib.isScanning)await lib.stop();}catch(_){}
+   try{lib.clear();}catch(_){}
+ }
+ if(scannerStream){
+   scannerStream.getTracks().forEach(track=>track.stop());
+   scannerStream=null;
+ }
+ scanVideo.pause();
+ scanVideo.srcObject=null;
+ scannerBusy=false;scannerNative=null;scannerMode="";
+ if(shouldClose&&scanDialog.open)scanDialog.close();
+}
+function loadScannerScript(url,globalName){
+ if(window[globalName])return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+   const script=document.createElement("script");
+   script.src=url;script.async=true;
+   const timeout=setTimeout(()=>{script.remove();reject(Error("Scanner library timed out."));},16000);
+   script.onload=()=>{clearTimeout(timeout);window[globalName]?resolve():reject(Error("Scanner library unavailable."));};
+   script.onerror=()=>{clearTimeout(timeout);reject(Error("Cannot load scanner library."));};
+   document.head.appendChild(script);
+ });
+}
+async function nativeCameraScanner(token){
+ const formats=await window.BarcodeDetector.getSupportedFormats();
+ const compatible=formats.filter(f=>["code_39","code_93","code_128","pdf417","qr_code","data_matrix"].includes(f));
+ if(!compatible.length)throw Error("VIN barcode formats are unsupported.");
+ scannerNative=new window.BarcodeDetector({formats:compatible});
+ scannerStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+ if(!scannerActive||token!==scannerSession){scannerStream.getTracks().forEach(track=>track.stop());scannerStream=null;return;}
+ scannerMode="native";
+ scanFallback.hidden=true;scanVideo.hidden=false;
+ scanVideo.srcObject=scannerStream;
+ await scanVideo.play();
+ scanStatus("Camera ready. Aim at the VIN barcode, or tap Read printed VIN.");
+ async function frame(now){
+   if(!scannerActive||token!==scannerSession)return;
+   if(now-scannerLastFrame>250&&scanVideo.readyState>=2&&!scannerBusy){
+     scannerLastFrame=now;scannerBusy=true;
+     try{
+       const found=await scannerNative.detect(scanVideo);
+       for(const item of found){
+         const vin=extractScannedVIN(item.rawValue);
+         if(vin&&fillScannedVIN(vin,"barcode"))return;
+       }
+     }catch(_){}
+     scannerBusy=false;
+   }
+   if(scannerActive&&token===scannerSession)scannerAnimation=requestAnimationFrame(frame);
+ }
+ scannerAnimation=requestAnimationFrame(frame);
+}
+async function startLibraryScanner(token){
+ scanStatus("Starting camera barcode scanner…");
+ await loadScannerScript("https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js","Html5Qrcode");
+ if(!scannerActive||token!==scannerSession)return;
+ scanVideo.hidden=true;scanFallback.hidden=false;
+ const formats=window.Html5QrcodeSupportedFormats;
+ const supported=[formats.CODE_39,formats.CODE_93,formats.CODE_128,formats.PDF_417,formats.QR_CODE,formats.DATA_MATRIX];
+ scannerLib=new window.Html5Qrcode("vinScanFallback",{formatsToSupport:supported,useBarCodeDetectorIfSupported:true},false);
+ scannerMode="library";
+ await scannerLib.start({facingMode:"environment"},{fps:10,aspectRatio:1.777},decoded=>{
+   if(!scannerActive||token!==scannerSession)return;
+   const vin=extractScannedVIN(decoded);
+   if(vin)fillScannedVIN(vin,"barcode");
+ },()=>{});
+ if(token===scannerSession&&scannerActive)scanStatus("Aim at the VIN barcode. For printed VIN text, use Read printed VIN.");
+}
+async function startScanner(){
+ if(scannerActive)return;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
+   scanStatus("Live camera access is unavailable here. Use Camera photo or Upload photo.");
+   scanDialog.showModal();
+   return;
+ }
+ scannerActive=true;
+ const token=++scannerSession;
+ scanFallback.hidden=true;scanVideo.hidden=false;
+ scanDialog.showModal();
+ scanStatus("Requesting camera permission…");
+ try{
+   if("BarcodeDetector" in window&&typeof window.BarcodeDetector.getSupportedFormats==="function"){
+     try{await nativeCameraScanner(token);return;}catch(error){
+       if(scannerStream){scannerStream.getTracks().forEach(track=>track.stop());scannerStream=null;}
+       scanVideo.srcObject=null;
+       if(!scannerActive||token!==scannerSession)return;
+     }
+   }
+   await startLibraryScanner(token);
+ }catch(error){
+   if(scannerActive&&token===scannerSession)scanStatus("Camera scan unavailable. Use Camera photo / Upload photo to recognize a VIN, or type it manually.");
+ }
+}
+async function getOcrWorker(){
+ if(scannerOCRWorker)return scannerOCRWorker;
+ if(scannerOcrPromise)return scannerOcrPromise;
+ scannerOcrPromise=(async()=>{
+   await loadScannerScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js","Tesseract");
+   const worker=await window.Tesseract.createWorker("eng",1,{});
+   await worker.setParameters({tessedit_char_whitelist:"ABCDEFGHJKLMNPRSTUVWXYZ0123456789",tessedit_pageseg_mode:7});
+   scannerOCRWorker=worker;return worker;
+ })();
+ try{return await scannerOcrPromise;}finally{scannerOcrPromise=null;}
+}
+function prepareOCRCanvas(source,width,height){
+ const max=1700,scale=Math.min(2.1,max/Math.max(width,height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ ctx.drawImage(source,0,0,canvas.width,canvas.height);
+ const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const pixels=img.data;
+ for(let i=0;i<pixels.length;i+=4){
+   const gray=.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
+   const value=Math.max(0,Math.min(255,(gray-128)*1.6+128));
+   pixels[i]=pixels[i+1]=pixels[i+2]=value;
+ }
+ ctx.putImageData(img,0,0);
+ return canvas;
+}
+async function photoBarcodeScan(file){
+ if("BarcodeDetector" in window){
+   try{
+     const supported=await window.BarcodeDetector.getSupportedFormats();
+     const formats=supported.filter(f=>["code_39","code_93","code_128","pdf417","qr_code","data_matrix"].includes(f));
+     if(formats.length){
+       const bitmap=await createImageBitmap(file);
+       try{
+         const found=await new window.BarcodeDetector({formats}).detect(bitmap);
+         for(const item of found){const vin=extractScannedVIN(item.rawValue);if(vin)return vin;}
+       }finally{bitmap.close();}
+     }
+   }catch(_){}
+ }
+ try{
+   await loadScannerScript("https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js","Html5Qrcode");
+   const reader=new window.Html5Qrcode("vinScanFileReader",{},false);
+   try{return extractScannedVIN(await reader.scanFile(file,true));}
+   finally{try{reader.clear();}catch(_){}}
+ }catch(_){return null;}
+}
+async function recognizePrintedVIN(source,width,height,token){
+ scanStatus("Reading printed VIN on this device… first scan may download language data.");
+ const worker=await getOcrWorker();
+ if(!scannerActive||token!==scannerSession)return null;
+ const canvas=prepareOCRCanvas(source,width,height);
+ let recognized=await worker.recognize(canvas);
+ let vin=extractScannedVIN(recognized.data.text);
+ if(!vin){
+   await worker.setParameters({tessedit_pageseg_mode:6});
+   recognized=await worker.recognize(canvas);
+   vin=extractScannedVIN(recognized.data.text);
+   await worker.setParameters({tessedit_pageseg_mode:7});
+ }
+ return vin;
+}
+$("scanVIN").addEventListener("click",startScanner);
+$("vinScanClose").addEventListener("click",()=>stopScanner(true));
+scanDialog.addEventListener("close",()=>stopScanner(false));
+$("vinTakePhoto").addEventListener("click",()=>$("vinCameraPhoto").click());
+$("vinPickPhoto").addEventListener("click",()=>$("vinUploadPhoto").click());
+for(const input of [$("vinCameraPhoto"),$("vinUploadPhoto")]){
+ input.addEventListener("change",async()=>{
+   const file=input.files?.[0];input.value="";
+   if(!file)return;
+   if(!scanDialog.open)scanDialog.showModal();
+   if(!scannerActive)scannerActive=true;
+   const token=scannerSession;
+   scanStatus("Checking image for VIN barcode…");
+   try{
+     const barcode=await photoBarcodeScan(file);
+     if(barcode&&scannerActive&&token===scannerSession){fillScannedVIN(barcode,"photo barcode");return;}
+     const bitmap=await createImageBitmap(file);
+     try{
+       const vin=await recognizePrintedVIN(bitmap,bitmap.width,bitmap.height,token);
+       if(vin&&scannerActive&&token===scannerSession){fillScannedVIN(vin,"photo text");return;}
+     }finally{bitmap.close();}
+     if(scannerActive&&token===scannerSession)scanStatus("No clear 17-character VIN found. Retake the photo closer, avoid glare, or enter it manually.");
+   }catch(error){
+     if(scannerActive&&token===scannerSession)scanStatus("Unable to read the photo. Try a sharper image or type the VIN manually.");
+   }
+ });
+}
+scanTextButton.addEventListener("click",async()=>{
+ if(!scannerActive)return;
+ const token=scannerSession;
+ const video=scanVideo.hidden?scanFallback.querySelector("video"):scanVideo;
+ if(!video||!video.videoWidth||!video.videoHeight){scanStatus("Camera preview isn't ready. Try Camera photo instead.");return;}
+ scanTextButton.disabled=true;
+ try{
+   const vin=await recognizePrintedVIN(video,video.videoWidth,video.videoHeight,token);
+   if(vin&&scannerActive&&token===scannerSession)fillScannedVIN(vin,"camera text");
+   else if(scannerActive&&token===scannerSession)scanStatus("Could not recognize the printed VIN. Move closer or take a photo.");
+ }catch(_){if(scannerActive&&token===scannerSession)scanStatus("Text recognition unavailable. Try Camera photo or type VIN.");}
+ finally{scanTextButton.disabled=false;}
+});
+
+$("refresh").addEventListener("click",reload);
+$("search").addEventListener("input",render);
+$("showAll").addEventListener("click",()=>{allVersions=!allVersions;render();});
+document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{filter=button.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));render();}));
+ const requestedFilter=new URLSearchParams(location.search).get('filter');
+ const requestedButton=Array.from(document.querySelectorAll('.filter')).find(b=>b.dataset.filter===requestedFilter);
+ if(requestedButton){filter=requestedFilter;document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed',String(b===requestedButton)));}
+function openVinAnchor(){if(location.hash==="#vinLookup"||location.hash==="#monitor"){ $("vinLookup").open=true; }}
+window.addEventListener("hashchange",openVinAnchor);openVinAnchor();
+  restoreKpi('totalDownloads');restoreKpi('v200Downloads');restoreKpi('v200Users');
+  loadVisitorCounter();
+ loadV200Users();
+reload();
+})();
+</script>
+<script>
+(() => {
+  const output = document.getElementById('volvoSuiteAutoUpdates');
+  if (!output) return;
+  fetch('https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/suite/api/update-count?version=60.9.21',
+    {cache:'no-store', credentials:'omit'})
+    .then(response => {
+      if (!response.ok) throw new Error('Update count unavailable');
+      return response.json();
+    })
+    .then(data => {
+      if (data.version !== '60.9.21' || data.scope !== 'reported_automatic_updates' ||
+          !Number.isSafeInteger(data.updated_users) || data.updated_users < 0)
+        throw new Error('Invalid update count');
+      output.textContent = data.updated_users.toLocaleString('en-US');
+    })
+    .catch(() => { output.textContent = 'Unavailable'; });
+})();
+</script>
+<script src="wormhole.js?v=20261123compact" defer></script>
+<script src="installation-guide.js?v=1" defer></script>
+<script src="community-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
+<script src="software-reviews.js?v=2" defer></script>
+</body>
+</html>

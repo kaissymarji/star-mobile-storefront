@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 618 302" role="img" aria-labelledby="title desc">
+  <title id="title">Car and key on a dark road</title>
+  <desc id="desc">Original illustration for the Volvo KVM reader preview.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b3044"/><stop offset="1" stop-color="#174d53"/></linearGradient>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#f1f4ec"/><stop offset=".52" stop-color="#90a9a8"/><stop offset="1" stop-color="#31545b"/></linearGradient>
+  </defs>
+  <rect width="618" height="302" fill="url(#sky)"/>
+  <circle cx="489" cy="70" r="38" fill="#bcf4e0" opacity=".28"/>
+  <path d="M0 184Q108 158 236 184T618 181V231H0Z" fill="#0d2639"/>
+  <path d="M0 226H618V302H0Z" fill="#0b1c2b"/>
+  <path d="M0 274H618" stroke="#91b7b3" stroke-width="4" stroke-dasharray="63 48" opacity=".55"/>
+  <ellipse cx="329" cy="249" rx="215" ry="20" fill="#030f19" opacity=".7"/>
+  <path d="M114 197Q149 180 197 179L245 137Q260 124 289 124H410Q432 124 449 141L478 178Q511 183 527 198L533 220Q534 235 519 239H111Q97 237 96 222L99 206Q101 200 114 197Z" fill="url(#body)" stroke="#e7f4eb" stroke-width="3"/>
+  <path d="M252 138H409Q429 138 440 154L458 180H211L248 141Z" fill="#12394b" stroke="#d1e8e6" stroke-width="3"/>
+  <path d="M328 138V179M123 206H154M485 205H520" stroke="#dcece8" stroke-width="4"/>
+  <circle cx="191" cy="237" r="29" fill="#0b1d2c" stroke="#7b9b9c" stroke-width="6"/><circle cx="191" cy="237" r="12" fill="#d4e4df"/>
+  <circle cx="449" cy="237" r="29" fill="#0b1d2c" stroke="#7b9b9c" stroke-width="6"/><circle cx="449" cy="237" r="12" fill="#d4e4df"/>
+  <g transform="translate(74 58) rotate(-17)" fill="none" stroke="#bbfbe0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="23"/><path d="M20 13L76 69M60 53L70 43M70 63L80 53"/>
+  </g>
+</svg>
