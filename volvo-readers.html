@@ -19,27 +19,27 @@
     <section class="hero">
       <span class="eyebrow">Volvo platform readers</span>
       <h1>Choose your P1, P2, P3 or KVM reader</h1>
-      <p class="lead">Choose P1, P2 or P3 for <strong>$500 USD per reader</strong>, or all three for <strong>$1,500 USD</strong>. The separate KVM reader is <strong>$100 USD</strong>. Each purchase is one-time, with no subscription or renewal. For $5 single-VIN access, <a href="index.html#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
-      <p class="notice"><strong>What the $500 covers:</strong> lifetime licensed use of the selected platform reader instead of a per-VIN token. P1 and P3 use compatible J2534 hardware you provide; P2 includes an ESP32-S3 kit shipped to a US address. The all-three purchase includes one P2 kit. Coverage still depends on the exact CEM and interface.</p>
-      <p class="notice">Every Volvo installer download requires a confirmed V200 account with a verified $5 VIN token or an active $50 pass. The reader purchase and license are separate. After downloading, P1, P2 and P3 activate inside the installed reader with your PayPal order ID and payer email; the reader then saves an offline license on that PC. KVM still uses a V200 account.</p>
+      <p class="lead"><strong>Available to admin only.</strong> P1, P2, P3 and KVM reader software can be downloaded by the authorized V200 administrator account.</p>
+      <p class="notice">These reader cards are retained for product and compatibility details. Software and source code access is restricted to the V200 administrator.</p>
+      <p class="notice">Sign in with the authorized V200 administrator account before downloading an installer.</p>
     </section>
 
     <section class="grid offers" aria-label="Reader offers">
       <article class="card offer" data-product="p1">
         <img src="assets/catalog/volvo-wagon.webp" alt="Volvo wagon" width="618" height="302">
-        <div class="offer-body"><span class="platform p1">P1</span><h2>P1 CEM Reader</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Supported P1 CEM PIN search and EEPROM/flash backup tools through a compatible J2534 adapter. Hardware is not included.</p></div>
+        <div class="offer-body"><span class="platform p1">P1</span><h2>P1 CEM Reader</h2><p class="price">Available to admin only</p><p>Supported P1 CEM PIN search and EEPROM/flash backup tools through a compatible J2534 adapter. Hardware is not included.</p></div>
       </article>
       <article class="card offer" data-product="p2">
         <img src="assets/catalog/volvo-rear.webp" alt="Volvo car" width="618" height="302">
-        <div class="offer-body"><span class="platform p2">P2</span><h2>P2 CEM Reader + ESP32-S3</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Supported P2 PIN search with the included ESP32-S3 kit. Hardware fulfillment is currently available for US shipping addresses only.</p></div>
+        <div class="offer-body"><span class="platform p2">P2</span><h2>P2 CEM Reader + ESP32-S3</h2><p class="price">Available to admin only</p><p>Supported P2 PIN search with the included ESP32-S3 kit. Hardware fulfillment is currently available for US shipping addresses only.</p></div>
       </article>
       <article class="card offer" data-product="p3">
         <img src="assets/catalog/p3-reader-car.svg" alt="Original illustration of a car" width="618" height="302">
-        <div class="offer-body"><span class="platform p3">P3</span><h2>P3 CEM Reader</h2><p class="price">$500 USD <small>once · no subscription</small></p><p>Suite-based P3 identification, PIN search, and supported memory-read paths. Coverage varies by CEM family and interface. ESP hardware is not included.</p></div>
+        <div class="offer-body"><span class="platform p3">P3</span><h2>P3 CEM Reader</h2><p class="price">Available to admin only</p><p>Suite-based P3 identification, PIN search, and supported memory-read paths. Coverage varies by CEM family and interface. ESP hardware is not included.</p></div>
       </article>
       <article class="card offer" data-product="kvm">
         <img src="assets/catalog/kvm-reader-car.svg" alt="Original illustration of a car and key" width="618" height="302">
-        <div class="offer-body"><span class="platform kvm">KVM</span><h2>KVM Reader</h2><p class="price">$100 USD <small>once · no subscription</small></p><p>Separate keyless vehicle module PIN reader. Live KVM hardware coverage has not yet been verified for this build; hardware is not included.</p></div>
+        <div class="offer-body"><span class="platform kvm">KVM</span><h2>KVM Reader</h2><p class="price">Available to admin only</p><p>Separate keyless vehicle module PIN reader. Live KVM hardware coverage has not yet been verified for this build; hardware is not included.</p></div>
       </article>
     </section>
 
@@ -58,7 +58,7 @@
       <p id="accountStatus" class="status" role="status" aria-live="polite">Checking your saved V200 session…</p>
     </section>
 
-    <section class="card" id="purchase">
+    <section class="card" id="purchase" style="display:none">
       <h2>Choose your reader</h2>
       <form id="checkoutForm">
         <fieldset class="choices">
@@ -90,7 +90,7 @@
       </form>
     </section>
 
-    <section class="card" id="recover">
+    <section class="card" id="recover" style="display:none">
       <h2 id="recoverTitle">Already paid? Activate in the installed reader</h2>
       <p id="guestRecoveryCopy">Open your P1, P2 or P3 reader and enter the PayPal order ID from your receipt and the email used to pay. Activation verifies the completed payment once, then saves the license on that Windows PC. Keep your receipt; contact support if you replace the PC.</p>
       <p id="returnOrderPanel" hidden>PayPal order ID for activation: <strong id="returnOrderId"></strong> <button id="copyOrderButton" class="secondary" type="button">Copy order ID</button></p>
@@ -104,17 +104,17 @@
 
     <section class="card" id="installers">
       <h2>Windows installers</h2>
-      <p>Sign in to your <a href="community.html#account">confirmed V200 account</a> and buy or verify a <a href="volvo-suite.html#single-vin">$5 VIN token or $50 pass</a> before downloading. Your reader license purchase is also needed to activate the app. For the all-three reader purchase, download P1, P2 and P3 and activate each with the same paid reader receipt on the same PC.</p>
-      <button type="button" class="secondary" id="refreshPaidDownloads">Check paid download access</button>
-      <p id="paidDownloadStatus" class="status" role="status" aria-live="polite">Checking your V200 account and paid access…</p>
+      <p><strong>Available to admin only.</strong> Sign in with the authorized <a href="community.html#account">V200 administrator account</a> to download the reader software.</p>
+      <button type="button" class="secondary" id="refreshPaidDownloads">Check admin download access</button>
+      <p id="paidDownloadStatus" class="status" role="status" aria-live="polite">Checking your V200 administrator access…</p>
       <ul id="paidDownloadActions" hidden>
         <li id="p1Installer">P1: <button type="button" data-paid-file="reader_p1" disabled>Download launcher and app</button></li>
         <li id="p2Installer">P2 + ESP: <button type="button" data-paid-file="reader_p2" disabled>Download launcher and app</button></li>
         <li id="p3Installer">P3: <button type="button" data-paid-file="reader_p3" disabled>Download launcher and app</button></li>
         <li>KVM: <button type="button" data-paid-file="reader_kvm" disabled>Download launcher and app</button></li>
       </ul>
-      <p class="fine">Matching GPLv3 source and license notices are available to verified purchasers through support.</p>
-      <p class="fine">The older <a href="index.html#volvo-p3-v200-pin-finder">$100 P3 V200 prototype</a> is separate from this $100 KVM reader and the $500 P3 reader. Existing prototype buyers can use its original receipt-recovery link.</p>
+      <p class="fine">Matching GPLv3 source and license notices are available to the V200 administrator through support.</p>
+      <p class="fine">The older <a href="index.html#volvo-p3-v200-pin-finder">P3 V200 prototype</a> is also available to the V200 administrator only.</p>
     </section>
   </main>
   <footer>© Star Mobile Service · Compatibility depends on the exact CEM and interface. Use only with vehicles and modules you are authorized to service.</footer>
