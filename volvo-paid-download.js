@@ -3,10 +3,10 @@
   const config = window.V200_COMMUNITY_CONFIG;
   const status = document.getElementById('paidDownloadStatus');
   const actions = document.getElementById('paidDownloadActions');
+  const sourceActions = document.getElementById('paidSourceActions');
   const buttons = document.querySelectorAll('[data-paid-file]');
   const refreshButton = document.getElementById('refreshPaidDownloads');
-  if (!status || !actions || !buttons.length) return;
-  const hasSourceButton = Array.from(buttons).some(button => button.dataset.paidFile === 'diag_source');
+  if (!status || !actions || !sourceActions || !buttons.length) return;
   let setupAllowed = false;
   let sourceAllowed = false;
   function canDownload(button) {
@@ -16,6 +16,7 @@
     setupAllowed = false;
     sourceAllowed = false;
     actions.hidden = true;
+    sourceActions.hidden = true;
     buttons.forEach(button => {button.disabled = true;});
   }
   hideDownloads();
@@ -44,12 +45,13 @@
       const result = await reply.json().catch(() => ({}));
       if (!reply.ok) throw Error(result.error || 'Paid access check is unavailable. Please retry.');
       setupAllowed = !!result.allowed;
-      sourceAllowed = hasSourceButton && !!(result.source_allowed || result.allowed);
+      sourceAllowed = !!(result.source_allowed || result.allowed);
       if (!setupAllowed && !sourceAllowed) {
         status.textContent = 'No verified $5 VIN token or active $50 pass is linked to this V200 account. Choose a pass below, then check again.';
         return;
       }
-      actions.hidden = false;
+      actions.hidden = !setupAllowed;
+      sourceActions.hidden = !sourceAllowed;
       buttons.forEach(button => {button.disabled = !canDownload(button);});
       status.textContent = setupAllowed
         ? 'Paid access verified. Download and sign in to the app with this V200 account.'
