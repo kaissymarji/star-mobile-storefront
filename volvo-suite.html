@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: buy a $5 lifetime single-VIN pass or a $50 unlimited 3-month pass before downloading.">
+  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows. Software and source code available to the authorized V200 administrator only.">
   <title>Volvo Suite P1/P2/P3 | Star Mobile Service</title>
   <style>
     :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
@@ -22,7 +22,7 @@
       <span class="eyebrow">Volvo software and hardware</span> <span class="pill">P1 · P2 · P3</span>
       <h1>Volvo Suite P1 / P2 / P3</h1>
       <p class="muted">Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
-      <div class="notice">Sign in to your confirmed V200 account and buy a pass before downloading: <strong>$5 USD for lifetime access to one VIN</strong>, or <strong>$50 USD for unlimited VINs for 3 months</strong>. Both are one-time purchases. Once PayPal confirms payment, use the same account to download, install, and sign in with access ready. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
+      <div class="notice"><strong>Available to admin only.</strong> Sign in with the authorized V200 administrator account to download Volvo Suite software and source code. The assembled hardware pre-order is separate.</div>
     </section>
 
     <div class="grid" style="grid-template-columns:1fr">
@@ -30,10 +30,10 @@
         <h2>Volvo Suite P1 / P2 / P3 for Windows</h2>
         <p>The v60.9.21 installer includes the launcher and P1, P2, and P3 tools, with P1 reader and Windows host updates. The bundled ESP firmware images are unchanged, so this host update does not require an ESP reflash. Early Delphi P3 J2534 PIN search remains an experimental preview.</p>
         <p><strong>ESP search without the PC:</strong> Start the search from the PC. With independent 5 V power, the ESP keeps searching if PC USB disconnects. Reconnect USB and press Connect in the monitor to see current progress; an unchanged running search does not restart. If USB was its only power, the search stops and may need a checked resume.</p>
-        <p><a href="community.html#account">Sign in to your V200 account</a>, then buy a pass below.</p>
-        <div class="buttons"><button type="button" class="alt" id="refreshPaidDownloads">Check paid download access</button></div>
-        <div class="buttons" id="paidDownloadActions" hidden><button type="button" data-paid-file="suite_setup" disabled>Download Volvo Suite P1/P2/P3 · v60.9.21 installer</button></div>
-        <p class="status" id="paidDownloadStatus" role="status" aria-live="polite">Checking your V200 account and paid access…</p>
+        <p><a href="community.html#account">Sign in to the authorized V200 admin account</a> to download.</p>
+        <div class="buttons"><button type="button" class="alt" id="refreshPaidDownloads">Check admin download access</button></div>
+        <div class="buttons" id="paidDownloadActions" hidden><button type="button" data-paid-file="suite_setup" disabled>Download Volvo Suite P1/P2/P3 · v60.9.21 installer</button><button type="button" data-paid-file="suite_source" disabled>Download matching source code</button></div>
+        <p class="status" id="paidDownloadStatus" role="status" aria-live="polite">Checking your V200 administrator access…</p>
         <p class="small">Installer SHA-256: <code style="overflow-wrap:anywhere">8f576c520c577ebed62a4161865915ef4f1cf5f5a8a48f68709a43d8afd70b8a</code></p>
         <p class="small"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Earlier automatic updates completed to v60.9.21. Automatic installer updates are paused during the move to paid delivery; use this page to download updates after your account access is checked.</p>
         <div id="setup" style="margin-top:20px">
@@ -69,10 +69,10 @@
           </ol>
           <p class="small">Original December 16 physical models, recovered from the private v60.5 backup; dimensions are estimates and fit has not been newly tested. See the included assembly guide for the complete printable-file list.</p>
           <h3>Windows installation</h3>
-          <p>Sign in to your confirmed V200 account and buy a $5 or $50 pass below. After PayPal confirms payment, download the Windows installer above, install and open Volvo Suite, and sign in with the same account. Check access to use the P3 backup reader included in the installer. Select Install available tools for the other modules. Review platform compatibility below. Contact official support for revision-specific software updates.</p>
+          <p>Sign in with the authorized V200 administrator account, download the Windows installer above, then sign in to the app with the same account. Contact official support for revision-specific software updates.</p>
         </div>
         <p class="small">The Windows launcher verifies its bundled ESP32-S3 firmware in Flash / Update ESP32. Its flasher also verifies SHA-256 on PowerShell hosts without Get-FileHash. First use may install esptool privately and needs Python 3.10+ and internet access. Hardware tool modules remain subject to the access check.</p>
-        <p class="small">License notices are included with the installer. Existing one-time P1 and P3 purchases remain available through their original purchase pages.</p>
+        <p class="small">License notices are included with the installer. Volvo software downloads are available to the V200 administrator only.</p>
         <table class="support"><thead><tr><th>Module</th><th>Interface</th><th>Current validation</th></tr></thead><tbody>
           <tr><td>P1 CEM tools</td><td>V200 or R-Link RX7</td><td>The publisher reports PIN recovery on 4–5 tested P1 CEMs; the fastest J2534 result was 2 minutes 51 seconds with the Autel V200 from the KM100 kit, and R-Link RX7 was second fastest. A separate 8690720 V200 EEPROM test exposed 3 KB live, with the unread first 1 KB marked FF in its 4 KB export. Direct Android V200 live reading remains unverified on a phone.</td></tr>
           <tr><td>P2 CEM tools</td><td>ESP32-S3</td><td>The publisher reports PIN recovery on 3 tested P2 CEMs. The detailed compatibility list has not been published.</td></tr>
@@ -85,7 +85,7 @@
     </div>
 
     <div class="grid">
-      <section class="card" id="subscribe">
+      <section class="card" id="subscribe" style="display:none">
         <h2>Unlimited 3-month pass</h2>
         <p class="price">$50 <small>USD, one time · 3 months</small></p>
         <p class="summary">One PayPal payment to Star Mobile Auto gives your V200 account 3 calendar months of access across unlimited VINs, starting after payment is verified. The pass does not renew automatically.</p>
@@ -94,7 +94,7 @@
         <p class="status" id="subscriptionStatus" role="status" aria-live="polite">Pass checkout opens when payment and private module delivery are available.</p>
       </section>
 
-      <section class="card" id="single-vin">
+      <section class="card" id="single-vin" style="display:none">
         <h2>Lifetime single-VIN pass</h2>
         <p class="price">$5 <small>USD, one time · one VIN</small></p>
         <p class="summary">One PayPal payment to Star Mobile Auto gives your V200 account lifetime access for one VIN, bound when you first use it. Buy another pass to use another VIN. It does not renew automatically and requires an online access check.</p>
