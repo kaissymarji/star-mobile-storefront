@@ -37,8 +37,11 @@
       <p><strong>V200 full-sweep peak:</strong> 1,400 candidates/second on tested P1 and P3 modules. Speed varies. The late P3 also had an 8 KB external EEPROM read.</p>
       <p><strong>Hardware coverage:</strong> The owner reports verification of the included key and sync commands. KVM PIN recovery, VIN writing, and actuator coverage depend on the connected module and adapter; ask about your exact vehicle before relying on those features.</p>
       <details class="small">
-        <summary>Release notes · UI Fix 3 maintenance</summary>
+        <summary>Release notes · UI Fix 3 PIN Vault update</summary>
         <ul>
+          <li>Added an encrypted PIN Vault that can reuse a saved PIN for the same VIN.</li>
+          <li>Added dump import and PIN analysis, live PIN verification, and read-only dump capture in Diag. These new paths passed offline tests; live ECU coverage still depends on the module and adapter.</li>
+          <li>Saved and imported PINs now check paid access for the matching VIN. An already-unlocked ECU no longer counts as proof that a candidate PIN is correct.</li>
           <li>Repaired the Diag tool's Windows build and its verified paid-access link to Volvo Suite.</li>
           <li>Added an engine-off check before VIN writing and clearer reporting when an active test cannot release control.</li>
           <li>Improved routine-result retries and the wording of cross-module synchronization results.</li>
@@ -62,9 +65,9 @@
       <p id="paidDownloadStatus" role="status" aria-live="polite">Checking your V200 account and paid VIN access…</p>
       <details class="small">
         <summary>Version and installation details</summary>
-        <p>Version 60.9.21 UI Fix 3 maintenance update. Installs separately from Volvo Suite. Close Volvo Suite before using the same J2534 adapter. No ESP firmware update is needed.</p>
+        <p>Version 60.9.21 UI Fix 3 PIN Vault update. Installs separately from Volvo Suite. Close Volvo Suite before using the same J2534 adapter. No ESP firmware update is needed.</p>
         <p>SPA/CMA (2016+) is listed as a diagnostic profile, but its year-wide coverage is not verified. Advanced user-supplied ECU and raw targets are not individually identity verified by the app. Simulator voltage is labeled as demo data; use Read VBATT for a live J2534 reading.</p>
-        <p>Installer SHA-256: <code id="setupSha256">04ab97fc9a37b6ae5dbce166067d21f86cdf161cff43723abe2b0c1ebc7aa563</code></p>
+        <p>Installer SHA-256: <code id="setupSha256">29a7eec223dd5f903073c5d531592d9320dc4da430038ed902f973c096fe451c</code></p>
         <p>Buyers can download the matching GPLv3 source after signing in, including after a pass expires. The installer contains a source access notice.</p>
       </details>
     </section>
