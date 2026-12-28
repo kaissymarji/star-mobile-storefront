@@ -6,17 +6,17 @@
   const sourceActions = document.getElementById('paidSourceActions');
   const buttons = document.querySelectorAll('[data-paid-file]');
   const refreshButton = document.getElementById('refreshPaidDownloads');
-  if (!status || !actions || !sourceActions || !buttons.length) return;
+  if (!status || !actions || !buttons.length) return;
   let setupAllowed = false;
   let sourceAllowed = false;
   function canDownload(button) {
-    return button.dataset.paidFile === 'diag_source' ? sourceAllowed : setupAllowed;
+    return button.dataset.paidFile?.endsWith('_source') ? sourceAllowed : setupAllowed;
   }
   function hideDownloads() {
     setupAllowed = false;
     sourceAllowed = false;
     actions.hidden = true;
-    sourceActions.hidden = true;
+    if (sourceActions) sourceActions.hidden = true;
     buttons.forEach(button => {button.disabled = true;});
   }
   hideDownloads();
@@ -32,30 +32,30 @@
   }
   async function refresh() {
     hideDownloads();
-    status.textContent = 'Checking your V200 account and paid Volvo access…';
+    status.textContent = 'Checking administrator access…';
     try {
       const access = await token();
       if (!access) {
-        status.textContent = 'Sign in to your confirmed V200 account, then buy a $5 or $50 pass before downloading.';
+        status.textContent = 'Sign in with the authorized V200 admin account to download.';
         return;
       }
       const reply = await fetch(origin + '/suite/api/installer-access', {
         headers:{authorization:'Bearer ' + access},cache:'no-store'
       });
       const result = await reply.json().catch(() => ({}));
-      if (!reply.ok) throw Error(result.error || 'Paid access check is unavailable. Please retry.');
+      if (!reply.ok) throw Error(result.error || 'Administrator access check is unavailable. Please retry.');
       setupAllowed = !!result.allowed;
       sourceAllowed = !!(result.source_allowed || result.allowed);
       if (!setupAllowed && !sourceAllowed) {
-        status.textContent = 'No verified $5 VIN token or active $50 pass is linked to this V200 account. Choose a pass below, then check again.';
+        status.textContent = 'Available to admin only. This V200 account does not have administrator access.';
         return;
       }
       actions.hidden = !setupAllowed;
-      sourceActions.hidden = !sourceAllowed;
+      if (sourceActions) sourceActions.hidden = !sourceAllowed;
       buttons.forEach(button => {button.disabled = !canDownload(button);});
       status.textContent = setupAllowed
-        ? 'Paid access verified. Download and sign in to the app with this V200 account.'
-        : 'Your previous purchase still gives you access to the matching source ZIP.';
+        ? 'Administrator access verified. Downloads are available.'
+        : 'Available to admin only.';
     } catch (error) {
       status.textContent = error.message;
     }
@@ -63,7 +63,7 @@
   for (const button of buttons) button.addEventListener('click', async () => {
     if (!canDownload(button)) return;
     button.disabled = true;
-    status.textContent = 'Verifying paid access and preparing your download…';
+    status.textContent = 'Verifying administrator access and preparing your download…';
     try {
       const access = await token();
       if (!access) throw Error('Sign in to your confirmed V200 account.');
@@ -75,7 +75,7 @@
       if (!reply.ok) {
         const error = await reply.json().catch(() => ({}));
         if (reply.status === 401 || reply.status === 403) hideDownloads();
-        throw Error(error.error || 'Download is unavailable. Please check paid access and retry.');
+        throw Error(error.error || 'Download is unavailable. Please check administrator access and retry.');
       }
       const disposition = reply.headers.get('content-disposition') || '';
       const filename = /^attachment; filename="([A-Za-z0-9_.-]+)"$/.exec(disposition)?.[1];
@@ -89,7 +89,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       status.textContent = button.dataset.paidFile === 'diag_source'
         ? 'Your matching source ZIP download has started.'
-        : 'Your paid download has started. Sign in to the app with this V200 account.';
+        : 'Your download has started.';
     } catch (error) {
       status.textContent = error.message;
     } finally {
