@@ -39,7 +39,7 @@
         status.textContent = 'Sign in with the authorized V200 admin account to download.';
         return;
       }
-      const reply = await fetch(origin + '/suite/api/installer-access', {
+      const reply = await fetch(origin + '/suite/api/admin-installer-access', {
         headers:{authorization:'Bearer ' + access},cache:'no-store'
       });
       const result = await reply.json().catch(() => ({}));
@@ -67,7 +67,7 @@
     try {
       const access = await token();
       if (!access) throw Error('Sign in to your confirmed V200 account.');
-      const reply = await fetch(origin + '/suite/api/installer-download', {
+      const reply = await fetch(origin + '/suite/api/admin-installer-download', {
         method:'POST',cache:'no-store',
         headers:{authorization:'Bearer ' + access,'content-type':'application/json'},
         body:JSON.stringify({file:button.dataset.paidFile})
