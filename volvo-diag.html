@@ -37,8 +37,13 @@
       <p><strong>V200 full-sweep peak:</strong> 1,400 candidates/second on tested P1 and P3 modules. Speed varies. The late P3 also had an 8 KB external EEPROM read.</p>
       <p><strong>Hardware coverage:</strong> The owner reports verification of the included key and sync commands. KVM PIN recovery, VIN writing, and actuator coverage depend on the connected module and adapter; ask about your exact vehicle before relying on those features.</p>
       <details class="small">
-        <summary>Release notes · UI Fix 3</summary>
+        <summary>Release notes · UI Fix 3 maintenance</summary>
         <ul>
+          <li>Repaired the Diag tool's Windows build and its verified paid-access link to Volvo Suite.</li>
+          <li>Added an engine-off check before VIN writing and clearer reporting when an active test cannot release control.</li>
+          <li>Improved routine-result retries and the wording of cross-module synchronization results.</li>
+          <li>Added a read-only KVM EEPROM/flash dump flow with two-pass comparison and SHA-256; physical KVM coverage has not been confirmed for this release.</li>
+          <li>New $50 unlimited VIN passes last three calendar months; existing passes keep their recorded expiration.</li>
           <li>Improved the Diag layout for smaller screens and Windows display scaling.</li>
           <li>Moved long-running diagnostic actions off the main window so controls remain responsive.</li>
           <li>Improved P1/P2 VIN handling when a CEM does not report an electronic VIN; paid access checks still apply.</li>
@@ -46,21 +51,21 @@
           <li>Added read-only checks for CEM, ECM, ABS/BCM, steering lock, keyless and infotainment synchronization.</li>
           <li>Added owner-supplied built-in command templates for key and module synchronization workflows, including P2 UEM remote service. Key/sync write slots require a live Part+VIN lock before execution.</li>
           <li>Kept imported vehicle-matched scripts available for modules that need a different command sequence.</li>
-          <li>Kept the Suite P1/P2/P3 PIN search code and bundled ESP firmware unchanged from v60.9.21.</li>
+          <li>Kept the Suite P1/P2/P3 PIN search algorithms and bundled ESP firmware unchanged from v60.9.21.</li>
         </ul>
       </details>
       <h2>Price and download</h2>
-      <p><strong>$5</strong> for one VIN with no expiration, or <strong>$50</strong> for unlimited VINs for 72 hours. Sign in with a confirmed V200 account and verify your paid pass before downloading.</p>
+      <p><strong>$5</strong> for one VIN with no expiration, or <strong>$50</strong> for unlimited VINs for three calendar months. Sign in with a confirmed V200 account and verify your paid pass before downloading.</p>
       <p><a class="button" href="volvo-suite.html#single-vin">Choose a pass</a> <a href="community.html#account">V200 sign in</a></p>
       <p><button class="button" type="button" id="refreshPaidDownloads">Check my access</button></p>
-      <p id="paidDownloadActions" hidden><button class="button" type="button" data-paid-file="diag_setup" disabled>Download for Windows</button></p>
+      <p id="paidDownloadActions" hidden><button class="button" type="button" data-paid-file="diag_setup" disabled>Download for Windows</button> <button class="button" type="button" data-paid-file="diag_source" disabled>Download matching source ZIP</button></p>
       <p id="paidDownloadStatus" role="status" aria-live="polite">Checking your V200 account and paid VIN access…</p>
       <details class="small">
         <summary>Version and installation details</summary>
         <p>Version 60.9.21 UI Fix 3 maintenance update. Installs separately from Volvo Suite. Close Volvo Suite before using the same J2534 adapter. No ESP firmware update is needed.</p>
         <p>SPA/CMA (2016+) is listed as a diagnostic profile, but its year-wide coverage is not verified. Advanced user-supplied ECU and raw targets are not individually identity verified by the app. Simulator voltage is labeled as demo data; use Read VBATT for a live J2534 reading.</p>
-        <p>Installer SHA-256: <code id="setupSha256">f23085bc26608ca1af895d4d01184273f7a2b646f34417bc7a0ff8681ee0cf0d</code></p>
-        <p>Matching GPLv3 source and license notices are available through support. The installer also contains a source access notice.</p>
+        <p>Installer SHA-256: <code id="setupSha256">04ab97fc9a37b6ae5dbce166067d21f86cdf161cff43723abe2b0c1ebc7aa563</code></p>
+        <p>Buyers can download the matching GPLv3 source after signing in, including after a pass expires. The installer contains a source access notice.</p>
       </details>
     </section>
     <p><a href="volvo-suite.html#downloads">Volvo Suite P1/P2/P3 download</a></p>
@@ -68,7 +73,7 @@
   <footer>Independent repair software. Volvo is a trademark of its respective owner; this project is not affiliated with Volvo Cars.</footer>
   <script src="community-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
-  <script src="volvo-paid-download.js?v=20261227-2" defer></script>
+  <script src="volvo-paid-download.js?v=20261227-3" defer></script>
   <script src="installation-guide.js?v=1" defer></script>
 </div>
 </body>

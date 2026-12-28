@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: buy a $5 lifetime single-VIN pass or a $50 unlimited 72-hour pass before downloading.">
+  <meta name="description" content="Volvo Suite P1/P2/P3 for Windows: buy a $5 lifetime single-VIN pass or a $50 unlimited 3-month pass before downloading.">
   <title>Volvo Suite P1/P2/P3 | Star Mobile Service</title>
   <style>
     :root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf9ff;background:#071522}
@@ -22,7 +22,7 @@
       <span class="eyebrow">Volvo software and hardware</span> <span class="pill">P1 · P2 · P3</span>
       <h1>Volvo Suite P1 / P2 / P3</h1>
       <p class="muted">Windows launcher for the current P1, P2, and P3 tools. Choose the V200 or ESP32-S3 workflow inside the app. Compatibility depends on the exact CEM and interface.</p>
-      <div class="notice">Sign in to your confirmed V200 account and buy a pass before downloading: <strong>$5 USD for lifetime access to one VIN</strong>, or <strong>$50 USD for unlimited VINs for 72 hours</strong>. Both are one-time purchases. Once PayPal confirms payment, use the same account to download, install, and sign in with access ready. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
+      <div class="notice">Sign in to your confirmed V200 account and buy a pass before downloading: <strong>$5 USD for lifetime access to one VIN</strong>, or <strong>$50 USD for unlimited VINs for 3 months</strong>. Both are one-time purchases. Once PayPal confirms payment, use the same account to download, install, and sign in with access ready. The assembled $500 hardware pre-order does <strong>not</strong> include software access.</div>
     </section>
 
     <div class="grid" style="grid-template-columns:1fr">
@@ -86,9 +86,9 @@
 
     <div class="grid">
       <section class="card" id="subscribe">
-        <h2>Unlimited 72-hour pass</h2>
-        <p class="price">$50 <small>USD, one time · 72 hours</small></p>
-        <p class="summary">One PayPal payment to Star Mobile Auto gives your V200 account 72 hours of access across unlimited VINs, starting after payment is verified. The pass does not renew automatically.</p>
+        <h2>Unlimited 3-month pass</h2>
+        <p class="price">$50 <small>USD, one time · 3 months</small></p>
+        <p class="summary">One PayPal payment to Star Mobile Auto gives your V200 account 3 calendar months of access across unlimited VINs, starting after payment is verified. The pass does not renew automatically.</p>
         <p>First <a href="community.html#account">sign in to your confirmed V200 account</a>. Your PayPal email can differ; the checkout is linked to your V200 account by the server.</p>
         <div class="buttons"><button id="subscribeButton" type="button" disabled>PayPal pass checkout pending</button><button id="checkButton" class="alt" type="button">Check access</button><button id="cancelButton" class="alt" type="button" hidden>Cancel legacy renewal</button></div>
         <p class="status" id="subscriptionStatus" role="status" aria-live="polite">Pass checkout opens when payment and private module delivery are available.</p>
@@ -157,8 +157,8 @@
   let checkoutKey=null,vinCheckoutKey=null;
   fetch(origin+'/suite/api/status',{cache:'no-store'}).then(r=>r.json()).then(data=>{
     if(data.subscription_checkout_open && data.price_usd==='50.00' &&
-       Number(data.duration_hours)===72 && data.auto_renews===false){
-      subscribe.disabled=false;subscribe.textContent='Buy 72-hour pass with PayPal';
+       Number(data.duration_months)===3 && data.auto_renews===false){
+      subscribe.disabled=false;subscribe.textContent='Buy 3-month pass with PayPal';
       status.textContent='Sign in to your V200 account to buy the one-time $50 pass.';
     }
     if(data.vin_pass_checkout_open && data.vin_pass_price_usd==='5.00' &&

@@ -6,9 +6,15 @@
   const buttons = document.querySelectorAll('[data-paid-file]');
   const refreshButton = document.getElementById('refreshPaidDownloads');
   if (!status || !actions || !buttons.length) return;
-  let allowed = false;
+  const hasSourceButton = Array.from(buttons).some(button => button.dataset.paidFile === 'diag_source');
+  let setupAllowed = false;
+  let sourceAllowed = false;
+  function canDownload(button) {
+    return button.dataset.paidFile === 'diag_source' ? sourceAllowed : setupAllowed;
+  }
   function hideDownloads() {
-    allowed = false;
+    setupAllowed = false;
+    sourceAllowed = false;
     actions.hidden = true;
     buttons.forEach(button => {button.disabled = true;});
   }
@@ -37,20 +43,23 @@
       });
       const result = await reply.json().catch(() => ({}));
       if (!reply.ok) throw Error(result.error || 'Paid access check is unavailable. Please retry.');
-      if (!result.allowed) {
+      setupAllowed = !!result.allowed;
+      sourceAllowed = hasSourceButton && !!(result.source_allowed || result.allowed);
+      if (!setupAllowed && !sourceAllowed) {
         status.textContent = 'No verified $5 VIN token or active $50 pass is linked to this V200 account. Choose a pass below, then check again.';
         return;
       }
-      allowed = true;
       actions.hidden = false;
-      buttons.forEach(button => {button.disabled = false;});
-      status.textContent = 'Paid access verified. Download and sign in to the app with this V200 account.';
+      buttons.forEach(button => {button.disabled = !canDownload(button);});
+      status.textContent = setupAllowed
+        ? 'Paid access verified. Download and sign in to the app with this V200 account.'
+        : 'Your previous purchase still gives you access to the matching source ZIP.';
     } catch (error) {
       status.textContent = error.message;
     }
   }
   for (const button of buttons) button.addEventListener('click', async () => {
-    if (!allowed) return;
+    if (!canDownload(button)) return;
     button.disabled = true;
     status.textContent = 'Verifying paid access and preparing your download…';
     try {
@@ -76,11 +85,13 @@
       link.href = url; link.download = filename;
       document.body.append(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      status.textContent = 'Your paid download has started. Sign in to the app with this V200 account.';
+      status.textContent = button.dataset.paidFile === 'diag_source'
+        ? 'Your matching source ZIP download has started.'
+        : 'Your paid download has started. Sign in to the app with this V200 account.';
     } catch (error) {
       status.textContent = error.message;
     } finally {
-      button.disabled = !allowed;
+      button.disabled = !canDownload(button);
     }
   });
   refreshButton?.addEventListener('click', refresh);
