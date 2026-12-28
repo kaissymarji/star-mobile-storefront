@@ -901,11 +901,11 @@ html[data-theme] #software .reader-product button.download-btn:disabled{
 <h2 id="volvoCompareTitle">Which Volvo tool fits your work?</h2>
 <p>One vehicle: choose a VIN pass. Frequent work: compare the one-time reader licenses.</p>
 <div class="volvo-table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Price</th><th scope="col">Test status</th></tr></thead><tbody>
-<tr><td><a href="#volvoSuiteUniversalCard">Volvo Suite</a></td><td>One-off P1/P2/P3 CEM job</td><td>$5 per VIN or $50 for 3 months</td><td class="status-note">P1/P2/P3 PINs recovered in owner bench tests</td></tr>
-<tr><td><a href="#volvoDiagProCard">Volvo Diag Pro</a></td><td>Suite with Diag, KVM and built-in key/sync workflows</td><td>Same $5/$50 VIN pass</td><td class="status-note">Owner reports key/sync command verification; coverage varies by module</td></tr>
-<tr><td><a href="#volvoReadersCard">P1/P2/P3 Readers</a></td><td>Frequent shop use of a chosen platform</td><td>$500 per platform, one-time; download also needs a V200 pass</td><td class="status-note">Coverage varies by module and adapter</td></tr>
-<tr><td><a href="#volvoKvmReaderCard">KVM Reader</a></td><td>Separate keyless module reader</td><td>$100 one-time; download also needs a V200 pass</td><td class="status-note">Live KVM coverage unverified</td></tr>
-<tr><td><a href="#volvo-p3-v200-pin-finder">P3 V200 PIN Finder</a></td><td>Legacy Windows + Android prototype</td><td>$100 bundle</td><td class="status-note">Windows tested on one Delphi CEM; Android unverified</td></tr>
+<tr><td><a href="#volvoSuiteUniversalCard">Volvo Suite</a></td><td>One-off P1/P2/P3 CEM job</td><td>Admin only</td><td class="status-note">P1/P2/P3 PINs recovered in owner bench tests</td></tr>
+<tr><td><a href="#volvoDiagProCard">Volvo Diag Pro</a></td><td>Suite with Diag, KVM and built-in key/sync workflows</td><td>Admin only</td><td class="status-note">Owner reports key/sync command verification; coverage varies by module</td></tr>
+<tr><td><a href="#volvoReadersCard">P1/P2/P3 Readers</a></td><td>Frequent shop use of a chosen platform</td><td>Admin only</td><td class="status-note">Coverage varies by module and adapter</td></tr>
+<tr><td><a href="#volvoKvmReaderCard">KVM Reader</a></td><td>Separate keyless module reader</td><td>Admin only</td><td class="status-note">Live KVM coverage unverified</td></tr>
+<tr><td><a href="#volvo-p3-v200-pin-finder">P3 V200 PIN Finder</a></td><td>Legacy Windows + Android prototype</td><td>Admin only</td><td class="status-note">Windows tested on one Delphi CEM; Android unverified</td></tr>
 </tbody></table></div></section>
 <div class="software-grid" id="volvo-readers">
 <article class="appcard product-card" id="volvoDiagProCard" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo diag pro windows j2534 kvm cem vin dtc diagnostics p1 p2 p3 $5 single vin $50 unlimited" aria-labelledby="volvoDiagProTitle">
@@ -915,37 +915,37 @@ html[data-theme] #software .reader-product button.download-btn:disabled{
 <p class="diag-access-price"><strong>Single-VIN access · $5</strong><span>Uses the same VIN pass as <a href="#volvoSuiteUniversalCard">Volvo Suite</a></span></p>
 <p class="app-desc">Volvo Suite v60.9.21 with Diag and KVM tools. This update adds owner-supplied key and module-sync command templates; the owner reports verifying those commands. Key/sync write slots require a live Part+VIN lock. Suite P1/P2/P3 PIN recovery has separate owner bench results.</p>
 <div class="card-meta">Or $50 unlimited for 3 months · confirmed V200 account required.</div>
-<div class="app-actions"><a class="download-btn" href="volvo-diag.html#downloads">See tested features and download</a></div>
+<p class="app-desc"><strong>Available to admin only.</strong> Sign in with the authorized V200 account to download the software and source code.</p><div class="app-actions"><a class="download-btn" href="volvo-diag.html#downloads">View admin download</a/a></div>
 <a class="app-desc" href="volvo-diag.html">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card reader-product paid-card" id="volvoReadersCard" style="--reader-accent:#65d5e0" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo p1 p2 p3 cem readers j2534 v200 esp32-s3 pin search eeprom flash buy to own one-time perpetual 500 1500" aria-labelledby="volvoReadersTitle" data-p1-release-tag="volvo-reader-p1-v60.9.21-offline-license-v1" data-p1-installer-asset="Volvo_P1_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe" data-p2-release-tag="volvo-reader-p2-v60.9.21-offline-license-v1" data-p2-installer-asset="Volvo_P2_ESP_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe" data-p3-release-tag="volvo-reader-p3-v60.9.21-offline-license-v1" data-p3-installer-asset="Volvo_P3_Reader_v60_9_21_Lifetime_OfflineLicense_v1_Setup.exe">
 <div class="catalog-photo reader-photo"><img class="catalog-scene" src="assets/catalog/volvo-wagon.webp" width="618" height="302" alt="Volvo wagon" decoding="async" loading="lazy"><span class="reader-photo-badge" aria-hidden="true">P1 · P2 · P3</span></div>
-<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · PLATFORM READERS · BUY TO OWN</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
+<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · PLATFORM READERS · BUY TO OWN · AVAILABLE TO ADMIN ONLY</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
 <h2 class="app-name" id="volvoReadersTitle">Volvo P1, P2 &amp; P3 CEM Readers</h2>
 <p class="reader-price">$500 USD <small>per platform · one-time · no subscription</small></p>
 <p class="app-desc"><b>Choose one or all three:</b> Each $500 purchase gives lifetime licensed use of that platform reader. All three cost $1,500 total. A verified V200 $5/$50 pass is required before downloading. Activate the reader once with your PayPal receipt; reader activation itself does not need V200 sign-in. P2 includes one ESP32-S3 kit for US delivery; P1 and P3 require compatible J2534 hardware.</p>
 <p class="reader-suite-route">For $5 single-VIN access, <a href="#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
-<div class="card-meta">V200 $5/$50 pass required before download.<span hidden><strong id="volvoP1ReaderDownloads">—</strong><strong id="volvoP2ReaderDownloads">—</strong><strong id="volvoP3ReaderDownloads">—</strong><span id="volvoP1ReaderDownloadsNote"></span><span id="volvoP2ReaderDownloadsNote"></span><span id="volvoP3ReaderDownloadsNote"></span></span></div>
-<div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html">Compare and buy P1, P2 or P3</a></div>
+<div class="card-meta">Administrator access required before download.<span hidden><strong id="volvoP1ReaderDownloads">—</strong><strong id="volvoP2ReaderDownloads">—</strong><strong id="volvoP3ReaderDownloads">—</strong><span id="volvoP1ReaderDownloadsNote"></span><span id="volvoP2ReaderDownloadsNote"></span><span id="volvoP3ReaderDownloadsNote"></span></span></div>
+<p class="app-desc"><strong>Available to admin only.</strong> Sign in with the authorized V200 account to download the software and source code.</p><div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html">View admin downloads</a/a></div>
 <a class="app-desc" href="volvo-readers.html#installers">Reader details and installers ↗</a>
 <p class="reader-preview-status">A verified V200 $5 VIN token or active $50 pass is required to download. The separate reader purchase activates the reader.</p>
 </article>
 <article class="appcard product-card reader-product paid-card" id="volvoKvmReaderCard" style="--reader-accent:#79d8b8" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo kvm keyless vehicle module reader j2534 security pin one-time perpetual 100" aria-labelledby="volvoKvmReaderTitle" data-release-tag="volvo-reader-kvm-v60.9.21-lifetime" data-installer-asset="Volvo_KVM_Reader_v60_9_21_Lifetime_Setup.exe">
 <div class="catalog-photo reader-photo"><img class="catalog-scene" src="assets/catalog/kvm-reader-car.svg" width="618" height="302" alt="Illustration of a car and key" decoding="async" loading="lazy"><span class="reader-photo-badge" aria-hidden="true">KVM</span></div>
-<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · KVM READER · BUY TO OWN</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
+<div class="reader-title-row"><span class="card-label">VOLVO · WINDOWS · KVM READER · BUY TO OWN · AVAILABLE TO ADMIN ONLY</span><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="38" height="38" loading="lazy"></div>
 <h2 class="app-name" id="volvoKvmReaderTitle">Volvo KVM Reader</h2>
 <p class="reader-price">$100 USD <small>one-time · no subscription</small></p>
 <p class="reader-suite-route">For $5 single-VIN access, <a href="#volvoSuiteUniversalCard">use Volvo Suite</a>.</p>
 <p class="app-desc">One-time account access to the KVM PIN reader with no recurring fee. Live KVM hardware coverage has not yet been verified for this build; a compatible J2534 adapter is required.</p>
 <p class="app-desc interface-spec"><b>Interface:</b> Compatible J2534 adapter with its Windows driver; hardware is not included.</p>
-<div class="card-meta">V200 $5/$50 pass required before download.<span hidden><strong id="volvoKvmReaderDownloads">—</strong><span id="volvoKvmReaderDownloadsNote"></span></span></div>
-<div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html?product=kvm">Compare, buy and download KVM</a></div>
+<div class="card-meta">Administrator access required before download.<span hidden><strong id="volvoKvmReaderDownloads">—</strong><span id="volvoKvmReaderDownloadsNote"></span></span></div>
+<p class="app-desc"><strong>Available to admin only.</strong> Sign in with the authorized V200 account to download the software and source code.</p><div class="app-actions"><a class="download-btn reader-action" href="volvo-readers.html?product=kvm">View admin download</a/a></div>
 <a class="app-desc" href="volvo-readers.html?product=kvm">KVM details and V200 sign-in ↗</a>
-<p class="reader-preview-status">KVM uses a V200 account. Live KVM hardware coverage has not yet been verified for this build. Matching GPLv3 source is available to verified purchasers through support.</p>
+<p class="reader-preview-status">KVM uses a V200 account. Live KVM hardware coverage has not yet been verified for this build. Source access is restricted to the V200 administrator.</p>
 </article>
 <article class="appcard product-card" id="volvoSuiteUniversalCard" data-platform="windows" data-family="volvo v200 eeprom" data-paid="true" data-search="volvo suite v60.9.21 p1 j2534 pause resume checkpoint p3 esp vin recovery setup exe windows locksmith cem security pin search eeprom flash backup p1 p2 p3 esp32-s3 j2534 v200 $5 vin tokens lifetime $50 unlimited" aria-labelledby="volvoSuiteUniversalTitle">
 <div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/volvo-wagon.webp" width="618" height="302" alt="" decoding="async"></div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">BENCH TESTED · P1/P2/P3 PINS RECOVERED</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">BENCH TESTED · P1/P2/P3 PINS RECOVERED · AVAILABLE TO ADMIN ONLY</div><img src="assets/volvo-iron-mark.svg" alt="Volvo badge" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
 <h2 class="app-name" id="volvoSuiteUniversalTitle">VolvoSuite v60.9.21 · P1/P2/P3 VIN Access</h2>
 <p class="suite-access-price"><strong>Single-VIN access · $5</strong><span>One VIN for life · no subscription</span></p>
 <details class="suite-description"><summary><span class="suite-when-closed">View full description</span><span class="suite-when-open">Hide full description</span></summary>
@@ -976,7 +976,7 @@ html[data-theme] #software .reader-product button.download-btn:disabled{
 </details>
 <div class="card-meta">Also available: $50 for unlimited VINs for 3 months. A V200 account is required.</div>
 <div class="card-meta"><strong id="volvoSuiteAutoUpdates" aria-live="polite">—</strong> Automatic updates completed to v60.9.21</div>
-<div class="app-actions"><a class="download-btn" href="volvo-suite.html#downloads">Choose a pass and download</a></div>
+<p class="app-desc"><strong>Available to admin only.</strong> Sign in with the authorized V200 account to download the software and source code.</p><div class="app-actions"><a class="download-btn" href="volvo-suite.html#downloads">View admin download</a/a></div>
 <a class="app-desc" href="volvo-suite.html#downloads">Installer details and SHA-256 ↗</a>
 </article>
 <article class="appcard product-card" id="windowsFeatured" data-platform="windows" data-family="bmw windows" data-paid="true" data-search="winkfp bmw k+d-can kdcan programming ecu flashing exe" aria-labelledby="winkfpTitle">
@@ -1049,7 +1049,7 @@ html[data-theme] #software .reader-product button.download-btn:disabled{
 </article>
 <article class="appcard product-card paid-card" id="volvo-p3-v200-pin-finder" data-platform="windows android" data-family="volvo eeprom" data-paid="true" data-search="volvo p3 delphi cem pin finder autel v200 windows android can paypal" aria-labelledby="volvoP3V200Title">
 <div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/volvo-rear.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS + ANDROID · PROTOTYPE</div><img src="assets/volvo-iron-mark.svg" alt="Volvo logo" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="card-label">WINDOWS + ANDROID · PROTOTYPE · AVAILABLE TO ADMIN ONLY</div><img src="assets/volvo-iron-mark.svg" alt="Volvo logo" width="42" height="42" loading="lazy" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;padding:3px"></div>
   <h2 class="app-name" id="volvoP3V200Title">Volvo P3 V200 CEM PIN Finder · Legacy Prototype</h2>
   <div class="card-spec">
     <p class="app-desc"><b>Does:</b> Identifies the CEM/VIN, searches for a working decimal security equivalent, and confirms a candidate.</p>
@@ -1061,8 +1061,8 @@ html[data-theme] #software .reader-product button.download-btn:disabled{
     <p>Windows was bench tested on one Delphi P3 CEM, part 31254838 AC. Other CEM variants are unverified. Android built and passed package/signature checks, but direct phone-to-V200 operation has not been bench tested.</p>
     <p>The 8 KiB EEPROM reader accepts a valid detected VIN after its PIN is verified on the connected CEM. Each read segment and resume checks that VIN again. Other CEM hardware and firmware variants remain untested. A verified PayPal payment starts the private bundle download; keep the transaction ID and purchase email for receipt recovery. GPL-covered software may be redistributed under its license.</p>
   </details>
-  <a class="download-btn" href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/checkout">Buy with PayPal · $100</a>
-  <div class="delivery-help"><a href="https://marji-cem-reader-delivery.tranquilpangolin9.chatgpt.site/p3-v200/recover">Already paid? Get your bundle</a><small>Use your PayPal transaction ID and purchase email. Do not pay twice.</small></div>
+  <button class="download-btn" type="button" data-admin-bundle="p3" disabled>Admin download</button><p class="app-desc" id="volvoP3AdminStatus" role="status">Sign in to your V200 admin account.</p>
+  
 </article>
 <article class="appcard product-card paid-card" id="fiat-bcm-v200-suite" data-platform="windows" data-family="eeprom" data-paid="true" data-search="fiat bcm v200 suite r5 fi3 70f3632 70f3633 vin editor m95128 8gmcc1 8gmcc2 ecu sync paypal" aria-labelledby="fiatBcmV200SuiteTitle">
 <div class="catalog-photo"><img class="catalog-scene" src="assets/catalog/fiat.webp" width="618" height="302" alt="" decoding="async" loading="lazy"></div>
@@ -1931,5 +1931,6 @@ reload();
 <script src="community-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.91.0/dist/umd/supabase.js" integrity="sha384-1vZzpMA9zM/FgZ3vytg792eb58Gol6aHJqfvVZhI38dh7+a24GB0t8PlzGQNk4Uj" crossorigin="anonymous"></script>
 <script src="software-reviews.js?v=2" defer></script>
+<script src="volvo-admin-bundle.js?v=1" defer></script>
 </body>
 </html>
