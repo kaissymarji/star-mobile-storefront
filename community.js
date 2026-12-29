@@ -16,7 +16,7 @@
   const client = configured ? window.supabase.createClient(cfg.supabaseUrl.replace(/\/$/,''),cfg.supabasePublishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
   let me=null,profile=null,allPosts=[],allProfiles=new Map(),blocked=new Set(),currentPost=null,chatChannel=null,selectedTab='discussions',onlineUsers=0;
   let lastMessageAt=0, heartbeatTimer=null;
-  function notice(msg,error=false){const node=$('message');node.hidden=false;node.textContent=msg;node.className=error?'error':'';node.scrollIntoView({block:'nearest'});}
+  function notice(msg,error=false){const node=$('message');node.hidden=false;node.textContent=msg;node.className=error?'error':'';node.setAttribute('role',error?'alert':'status');node.scrollIntoView({behavior:'smooth',block:'start'});}
   function fail(err,context){console.error(context,err);notice((context?context+': ':'')+(err?.message||String(err)),true);}
   function button(id,fn){const n=$(id);if(n)n.addEventListener('click',fn);}
   function submit(id,fn){$(id).addEventListener('submit',async e=>{e.preventDefault();try{await fn();}catch(err){fail(err,'Request failed');}});}
@@ -318,12 +318,26 @@
     button('uploadAttachment',()=>upload().catch(e=>fail(e,'File upload')));
     button('refreshChat',()=>loadChat().catch(e=>fail(e,'Chat refresh')));
     button('signOut',async()=>{try{await client.auth.signOut();notice('Signed out.');showTab('account');}catch(e){fail(e,'Sign out');}});
-    button('forgotPassword',async()=>{try{const email=$('signInEmail').value.trim();if(!email.includes('@'))throw Error('Enter your email address in the sign-in form.');await window.V200AuthActions.reset(client.auth,email,cfg.emailRedirectUrl);notice('If your account exists, a password-reset message was sent.');}catch(e){fail(e,'Password reset');}});
+    button('forgotPassword',async()=>{
+      const resetButton=$('forgotPassword');
+      resetButton.disabled=true;
+      try{
+        const email=$('signInEmail').value.trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error('Enter the email address used to create your V200 account.');
+        notice('Requesting a password-reset email…');
+        await window.V200AuthActions.reset(client.auth,email,cfg.emailRedirectUrl);
+        notice('If this address has a V200 account, check its inbox and spam folder for a reset link. Make sure the email spelling matches your account.');
+      }catch(e){
+        if(e?.status===429||/rate limit|only request this after|too many/i.test(e?.message||''))
+          notice('Too many reset requests. Wait at least one minute, then try again.',true);
+        else fail(e,'Password reset');
+      }finally{resetButton.disabled=false;}
+    });
     button('payButton',()=>checkout().catch(e=>fail(e,'Checkout')));
     button('refreshLicense',()=>refreshEntitlement().catch(e=>fail(e,'Activation')));
     button('showLicense',()=>showActivationCode().catch(e=>fail(e,'Activation')));
     button('adminRefresh',()=>loadAdmin().catch(e=>fail(e,'Admin')));
-    submit('signInForm',async()=>{await window.V200AuthActions.signIn(client.auth,$('signInEmail').value,$('signInPassword').value);notice('Signed in successfully.');});
+    submit('signInForm',async()=>{try{await window.V200AuthActions.signIn(client.auth,$('signInEmail').value,$('signInPassword').value);notice('Signed in successfully.');}catch(e){if(/invalid login credentials/i.test(e?.message||''))throw Error('Email or password is incorrect. Check the email spelling or select Reset my password.');throw e;}});
     submit('signUpForm',async()=>{const data=await window.V200AuthActions.register(client.auth,$('signUpEmail').value,$('signUpPassword').value,cfg.emailRedirectUrl);notice(data.session?'Account created.':'Check your email to confirm your account before signing in.');});
     submit('recoveryForm',async()=>{await window.V200AuthActions.updatePassword(client.auth,$('recoveryPassword').value);show('recoveryForm',false);notice('Password updated.');});
     submit('profileForm',async()=>{if(!me)throw Error('Not signed in');const {error}=await client.from('profiles').update({handle:$('profileHandle').value.trim(),display_name:$('profileName').value.trim(),bio:$('profileBio').value.trim()}).eq('id',me.id);if(error)throw error;await refreshProfiles();notice('Profile saved.');});
